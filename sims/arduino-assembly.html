@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perakitan Arduino - Virtual Lab SimuLab</title>
+    <meta name="description" content="Virtual Lab perakitan Arduino. Belajar merakit rangkaian Arduino dengan komponen elektronik secara interaktif.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/sim-page.css">
+    <link rel="stylesheet" href="../css/arduino-lab.css">
+</head>
+<body class="sim-page virtual-lab-page">
+    <header class="sim-header">
+        <div class="sim-header-content">
+            <a href="../simulations.html" class="back-btn"> Kembali</a>
+            <h1 class="sim-title-header">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24" style="vertical-align:middle;margin-right:8px;">
+                    <rect x="4" y="4" width="16" height="16" rx="2"/>
+                    <circle cx="8" cy="8" r="1"/>
+                    <circle cx="12" cy="8" r="1"/>
+                    <circle cx="16" cy="8" r="1"/>
+                    <circle cx="8" cy="12" r="1"/>
+                    <circle cx="12" cy="12" r="1"/>
+                    <circle cx="16" cy="12" r="1"/>
+                    <circle cx="8" cy="16" r="1"/>
+                    <circle cx="12" cy="16" r="1"/>
+                    <circle cx="16" cy="16" r="1"/>
+                </svg>
+                Perakitan Arduino - Virtual Lab
+            </h1>
+            <div class="lab-type-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;">
+                    <path d="M2 12h20M12 2v20"/>
+                    <circle cx="12" cy="12" r="6"/>
+                </svg>
+                Virtual Lab
+            </div>
+        </div>
+    </header>
+
+    <main class="lab-container">
+        <!-- Educational Intro Section -->
+        <div class="edu-intro" id="eduIntro">
+            <div class="edu-intro-header" onclick="toggleIntro()">
+                <h2>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" style="vertical-align:middle;margin-right:8px;">
+                        <path d="M2 12h20M12 2v20"/>
+                        <circle cx="12" cy="12" r="6"/>
+                    </svg>
+                    Pelajari Dulu!
+                </h2>
+                <span class="edu-toggle" id="eduToggle"></span>
+            </div>
+            <div class="edu-intro-content" id="eduContent">
+                <div class="edu-grid">
+                    <div class="edu-card">
+                        <h3> Apa itu Arduino?</h3>
+                        <p>Arduino adalah platform elektronik open-source yang digunakan untuk membuat proyek elektronik interaktif. Terdiri dari <strong>microcontroller board</strong> yang dapat diprogram untuk mengontrol berbagai komponen elektronik.</p>
+                        <p>Arduino sangat populer untuk pembelajaran, prototyping, dan proyek hobi karena mudah digunakan dan memiliki komunitas yang besar.</p>
+                    </div>
+                    <div class="edu-card">
+                        <h3> Komponen yang akan Dirakit</h3>
+                        <ul class="component-list">
+                            <li><span class="component-icon"></span> Arduino Uno Board</li>
+                            <li><span class="component-icon"></span> Breadboard</li>
+                            <li><span class="component-icon"></span> LED (Light Emitting Diode)</li>
+                            <li><span class="component-icon"></span> Resistor 220</li>
+                            <li><span class="component-icon"></span> Push Button</li>
+                            <li><span class="component-icon"></span> Kabel Jumper</li>
+                        </ul>
+                    </div>
+                    <div class="edu-card">
+                        <h3> Tujuan Pembelajaran</h3>
+                        <ul>
+                            <li>Memahami struktur pin Arduino Uno</li>
+                            <li>Belajar menggunakan breadboard</li>
+                            <li>Memahami rangkaian seri dasar</li>
+                            <li>Mengetahui cara menghubungkan LED dan resistor</li>
+                            <li>Belajar membuat input dengan push button</li>
+                        </ul>
+                    </div>
+                    <div class="edu-card highlight">
+                        <h3> Tips Perakitan</h3>
+                        <p><strong>Ikuti langkah-langkah</strong> yang tersedia di panel sebelah kanan.</p>
+                        <p><strong>Perhatikan polaritas!</strong> LED memiliki kaki anoda (+) yang lebih panjang dan katoda (-) yang lebih pendek.</p>
+                        <p><strong>Gunakan resistor</strong> untuk membatasi arus dan mencegah LED terbakar.</p>
+                    </div>
+                </div>
+                <button class="btn btn-primary edu-start-btn" onclick="toggleIntro()"> Mulai Virtual Lab!</button>
+            </div>
+        </div>
+
+        <div class="lab-workspace">
+            <!-- Components Sidebar -->
+            <aside class="components-panel">
+                <h3 class="panel-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;">
+                        <rect x="3" y="3" width="7" height="7"/>
+                        <rect x="14" y="3" width="7" height="7"/>
+                        <rect x="14" y="14" width="7" height="7"/>
+                        <rect x="3" y="14" width="7" height="7"/>
+                    </svg>
+                    Komponen
+                </h3>
+                <div class="components-list" id="componentsList">
+                    <!-- Components will be rendered by JavaScript -->
+                </div>
+            </aside>
+
+            <!-- Main Workspace -->
+            <div class="lab-canvas-wrapper">
+                <div class="lab-toolbar">
+                    <button class="toolbar-btn" id="resetBtn" title="Reset">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                            <path d="M3 3v5h5"/>
+                        </svg>
+                    </button>
+                    <button class="toolbar-btn" id="verifyBtn" title="Verifikasi Rangkaian">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                    </button>
+                    <button class="toolbar-btn" id="helpBtn" title="Panduan">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                            <line x1="12" y1="17" x2="12.01" y2="17"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="lab-canvas" id="labCanvas">
+                    <!-- Arduino Board -->
+                    <div class="arduino-board" id="arduinoBoard">
+                        <div class="board-label">Arduino Uno</div>
+                        <div class="usb-port"></div>
+                        <div class="power-jack"></div>
+
+                        <!-- Digital Pins -->
+                        <div class="pin-row digital-pins-top">
+                            <span class="pin-label">DIGITAL</span>
+                            <div class="pins">
+                                <div class="pin" data-pin="0">0</div>
+                                <div class="pin" data-pin="1">1</div>
+                                <div class="pin" data-pin="2">2</div>
+                                <div class="pin" data-pin="3">3~</div>
+                                <div class="pin" data-pin="4">4</div>
+                                <div class="pin" data-pin="5">5~</div>
+                                <div class="pin" data-pin="6">6~</div>
+                                <div class="pin" data-pin="7">7</div>
+                            </div>
+                        </div>
+                        <div class="pin-row digital-pins-bottom">
+                            <div class="pins">
+                                <div class="pin" data-pin="8">8</div>
+                                <div class="pin" data-pin="9">9~</div>
+                                <div class="pin" data-pin="10">10~</div>
+                                <div class="pin" data-pin="11">11~</div>
+                                <div class="pin" data-pin="12">12</div>
+                                <div class="pin" data-pin="13">13</div>
+                            </div>
+                        </div>
+
+                        <!-- Power Pins -->
+                        <div class="pin-row power-pins">
+                            <span class="pin-label">POWER</span>
+                            <div class="pins">
+                                <div class="pin power" data-pin="3.3V">3.3V</div>
+                                <div class="pin power" data-pin="5V">5V</div>
+                                <div class="pin gnd" data-pin="GND1">GND</div>
+                                <div class="pin gnd" data-pin="GND2">GND</div>
+                                <div class="pin power" data-pin="VIN">VIN</div>
+                            </div>
+                        </div>
+
+                        <!-- Analog Pins -->
+                        <div class="pin-row analog-pins">
+                            <span class="pin-label">ANALOG IN</span>
+                            <div class="pins">
+                                <div class="pin" data-pin="A0">A0</div>
+                                <div class="pin" data-pin="A1">A1</div>
+                                <div class="pin" data-pin="A2">A2</div>
+                                <div class="pin" data-pin="A3">A3</div>
+                                <div class="pin" data-pin="A4">A4</div>
+                                <div class="pin" data-pin="A5">A5</div>
+                            </div>
+                        </div>
+
+                        <!-- MCU -->
+                        <div class="mcu">ATmega328P</div>
+
+                        <!-- LEDs -->
+                        <div class="onboard-leds">
+                            <div class="led-label">ON</div>
+                            <div class="led led-on"></div>
+                            <div class="led-label">TX</div>
+                            <div class="led led-tx"></div>
+                            <div class="led-label">RX</div>
+                            <div class="led led-rx"></div>
+                            <div class="led-label">L</div>
+                            <div class="led led-l" id="onboardLed"></div>
+                        </div>
+                    </div>
+
+                    <!-- Breadboard -->
+                    <div class="breadboard" id="breadboard">
+                        <div class="breadboard-label">Breadboard</div>
+                        <div class="power-rail positive">+</div>
+                        <div class="power-rail negative">-</div>
+
+                        <!-- Terminal Rows -->
+                        <div class="terminal-rows" id="terminalRows">
+                            <!-- Rows will be generated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Workspace for placed components -->
+                    <div class="workspace-area" id="workspaceArea">
+                        <!-- Components will be placed here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Assembly Steps Panel -->
+            <aside class="assembly-panel">
+                <h3 class="panel-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;">
+                        <path d="M9 11l3 3L22 4"/>
+                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                    </svg>
+                    Langkah Perakitan
+                </h3>
+                <div class="steps-list" id="stepsList">
+                    <!-- Steps will be rendered by JavaScript -->
+                </div>
+
+                <div class="panel-section mt-lg">
+                    <h3 class="panel-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="virtual-align:middle;margin-right:4px;">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="12" y1="16" x2="12" y2="12"/>
+                            <line x1="12" y1="8" x2="12.01" y2="8"/>
+                        </svg>
+                        Status
+                    </h3>
+                    <div class="status-display">
+                        <div class="status-item">
+                            <span class="status-label">Langkah Selesai:</span>
+                            <span class="status-value" id="completedSteps">0 / 6</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">Progress:</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-section mt-lg">
+                    <h3 class="panel-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                        </svg>
+                        Kontrol
+                    </h3>
+                    <div class="control-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="powerToggle">
+                            <span>Nyalakan Arduino</span>
+                        </label>
+                    </div>
+                    <div class="control-group">
+                        <button class="btn btn-primary btn-full" id="testCircuitBtn" disabled>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;">
+                                <polygon points="5 3 19 12 5 21 5 3"/>
+                            </svg>
+                            Test Rangkaian
+                        </button>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <script src="../js/simulations/arduino-assembly.js"></script>
+    <script>
+        function toggleIntro() {
+            const intro = document.getElementById('eduIntro');
+            intro.classList.toggle('collapsed');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tumbukan - SimuLab</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="sim-page">
+    <header class="sim-header">
+        <div class="sim-header-content">
+            <a href="../simulations.html" class="back-btn">← Kembali</a>
+            <h1 class="sim-title-header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24" style="vertical-align:middle;margin-right:8px;"><circle cx="6" cy="12" r="4"/><circle cx="18" cy="12" r="4"/><path d="M10 10l2-2 2 2"/><path d="M10 14l2 2 2-2"/></svg>Tumbukan</h1>
+        </div>
+    </header>
+    <main class="sim-container">
+        <!-- Educational Intro Section -->
+        <div class="edu-intro" id="eduIntro">
+            <div class="edu-intro-header" onclick="toggleIntro()">
+                <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" style="vertical-align:middle;margin-right:8px;"><path d="M12 2a8 8 0 0 1 8 8c0 3-2 5.5-4 7l-1 3H9l-1-3c-2-1.5-4-4-4-7a8 8 0 0 1 8-8z"/><path d="M9 22h6"/></svg>Pelajari Dulu!</h2>
+                <span class="edu-toggle" id="eduToggle">▼</span>
+            </div>
+            <div class="edu-intro-content" id="eduContent">
+                <div class="edu-grid">
+                    <div class="edu-card">
+                        <h3>📖 Hukum Kekekalan Momentum</h3>
+                        <p>Momentum total sistem tertutup adalah <strong>konstan</strong>. Saat dua benda bertumbukan, momentum sebelum = momentum sesudah.</p>
+                        <p style="text-align:center;font-weight:bold;color:#3B82F6;">m₁v₁ + m₂v₂ = m₁v₁' + m₂v₂'</p>
+                    </div>
+                    <div class="edu-card">
+                        <h3>🌍 Contoh di Kehidupan Nyata</h3>
+                        <ul>
+                            <li>🎱 Bola biliar bertumbukan</li>
+                            <li>🚗 Tabrakan mobil</li>
+                            <li>⚽ Tendangan bola sepak</li>
+                            <li>🏒 Pukulan hoki</li>
+                            <li>🎾 Raket memukul bola tenis</li>
+                        </ul>
+                    </div>
+                    <div class="edu-card">
+                        <h3>🎯 Tujuan Pembelajaran</h3>
+                        <ul>
+                            <li>Membedakan tumbukan elastis & tidak elastis</li>
+                            <li>Menghitung kecepatan setelah tumbukan</li>
+                            <li>Memahami kekekalan momentum</li>
+                            <li>Menganalisis energi kinetik saat tumbukan</li>
+                        </ul>
+                    </div>
+                    <div class="edu-card highlight">
+                        <h3>💡 Tips Eksperimen</h3>
+                        <p>Pada tumbukan <strong>elastis</strong>: energi kinetik kekal. Pada <strong>tidak elastis</strong>: benda menyatu dan energi berkurang!</p>
+                    </div>
+                </div>
+                <button class="btn btn-primary edu-start-btn" onclick="toggleIntro()">💥 Mulai Simulasi!</button>
+            </div>
+        </div>
+        <div class="sim-canvas-wrapper"><canvas id="simCanvas"></canvas></div>
+        <aside class="control-panel">
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="#EF4444" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><circle cx="12" cy="12" r="10"/></svg>Bola 1</h3>
+                <div class="control-group">
+                    <div class="control-label"><span>Massa</span><span class="control-value" id="m1V">2 kg</span></div>
+                    <input type="range" id="m1" min="1" max="10" value="2">
+                </div>
+                <div class="control-group">
+                    <div class="control-label"><span>Kecepatan</span><span class="control-value" id="v1V">5 m/s</span></div>
+                    <input type="range" id="v1" min="-10" max="10" value="5">
+                </div>
+            </div>
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="#3B82F6" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><circle cx="12" cy="12" r="10"/></svg>Bola 2</h3>
+                <div class="control-group">
+                    <div class="control-label"><span>Massa</span><span class="control-value" id="m2V">2 kg</span></div>
+                    <input type="range" id="m2" min="1" max="10" value="2">
+                </div>
+                <div class="control-group">
+                    <div class="control-label"><span>Kecepatan</span><span class="control-value" id="v2V">-3 m/s</span></div>
+                    <input type="range" id="v2" min="-10" max="10" value="-3">
+                </div>
+            </div>
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4"/></svg>Jenis Tumbukan</h3>
+                <div style="display:flex;gap:8px">
+                    <button class="btn btn-secondary type-btn active" data-type="elastic">Elastis</button>
+                    <button class="btn btn-secondary type-btn" data-type="inelastic">Tidak Elastis</button>
+                </div>
+                <button class="btn btn-primary mt-lg" id="startBtn" style="width:100%"><svg viewBox="0 0 24 24" fill="currentColor" width="12" height="12" style="vertical-align:middle;margin-right:4px;"><polygon points="5 3 19 12 5 21 5 3"/></svg>Mulai</button>
+            </div>
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><path d="M3 3v18h18"/><path d="M18 9l-5 5-4-4-6 6"/></svg>Momentum</h3>
+                <div class="data-grid">
+                    <div class="data-item">
+                        <div class="data-value" id="pBefore">16 kg·m/s</div>
+                        <div class="data-label">Sebelum</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-value" id="pAfter">16 kg·m/s</div>
+                        <div class="data-label">Sesudah</div>
+                    </div>
+                </div>
+            </div>
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><path d="M4 4h16"/><path d="M4 12h8"/><path d="M4 20h16"/><path d="M16 12l4 4-4 4"/></svg>Rumus</h3>
+                <p style="font-size:0.85rem;color:#666">p = mv | m₁v₁ + m₂v₂ = m₁v₁' + m₂v₂'</p>
+            </div>
+        </aside>
+    </main>
+    <script>
+        const canvas = document.getElementById('simCanvas'), ctx = canvas.getContext('2d');
+        let m1=2, m2=2, v1=5, v2=-3, type='elastic', running=false;
+        let b1={x:0,vx:0}, b2={x:0,vx:0}, collided=false;
+        
+        function resize() { canvas.width = canvas.parentElement.clientWidth; canvas.height = canvas.parentElement.clientHeight; reset(); }
+        
+        function reset() {
+            const r1 = 20+m1*3, r2 = 20+m2*3;
+            b1 = {x: canvas.width*0.25, vx: v1*3, r: r1};
+            b2 = {x: canvas.width*0.75, vx: v2*3, r: r2};
+            collided = false; running = false;
+            document.getElementById('startBtn').textContent = '▶️ Mulai';
+            updateMomentum();
+        }
+        
+        function updateMomentum() {
+            const pBefore = m1*v1 + m2*v2;
+            document.getElementById('pBefore').textContent = pBefore.toFixed(1) + ' kg·m/s';
+            document.getElementById('pAfter').textContent = pBefore.toFixed(1) + ' kg·m/s';
+        }
+        
+        function draw() {
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+            const cy = canvas.height/2;
+            
+            // Background
+            ctx.fillStyle = '#E0E7FF'; ctx.fillRect(0,0,canvas.width,canvas.height);
+            
+            // Track
+            ctx.fillStyle = '#C7D2FE'; ctx.fillRect(0,cy+50,canvas.width,20);
+            
+            // Ball 1
+            const g1 = ctx.createRadialGradient(b1.x-5,cy-5,0,b1.x,cy,b1.r);
+            g1.addColorStop(0,'#F87171'); g1.addColorStop(1,'#DC2626');
+            ctx.beginPath(); ctx.fillStyle = g1; ctx.arc(b1.x,cy,b1.r,0,Math.PI*2); ctx.fill();
+            ctx.fillStyle = '#FFF'; ctx.font = 'bold 14px Inter'; ctx.textAlign = 'center';
+            ctx.fillText(m1+'kg', b1.x, cy+5);
+            
+            // Ball 2
+            const g2 = ctx.createRadialGradient(b2.x-5,cy-5,0,b2.x,cy,b2.r);
+            g2.addColorStop(0,'#60A5FA'); g2.addColorStop(1,'#2563EB');
+            ctx.beginPath(); ctx.fillStyle = g2; ctx.arc(b2.x,cy,b2.r,0,Math.PI*2); ctx.fill();
+            ctx.fillStyle = '#FFF'; ctx.fillText(m2+'kg', b2.x, cy+5);
+            
+            // Velocity arrows
+            if (Math.abs(b1.vx) > 0.5) {
+                ctx.beginPath(); ctx.strokeStyle = '#DC2626'; ctx.lineWidth = 3;
+                ctx.moveTo(b1.x, cy-b1.r-10); ctx.lineTo(b1.x+b1.vx*5, cy-b1.r-10); ctx.stroke();
+            }
+            if (Math.abs(b2.vx) > 0.5) {
+                ctx.beginPath(); ctx.strokeStyle = '#2563EB'; ctx.lineWidth = 3;
+                ctx.moveTo(b2.x, cy-b2.r-10); ctx.lineTo(b2.x+b2.vx*5, cy-b2.r-10); ctx.stroke();
+            }
+        }
+        
+        function simulate() {
+            if (!running) return;
+            
+            b1.x += b1.vx * 0.5;
+            b2.x += b2.vx * 0.5;
+            
+            // Collision detection
+            const dist = Math.abs(b2.x - b1.x);
+            if (dist <= b1.r + b2.r && !collided) {
+                collided = true;
+                if (type === 'elastic') {
+                    const newV1 = ((m1-m2)*b1.vx + 2*m2*b2.vx)/(m1+m2);
+                    const newV2 = ((m2-m1)*b2.vx + 2*m1*b1.vx)/(m1+m2);
+                    b1.vx = newV1; b2.vx = newV2;
+                } else {
+                    const vFinal = (m1*b1.vx + m2*b2.vx)/(m1+m2);
+                    b1.vx = vFinal; b2.vx = vFinal;
+                }
+            }
+            
+            // Wall bounce
+            if (b1.x - b1.r < 0) { b1.x = b1.r; b1.vx *= -0.9; }
+            if (b1.x + b1.r > canvas.width) { b1.x = canvas.width - b1.r; b1.vx *= -0.9; }
+            if (b2.x - b2.r < 0) { b2.x = b2.r; b2.vx *= -0.9; }
+            if (b2.x + b2.r > canvas.width) { b2.x = canvas.width - b2.r; b2.vx *= -0.9; }
+        }
+        
+        function animate() { simulate(); draw(); requestAnimationFrame(animate); }
+        
+        document.getElementById('m1').addEventListener('input', e => { m1 = parseInt(e.target.value); document.getElementById('m1V').textContent = m1+' kg'; reset(); });
+        document.getElementById('v1').addEventListener('input', e => { v1 = parseInt(e.target.value); document.getElementById('v1V').textContent = v1+' m/s'; reset(); });
+        document.getElementById('m2').addEventListener('input', e => { m2 = parseInt(e.target.value); document.getElementById('m2V').textContent = m2+' kg'; reset(); });
+        document.getElementById('v2').addEventListener('input', e => { v2 = parseInt(e.target.value); document.getElementById('v2V').textContent = v2+' m/s'; reset(); });
+        document.querySelectorAll('.type-btn').forEach(b => b.addEventListener('click', () => {
+            document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+            b.classList.add('active'); type = b.dataset.type; reset();
+        }));
+        document.getElementById('startBtn').addEventListener('click', () => { 
+            if (running) { reset(); } else { running = true; document.getElementById('startBtn').textContent = '🔄 Reset'; }
+        });
+        
+        window.addEventListener('resize', resize);
+        window.addEventListener('load', () => { resize(); animate(); });
+        function toggleIntro(){document.getElementById('eduIntro').classList.toggle('collapsed');}
+    </script>
+</body>
+</html>

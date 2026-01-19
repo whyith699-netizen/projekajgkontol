@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gravitasi & Orbit - SimuLab</title>
+    <meta name="description" content="Simulasi interaktif gravitasi dan orbit planet. Pelajari hukum gravitasi Newton.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/sim-page.css">
+</head>
+<body class="sim-page">
+    <header class="sim-header">
+        <div class="sim-header-content">
+            <a href="../simulations.html" class="back-btn">← Kembali</a>
+            <h1 class="sim-title-header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24" style="vertical-align:middle;margin-right:8px;"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></svg>Gravitasi & Orbit</h1>
+        </div>
+    </header>
+
+    <main class="sim-container">
+        <!-- Educational Intro Section -->
+        <div class="edu-intro" id="eduIntro">
+            <div class="edu-intro-header" onclick="toggleIntro()">
+                <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" style="vertical-align:middle;margin-right:8px;"><path d="M12 2a8 8 0 0 1 8 8c0 3-2 5.5-4 7l-1 3H9l-1-3c-2-1.5-4-4-4-7a8 8 0 0 1 8-8z"/><path d="M9 22h6"/></svg>Pelajari Dulu!</h2>
+                <span class="edu-toggle" id="eduToggle">▼</span>
+            </div>
+            <div class="edu-intro-content" id="eduContent">
+                <div class="edu-grid">
+                    <div class="edu-card">
+                        <h3>📖 Hukum Gravitasi Newton</h3>
+                        <p>Setiap benda bermassa saling <strong>menarik</strong> satu sama lain dengan gaya yang berbanding lurus dengan hasil kali massa dan berbanding terbalik dengan kuadrat jarak.</p>
+                        <p style="text-align:center;font-weight:bold;color:#3B82F6;">F = G × m₁ × m₂ / r²</p>
+                    </div>
+                    <div class="edu-card">
+                        <h3>🌍 Contoh di Kehidupan Nyata</h3>
+                        <ul>
+                            <li>🌙 Bulan mengorbit Bumi</li>
+                            <li>🌍 Planet mengorbit Matahari</li>
+                            <li>🛰️ Satelit buatan</li>
+                            <li>🍎 Apel jatuh ke tanah</li>
+                            <li>🌊 Pasang surut air laut</li>
+                        </ul>
+                    </div>
+                    <div class="edu-card">
+                        <h3>🎯 Tujuan Pembelajaran</h3>
+                        <ul>
+                            <li>Memahami interaksi gravitasi antar benda</li>
+                            <li>Menghitung kecepatan orbital</li>
+                            <li>Mengamati orbit elips dan lingkaran</li>
+                            <li>Memahami hukum Kepler</li>
+                        </ul>
+                    </div>
+                    <div class="edu-card highlight">
+                        <h3>💡 Tips Eksperimen</h3>
+                        <p><strong>Klik dan drag</strong> pada canvas untuk menambahkan planet baru! Coba buat sistem tata surya mini dengan berbagai orbit.</p>
+                    </div>
+                </div>
+                <button class="btn btn-primary edu-start-btn" onclick="toggleIntro()">🌍 Mulai Simulasi!</button>
+            </div>
+        </div>
+        
+        <div class="sim-canvas-wrapper" style="background: #0a0a1a;">
+            <canvas id="simCanvas"></canvas>
+        </div>
+
+        <aside class="control-panel">
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>Skenario</h3>
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                    <button class="btn btn-secondary" onclick="loadPreset('earth')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" style="vertical-align:middle;margin-right:4px;"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/></svg>Bumi & Bulan</button>
+                    <button class="btn btn-secondary" onclick="loadPreset('solar')"><svg viewBox="0 0 24 24" fill="#FBBF24" width="14" height="14" style="vertical-align:middle;margin-right:4px;"><circle cx="12" cy="12" r="8"/></svg>Tata Surya Mini</button>
+                    <button class="btn btn-secondary" onclick="loadPreset('binary')"><svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14" style="vertical-align:middle;margin-right:4px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Bintang Biner</button>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><path d="M12 5v14M5 12h14"/></svg>Tambah Objek</h3>
+                <div class="control-group">
+                    <div class="control-label"><span>Massa</span><span class="control-value" id="massValue">1000</span></div>
+                    <input type="range" id="massSlider" min="100" max="50000" value="1000" step="100">
+                </div>
+                <div class="control-group">
+                    <div class="control-label"><span>Kec. Awal</span><span class="control-value" id="velValue">2.0</span></div>
+                    <input type="range" id="velSlider" min="0" max="5" value="2" step="0.1">
+                </div>
+                <p style="font-size:var(--font-size-sm);color:var(--gray-500);margin-top:var(--space-sm);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" style="vertical-align:middle;margin-right:4px;"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>Klik dan drag pada canvas untuk menambah planet</p>
+            </div>
+
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>Kontrol</h3>
+                <div class="control-group">
+                    <div class="control-label"><span>Kecepatan Waktu</span><span class="control-value" id="timeValue">1x</span></div>
+                    <input type="range" id="timeSlider" min="0.1" max="5" value="1" step="0.1">
+                </div>
+                <div class="control-group">
+                    <div class="control-label"><span>Konstanta G</span><span class="control-value" id="gValue">1.0</span></div>
+                    <input type="range" id="gSlider" min="0.1" max="3" value="1" step="0.1">
+                </div>
+                <div class="control-group">
+                    <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-bottom:8px;">
+                        <input type="checkbox" id="showTrails" checked style="width:18px;height:18px;accent-color:var(--primary);">
+                        <span>Tampilkan Jejak</span>
+                    </label>
+                    <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-bottom:8px;">
+                        <input type="checkbox" id="showVectors" style="width:18px;height:18px;accent-color:var(--primary);">
+                        <span>Tampilkan Vektor</span>
+                    </label>
+                    <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                        <input type="checkbox" id="showLabels" checked style="width:18px;height:18px;accent-color:var(--primary);">
+                        <span>Tampilkan Label</span>
+                    </label>
+                </div>
+                <div class="btn-group mt-lg">
+                    <button class="btn btn-primary" id="playBtn"><svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14" style="vertical-align:middle;margin-right:4px;"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>Pause</button>
+                    <button class="btn btn-secondary" id="clearBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" style="vertical-align:middle;margin-right:4px;"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Clear</button>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><path d="M3 3v18h18"/><path d="M18 9l-5 5-4-4-6 6"/></svg>Statistik</h3>
+                <div class="data-grid">
+                    <div class="data-item">
+                        <div class="data-value" id="bodyCount">0</div>
+                        <div class="data-label">Jumlah Objek</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-value" id="totalEnergy">0</div>
+                        <div class="data-label">Total Energi</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><path d="M4 4h16"/><path d="M4 12h8"/><path d="M4 20h16"/><path d="M16 12l4 4-4 4"/></svg>Rumus</h3>
+                <div style="font-size:var(--font-size-sm);color:var(--gray-600);line-height:1.8;">
+                    <p style="font-size:1.1em;text-align:center;margin:8px 0;">F = G · m₁ · m₂ / r²</p>
+                    <p><strong>Kec. Orbit:</strong> v = √(GM/r)</p>
+                    <p><strong>Periode:</strong> T = 2π√(r³/GM)</p>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <script src="../js/simulations/gravity.js"></script>
+    <script>
+        function toggleIntro() {
+            const intro = document.getElementById('eduIntro');
+            intro.classList.toggle('collapsed');
+        }
+    </script>
+</body>
+</html>

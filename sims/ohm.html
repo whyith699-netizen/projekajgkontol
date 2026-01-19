@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hukum Ohm - SimuLab</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/sim-page.css">
+</head>
+<body class="sim-page">
+    <header class="sim-header">
+        <div class="sim-header-content">
+            <a href="../simulations.html" class="back-btn">← Kembali</a>
+            <h1 class="sim-title-header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24" style="vertical-align:middle;margin-right:8px;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Hukum Ohm</h1>
+        </div>
+    </header>
+    <main class="sim-container">
+        <!-- Educational Intro Section -->
+        <div class="edu-intro" id="eduIntro">
+            <div class="edu-intro-header" onclick="toggleIntro()">
+                <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" style="vertical-align:middle;margin-right:8px;"><path d="M12 2a8 8 0 0 1 8 8c0 3-2 5.5-4 7l-1 3H9l-1-3c-2-1.5-4-4-4-7a8 8 0 0 1 8-8z"/><path d="M9 22h6"/></svg>Pelajari Dulu!</h2>
+                <span class="edu-toggle" id="eduToggle">▼</span>
+            </div>
+            <div class="edu-intro-content" id="eduContent">
+                <div class="edu-grid">
+                    <div class="edu-card">
+                        <h3>📖 Hukum Ohm</h3>
+                        <p>Hukum Ohm menyatakan bahwa <strong>arus listrik berbanding lurus dengan tegangan</strong> dan berbanding terbalik dengan hambatan rangkaian.</p>
+                        <p style="text-align:center;font-weight:bold;color:#3B82F6;">V = I × R</p>
+                    </div>
+                    <div class="edu-card">
+                        <h3>🌍 Contoh di Kehidupan Nyata</h3>
+                        <ul>
+                            <li>💡 Lampu rumah menyala</li>
+                            <li>📱 Pengisian baterai HP</li>
+                            <li>🔌 Kabel charger laptop</li>
+                            <li>🔋 Rangkaian elektronik</li>
+                            <li>⚡ Korsleting listrik</li>
+                        </ul>
+                    </div>
+                    <div class="edu-card">
+                        <h3>🎯 Tujuan Pembelajaran</h3>
+                        <ul>
+                            <li>Memahami hubungan V, I, dan R</li>
+                            <li>Menghitung arus dalam rangkaian</li>
+                            <li>Menghitung daya listrik (P = VI)</li>
+                            <li>Membaca kode warna resistor</li>
+                        </ul>
+                    </div>
+                    <div class="edu-card highlight">
+                        <h3>💡 Tips Eksperimen</h3>
+                        <p>Perhatikan <strong>kecerahan lampu</strong> saat mengubah tegangan dan hambatan! Arus besar = terang, arus kecil = redup.</p>
+                    </div>
+                </div>
+                <button class="btn btn-primary edu-start-btn" onclick="toggleIntro()">⚡ Mulai Simulasi!</button>
+            </div>
+        </div>
+        <div class="sim-canvas-wrapper"><canvas id="simCanvas"></canvas></div>
+        <aside class="control-panel">
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><rect x="6" y="6" width="12" height="12" rx="1"/><path d="M6 10h-4"/><path d="M6 14h-4"/><path d="M18 12h4"/></svg>Sumber Tegangan</h3>
+                <div class="control-group">
+                    <div class="control-label"><span>Tegangan (V)</span><span class="control-value" id="voltageValue">12 V</span></div>
+                    <input type="range" id="voltageSlider" min="1" max="24" value="12">
+                </div>
+            </div>
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6"/></svg>Resistor</h3>
+                <div class="control-group">
+                    <div class="control-label"><span>Hambatan (Ω)</span><span class="control-value" id="resistanceValue">100 Ω</span></div>
+                    <input type="range" id="resistanceSlider" min="10" max="1000" value="100" step="10">
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+                    <button class="btn btn-secondary preset-btn" data-r="47">47Ω</button>
+                    <button class="btn btn-secondary preset-btn" data-r="100">100Ω</button>
+                    <button class="btn btn-secondary preset-btn" data-r="220">220Ω</button>
+                    <button class="btn btn-secondary preset-btn" data-r="470">470Ω</button>
+                    <button class="btn btn-secondary preset-btn" data-r="1000">1kΩ</button>
+                </div>
+                <div style="margin-top:12px;padding:8px;background:#F3F4F6;border-radius:8px">
+                    <div style="display:flex;gap:4px;justify-content:center;margin-bottom:4px">
+                        <div id="band1" style="width:20px;height:30px;background:#8B4513;border-radius:2px"></div>
+                        <div id="band2" style="width:20px;height:30px;background:#000;border-radius:2px"></div>
+                        <div id="band3" style="width:20px;height:30px;background:#8B4513;border-radius:2px"></div>
+                    </div>
+                    <p id="bandLabel" style="font-size:0.75rem;text-align:center;color:#666">Coklat - Hitam - Coklat = 100Ω</p>
+                </div>
+            </div>
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><path d="M3 3v18h18"/><path d="M18 9l-5 5-4-4-6 6"/></svg>Hasil</h3>
+                <div class="data-grid">
+                    <div class="data-item"><div class="data-value" id="currentValue" style="color:#3B82F6">120 mA</div><div class="data-label">Arus (I)</div></div>
+                    <div class="data-item"><div class="data-value" id="powerValue" style="color:#F59E0B">1.44 W</div><div class="data-label">Daya (P)</div></div>
+                    <div class="data-item" style="grid-column:span 2"><div class="data-value" id="energyValue">0 J</div><div class="data-label">Energi</div></div>
+                </div>
+            </div>
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><path d="M12 2a8 8 0 0 1 8 8c0 3-2 5.5-4 7l-1 3H9l-1-3c-2-1.5-4-4-4-7a8 8 0 0 1 8-8z"/><path d="M9 22h6"/></svg>Lampu</h3>
+                <div style="text-align:center">
+                    <div id="bulbIcon" style="width:60px;height:60px;margin:0 auto;border-radius:50%;background:#FEF3C7;transition:all 0.3s"></div>
+                    <p id="bulbStatus" style="margin-top:8px;font-weight:600">Normal</p>
+                    <p id="brightnessPercent" style="font-size:0.85rem;color:#666">50%</p>
+                </div>
+            </div>
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><path d="M4 4h16"/><path d="M4 12h8"/><path d="M4 20h16"/><path d="M16 12l4 4-4 4"/></svg>Rumus</h3>
+                <p style="font-size:0.85rem;color:#666">V = I·R | P = V·I = I²R | E = P·t</p>
+            </div>
+        </aside>
+    </main>
+    <script src="../js/simulations/ohm.js"></script>
+    <script>function toggleIntro(){document.getElementById('eduIntro').classList.toggle('collapsed');}</script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kekekalan Energi - SimuLab</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="sim-page">
+    <header class="sim-header">
+        <div class="sim-header-content">
+            <a href="../simulations.html" class="back-btn">← Kembali</a>
+            <h1 class="sim-title-header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24" style="vertical-align:middle;margin-right:8px;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Kekekalan Energi</h1>
+        </div>
+    </header>
+    <main class="sim-container">
+        <!-- Educational Intro Section -->
+        <div class="edu-intro" id="eduIntro">
+            <div class="edu-intro-header" onclick="toggleIntro()">
+                <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" style="vertical-align:middle;margin-right:8px;"><path d="M12 2a8 8 0 0 1 8 8c0 3-2 5.5-4 7l-1 3H9l-1-3c-2-1.5-4-4-4-7a8 8 0 0 1 8-8z"/><path d="M9 22h6"/></svg>Pelajari Dulu!</h2>
+                <span class="edu-toggle" id="eduToggle">▼</span>
+            </div>
+            <div class="edu-intro-content" id="eduContent">
+                <div class="edu-grid">
+                    <div class="edu-card">
+                        <h3>📖 Hukum Kekekalan Energi</h3>
+                        <p>Energi tidak dapat diciptakan atau dimusnahkan, hanya dapat <strong>berubah bentuk</strong>. Total energi mekanik (kinetik + potensial) selalu konstan.</p>
+                        <p style="text-align:center;font-weight:bold;color:#3B82F6;">EK + EP = Konstan</p>
+                    </div>
+                    <div class="edu-card">
+                        <h3>🌍 Contoh di Kehidupan Nyata</h3>
+                        <ul>
+                            <li>🎢 Roller coaster di taman bermain</li>
+                            <li>⛷️ Pemain ski menuruni bukit</li>
+                            <li>🛹 Skateboard di half-pipe</li>
+                            <li>🎿 Pendulum Foucault</li>
+                        </ul>
+                    </div>
+                    <div class="edu-card">
+                        <h3>🎯 Tujuan Pembelajaran</h3>
+                        <ul>
+                            <li>Memahami energi kinetik (EK = ½mv²)</li>
+                            <li>Memahami energi potensial (EP = mgh)</li>
+                            <li>Mengamati konversi EK ↔ EP</li>
+                            <li>Pengaruh gesekan terhadap energi</li>
+                        </ul>
+                    </div>
+                    <div class="edu-card highlight">
+                        <h3>💡 Tips Eksperimen</h3>
+                        <p>Perhatikan bar energi! Saat bola di puncak: <strong>EP maksimum</strong>. Saat di dasar: <strong>EK maksimum</strong>. Total selalu sama!</p>
+                    </div>
+                </div>
+                <button class="btn btn-primary edu-start-btn" onclick="toggleIntro()">🎢 Mulai Simulasi!</button>
+            </div>
+        </div>
+        <div class="sim-canvas-wrapper"><canvas id="simCanvas"></canvas></div>
+        <aside class="control-panel">
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><path d="M3 18c0 0 3-6 6-6s3 6 6 6 3-6 6-6"/></svg>Trek</h3>
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                    <button class="btn btn-secondary track-btn active" data-track="halfpipe">🛹 Half-pipe</button>
+                    <button class="btn btn-secondary track-btn" data-track="ramp">📐 Lereng</button>
+                </div>
+            </div>
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>Parameter</h3>
+                <div class="control-group">
+                    <div class="control-label"><span>Ketinggian</span><span class="control-value" id="hVal">80%</span></div>
+                    <input type="range" id="hSlider" min="20" max="100" value="80">
+                </div>
+                <div class="control-group">
+                    <div class="control-label"><span>Gesekan</span><span class="control-value" id="fVal">0%</span></div>
+                    <input type="range" id="fSlider" min="0" max="10" value="0">
+                </div>
+                <button class="btn btn-primary mt-lg" id="resetBtn" style="width:100%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" style="vertical-align:middle;margin-right:4px;"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>Reset</button>
+            </div>
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Energi</h3>
+                <div style="margin-bottom:12px">
+                    <div style="display:flex;justify-content:space-between"><span><svg viewBox="0 0 24 24" fill="#3B82F6" width="12" height="12" style="vertical-align:middle;margin-right:4px;"><circle cx="12" cy="12" r="10"/></svg>Kinetik</span><span id="keV">0 J</span></div>
+                    <div style="height:16px;background:#E2E8F0;border-radius:8px;overflow:hidden"><div id="keB" style="height:100%;background:#3B82F6;width:0%"></div></div>
+                </div>
+                <div style="margin-bottom:12px">
+                    <div style="display:flex;justify-content:space-between"><span><svg viewBox="0 0 24 24" fill="#22C55E" width="12" height="12" style="vertical-align:middle;margin-right:4px;"><circle cx="12" cy="12" r="10"/></svg>Potensial</span><span id="peV">0 J</span></div>
+                    <div style="height:16px;background:#E2E8F0;border-radius:8px;overflow:hidden"><div id="peB" style="height:100%;background:#22C55E;width:100%"></div></div>
+                </div>
+                <div style="padding:8px;background:#FEF3C7;border-radius:8px;text-align:center"><strong>Total: <span id="totV">0 J</span></strong></div>
+            </div>
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><path d="M4 4h16"/><path d="M4 12h8"/><path d="M4 20h16"/><path d="M16 12l4 4-4 4"/></svg>Rumus</h3>
+                <p style="font-size:0.85rem;color:#666">EK = ½mv² | EP = mgh | EM = EK + EP = konstan</p>
+            </div>
+        </aside>
+    </main>
+    <script>
+        const canvas = document.getElementById('simCanvas'), ctx = canvas.getContext('2d');
+        let track = 'halfpipe', startH = 0.8, friction = 0, ball = {x:0,y:0,vx:0}, trail = [], initE = 0;
+        const g = 9.8, m = 1;
+        
+        function resize() { canvas.width = canvas.parentElement.clientWidth; canvas.height = canvas.parentElement.clientHeight; reset(); }
+        
+        function getY(x) {
+            const w = canvas.width, h = canvas.height, gY = h - 60;
+            if (track === 'halfpipe') {
+                const cx = w/2, r = w*0.35, d = Math.abs(x-cx);
+                return d < r ? gY - Math.sqrt(r*r - d*d)*0.5 : gY - h*0.4;
+            }
+            return x < w*0.3 ? gY - h*0.5*(1-x/(w*0.3)) : gY;
+        }
+        
+        function reset() {
+            const startX = track === 'halfpipe' ? canvas.width*0.15 : canvas.width*0.05;
+            ball = {x: startX, y: getY(startX), vx: 0};
+            initE = m * g * (canvas.height - 60 - ball.y) / 100;
+            trail = [];
+        }
+        
+        function draw() {
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+            const gY = canvas.height - 60;
+            
+            // Background & ground
+            ctx.fillStyle = '#FEE2E2'; ctx.fillRect(0,0,canvas.width,canvas.height);
+            ctx.fillStyle = '#4ADE80'; ctx.fillRect(0,gY,canvas.width,60);
+            
+            // Track
+            ctx.beginPath(); ctx.strokeStyle = '#8B4513'; ctx.lineWidth = 6;
+            for (let x = 0; x <= canvas.width; x += 5) { const y = getY(x); x === 0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y); }
+            ctx.stroke();
+            
+            // Trail
+            trail.forEach((p,i) => { ctx.beginPath(); ctx.fillStyle = `rgba(239,68,68,${i/trail.length*0.5})`; ctx.arc(p.x,p.y,3,0,Math.PI*2); ctx.fill(); });
+            
+            // Ball
+            ctx.beginPath();
+            const grad = ctx.createRadialGradient(ball.x-3,ball.y-18,0,ball.x,ball.y-15,12);
+            grad.addColorStop(0,'#F87171'); grad.addColorStop(1,'#DC2626');
+            ctx.fillStyle = grad; ctx.arc(ball.x, ball.y-15, 12, 0, Math.PI*2); ctx.fill();
+            
+            // Energy calc
+            const h = Math.max(0,(gY-(ball.y-15))/100), v = Math.abs(ball.vx)/10;
+            const ke = 0.5*m*v*v, pe = m*g*h, tot = ke+pe;
+            document.getElementById('keV').textContent = ke.toFixed(1)+' J';
+            document.getElementById('peV').textContent = pe.toFixed(1)+' J';
+            document.getElementById('totV').textContent = initE.toFixed(1)+' J';
+            document.getElementById('keB').style.width = (initE>0?ke/initE*100:0)+'%';
+            document.getElementById('peB').style.width = (initE>0?pe/initE*100:0)+'%';
+        }
+        
+        function simulate() {
+            const slope = (getY(ball.x+2)-getY(ball.x-2))/4;
+            ball.vx += g * Math.sin(Math.atan(slope)) * 5;
+            ball.vx *= (1 - friction*0.01);
+            ball.x += ball.vx * 0.5;
+            ball.y = getY(ball.x);
+            if (ball.x < 10) { ball.x = 10; ball.vx = Math.abs(ball.vx)*0.95; }
+            if (ball.x > canvas.width-10) { ball.x = canvas.width-10; ball.vx = -Math.abs(ball.vx)*0.95; }
+            trail.push({x:ball.x,y:ball.y-15}); if (trail.length>80) trail.shift();
+        }
+        
+        function animate() { simulate(); draw(); requestAnimationFrame(animate); }
+        
+        document.querySelectorAll('.track-btn').forEach(b => b.addEventListener('click', () => {
+            document.querySelectorAll('.track-btn').forEach(b => b.classList.remove('active'));
+            b.classList.add('active'); track = b.dataset.track; reset();
+        }));
+        document.getElementById('hSlider').addEventListener('input', e => { startH = e.target.value/100; document.getElementById('hVal').textContent = e.target.value+'%'; reset(); });
+        document.getElementById('fSlider').addEventListener('input', e => { friction = parseFloat(e.target.value); document.getElementById('fVal').textContent = e.target.value+'%'; });
+        document.getElementById('resetBtn').addEventListener('click', reset);
+        window.addEventListener('resize', resize);
+        window.addEventListener('load', () => { resize(); animate(); });
+        function toggleIntro(){document.getElementById('eduIntro').classList.toggle('collapsed');}
+    </script>
+</body>
+</html>

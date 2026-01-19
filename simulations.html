@@ -1,0 +1,1957 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semua Simulasi - SimuLab</title>
+    <meta name="description" content="Jelajahi semua simulasi interaktif untuk pembelajaran sains.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/progress.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/transitions.js" defer></script>
+    <style>
+        html, body {
+            height: 100%;
+            overflow-x: hidden;
+        }
+        
+        body {
+            overflow-y: auto;
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none; /* IE/Edge */
+        }
+        
+        body::-webkit-scrollbar {
+            display: none; /* Chrome/Safari/Opera */
+        }
+        
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        .page-header {
+            background: var(--gradient-hero);
+            padding: var(--space-xl) var(--space-xl) var(--space-2xl);
+        }
+        
+        .page-header-content {
+            max-width: 100%;
+            margin: 0 auto;
+        }
+        
+        .page-title {
+            color: var(--white);
+            font-size: var(--font-size-4xl);
+            font-weight: 800;
+            margin-top: var(--space-xl);
+        }
+        
+        .page-subtitle {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: var(--font-size-lg);
+            margin-top: var(--space-sm);
+        }
+        
+        .main-content {
+            display: flex;
+            gap: var(--space-lg);
+            margin: 0;
+            padding: var(--space-lg);
+            flex: 1;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        
+        /* Sidebar Filter */
+        .filter-sidebar {
+            width: 260px;
+            flex-shrink: 0;
+        }
+        
+        .filter-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            box-shadow: var(--shadow-card);
+            position: sticky;
+            top: var(--space-lg);
+        }
+        
+        .filter-title {
+            font-size: var(--font-size-lg);
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: var(--space-lg);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+        
+        .filter-section {
+            margin-bottom: var(--space-lg);
+            padding-bottom: var(--space-lg);
+            border-bottom: 1px solid var(--gray-200);
+        }
+        
+        .filter-section:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .filter-section-title {
+            font-size: var(--font-size-sm);
+            font-weight: 600;
+            color: var(--gray-500);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: var(--space-md);
+        }
+        
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            padding: var(--space-sm);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: background var(--transition-fast);
+        }
+        
+        .filter-option:hover {
+            background: var(--gray-100);
+        }
+        
+        .filter-option input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+        }
+        
+        .filter-option label {
+            cursor: pointer;
+            font-size: var(--font-size-sm);
+            color: var(--gray-700);
+        }
+        
+        .filter-count {
+            margin-left: auto;
+            background: var(--gray-100);
+            padding: 2px 8px;
+            border-radius: var(--radius-full);
+            font-size: var(--font-size-xs);
+            color: var(--gray-500);
+        }
+        
+        /* Search & Sort Bar */
+        .controls-bar {
+            display: flex;
+            gap: var(--space-md);
+            margin-bottom: var(--space-xl);
+        }
+        
+        .search-box {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            background: var(--white);
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius-full);
+            padding: var(--space-sm) var(--space-md);
+            transition: border-color var(--transition-fast);
+        }
+        
+        .search-box:focus-within {
+            border-color: var(--primary);
+        }
+        
+        .search-box input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: var(--font-size-base);
+            font-family: inherit;
+        }
+        
+        .search-icon {
+            color: var(--gray-400);
+            font-size: 1.25rem;
+        }
+        
+        .sort-select {
+            padding: var(--space-sm) var(--space-md);
+            background: var(--white);
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius-full);
+            font-family: inherit;
+            font-size: var(--font-size-sm);
+            color: var(--gray-700);
+            cursor: pointer;
+        }
+        
+        /* Results */
+        .results-section {
+            flex: 1;
+        }
+        
+        .results-count {
+            font-size: var(--font-size-sm);
+            color: var(--gray-500);
+            margin-bottom: var(--space-md);
+        }
+        
+        @media (max-width: 900px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .filter-sidebar {
+                width: 100%;
+            }
+            
+            .filter-card {
+                position: static;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="page-header">
+        <nav class="nav">
+            <a href="index.html" class="logo">
+                <div class="logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="28" height="28"><path d="M9 3h6v7l4.5 7a3 3 0 0 1-2.5 4.5H7a3 3 0 0 1-2.5-4.5L9 10V3z"/><path d="M9 3h6"/><path d="M6 14h12"/></svg></div>
+                <span class="logo-text">Simu<span>Lab</span></span>
+            </a>
+            <div class="nav-links">
+                <a href="simulations.html" class="nav-link" data-i18n="nav.simulations">Simulasi</a>
+                <a href="dashboard.html" class="nav-link dashboard-link" style="display:none;" data-i18n="nav.dashboard">Dashboard</a>
+                <a href="#" class="nav-link" data-i18n="nav.about">Tentang</a>
+                <a href="#" class="nav-link" data-i18n="nav.help">Bantuan</a>
+                <button class="lang-toggle" id="langToggle" title="Switch Language">
+                    <span class="lang-flag">🇮🇩</span>
+                    <span class="lang-code">ID</span>
+                </button>
+                <a href="login.html" class="nav-btn auth-button" data-i18n="nav.login">Masuk</a>
+            </div>
+        </nav>
+        
+        <div class="page-header-content">
+            <h1 class="page-title" data-i18n="page.allSimulations">Semua Simulasi</h1>
+            <p class="page-subtitle" data-i18n="page.allSimulationsSubtitle">Temukan simulasi interaktif untuk membantu belajar sains</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Filter Sidebar -->
+        <aside class="filter-sidebar">
+            <div class="filter-card">
+                <h2 class="filter-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" style="vertical-align:middle;margin-right:6px;"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>Filter</h2>
+                
+                <div class="filter-section">
+                    <h3 class="filter-section-title">Mata Pelajaran</h3>
+                    <div class="filter-option">
+                        <input type="checkbox" id="physics" checked>
+                        <label for="physics">Fisika</label>
+                        <span class="filter-count">12</span>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="math" checked>
+                        <label for="math">Matematika</label>
+                        <span class="filter-count">2</span>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="chemistry" checked>
+                        <label for="chemistry">Kimia</label>
+                        <span class="filter-count">2</span>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="biology" checked>
+                        <label for="biology">Biologi</label>
+                        <span class="filter-count">2</span>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="earth" checked>
+                        <label for="earth">Bumi & Luar Angkasa</label>
+                        <span class="filter-count">2</span>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="computer" checked>
+                        <label for="computer">Komputer</label>
+                        <span class="filter-count">1</span>
+                    </div>
+                </div>
+                
+                <div class="filter-section">
+                    <h3 class="filter-section-title">Tingkat Kelas</h3>
+                    <div class="filter-option">
+                        <input type="checkbox" id="smp" checked>
+                        <label for="smp">SMP (7-9)</label>
+                        <span class="filter-count">10</span>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="sma" checked>
+                        <label for="sma">SMA (10-12)</label>
+                        <span class="filter-count">15</span>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="uni">
+                        <label for="uni">Universitas</label>
+                        <span class="filter-count">5</span>
+                    </div>
+                </div>
+                
+                <div class="filter-section">
+                    <h3 class="filter-section-title">Tipe</h3>
+                    <div class="filter-option">
+                        <input type="checkbox" id="interactive" checked>
+                        <label for="interactive">Interaktif</label>
+                        <span class="filter-count">20</span>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="virtual-lab">
+                        <label for="virtual-lab">Virtual Lab</label>
+                        <span class="filter-count">8</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Results -->
+        <section class="results-section">
+            <div class="controls-bar">
+                <div class="search-box">
+                    <span class="search-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></span>
+                    <input type="text" placeholder="Cari simulasi..." id="searchInput">
+                </div>
+                <select class="sort-select" id="sortSelect">
+                    <option value="popular">Paling Populer</option>
+                    <option value="newest">Terbaru</option>
+                    <option value="name-asc">Nama (A-Z)</option>
+                    <option value="name-desc">Nama (Z-A)</option>
+                </select>
+            </div>
+            
+            <p class="results-count"><span id="resultCount">12</span> simulasi ditemukan</p>
+            
+            <div class="simulations-grid" id="simulationsGrid">
+                <!-- Projectile Motion -->
+                <a href="sims/projectile.html" class="sim-card" data-category="physics" data-name="Gerak Parabola">
+                    <div class="sim-preview">
+                        <canvas id="preview-projectile"></canvas>
+                        <span class="sim-badge"><svg viewBox="0 0 24 24" fill="currentColor" width="12" height="12"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Populer</span>
+                    </div>
+                    <div class="sim-content">
+                        <h3 class="sim-title">Gerak Parabola</h3>
+                        <p class="sim-description">Pelajari gerak peluru dengan mengubah sudut dan kecepatan awal.</p>
+                        <div class="sim-tags">
+                            <span class="tag physics">Fisika</span>
+                            <span class="tag math">Kinematika</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Wave Simulation -->
+                <a href="sims/wave.html" class="sim-card" data-category="physics" data-name="Gelombang">
+                    <div class="sim-preview" style="background: #1E293B;">
+                        <canvas id="preview-wave"></canvas>
+                        <span class="sim-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg> Baru</span>
+                    </div>
+                    <div class="sim-content">
+                        <h3 class="sim-title">Gelombang</h3>
+                        <p class="sim-description">Visualisasikan gelombang sinus dan pahami konsep interferensi.</p>
+                        <div class="sim-tags">
+                            <span class="tag physics">Fisika</span>
+                            <span class="tag physics">Gelombang</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Gravity Simulation -->
+                <a href="sims/gravity.html" class="sim-card" data-category="physics" data-name="Gravitasi dan Orbit">
+                    <div class="sim-preview" style="background: #0F172A;">
+                        <canvas id="preview-gravity"></canvas>
+                    </div>
+                    <div class="sim-content">
+                        <h3 class="sim-title">Gravitasi & Orbit</h3>
+                        <p class="sim-description">Simulasikan orbit planet dan pahami hukum gravitasi Newton.</p>
+                        <div class="sim-tags">
+                            <span class="tag physics">Fisika</span>
+                            <span class="tag earth">Astronomi</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Pendulum -->
+                <a href="sims/pendulum.html" class="sim-card" data-category="physics" data-name="Bandul Sederhana">
+                    <div class="sim-preview" style="background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);">
+                        <canvas id="preview-pendulum"></canvas>
+                        <span class="sim-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Interaktif</span>
+                    </div>
+                    <div class="sim-content">
+                        <h3 class="sim-title">Bandul Sederhana</h3>
+                        <p class="sim-description">Pelajari gerak harmonik sederhana dengan bandul.</p>
+                        <div class="sim-tags">
+                            <span class="tag physics">Fisika</span>
+                            <span class="tag physics">Mekanika</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Friction -->
+                <a href="sims/friction.html" class="sim-card" data-category="physics" data-name="Gaya Gesek">
+                    <div class="sim-preview" style="background: linear-gradient(135deg, #D1FAE5 0%, #A7F3D0 100%);">
+                        <canvas id="preview-friction"></canvas>
+                    </div>
+                    <div class="sim-content">
+                        <h3 class="sim-title">Gaya Gesek</h3>
+                        <p class="sim-description">Eksperimen dengan gaya gesek pada berbagai permukaan.</p>
+                        <div class="sim-tags">
+                            <span class="tag physics">Fisika</span>
+                            <span class="tag physics">Dinamika</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Ohm's Law -->
+                <a href="sims/ohm.html" class="sim-card" data-category="physics" data-name="Hukum Ohm">
+                    <div class="sim-preview" style="background: #F8FAFC;">
+                        <canvas id="preview-ohm"></canvas>
+                    </div>
+                    <div class="sim-content">
+                        <h3 class="sim-title">Hukum Ohm</h3>
+                        <p class="sim-description">Rangkaian listrik sederhana dengan resistor dan baterai.</p>
+                        <div class="sim-tags">
+                            <span class="tag physics">Fisika</span>
+                            <span class="tag physics">Listrik</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Buoyancy -->
+                <a href="sims/buoyancy.html" class="sim-card" data-category="physics" data-name="Gaya Apung">
+                    <div class="sim-preview" style="background: linear-gradient(180deg, #87CEEB 0%, #3B82F6 50%);">
+                        <canvas id="preview-buoyancy"></canvas>
+                    </div>
+                    <div class="sim-content">
+                        <h3 class="sim-title">Gaya Apung</h3>
+                        <p class="sim-description">Eksperimen hukum Archimedes dengan berbagai benda.</p>
+                        <div class="sim-tags">
+                            <span class="tag physics">Fisika</span>
+                            <span class="tag physics">Fluida</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Energy Conservation -->
+                <a href="sims/energy.html" class="sim-card" data-category="physics" data-name="Kekekalan Energi">
+                    <div class="sim-preview" style="background: linear-gradient(135deg, #FEE2E2 0%, #FECACA 100%);">
+                        <canvas id="preview-energy"></canvas>
+                    </div>
+                    <div class="sim-content">
+                        <h3 class="sim-title">Kekekalan Energi</h3>
+                        <p class="sim-description">Visualisasi perubahan energi kinetik dan potensial.</p>
+                        <div class="sim-tags">
+                            <span class="tag physics">Fisika</span>
+                            <span class="tag physics">Energi</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Collision -->
+                <a href="sims/collision.html" class="sim-card" data-category="physics" data-name="Tumbukan">
+                    <div class="sim-preview" style="background: #E0E7FF;">
+                        <canvas id="preview-collision"></canvas>
+                    </div>
+                    <div class="sim-content">
+                        <h3 class="sim-title">Tumbukan</h3>
+                        <p class="sim-description">Simulasi tumbukan elastis dan tidak elastis.</p>
+                        <div class="sim-tags">
+                            <span class="tag physics">Fisika</span>
+                            <span class="tag physics">Momentum</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Lens -->
+                <a href="sims/lens.html" class="sim-card" data-category="physics" data-name="Lensa">
+                    <div class="sim-preview" style="background: #F3E8FF;">
+                        <canvas id="preview-lens"></canvas>
+                    </div>
+                    <div class="sim-content">
+                        <h3 class="sim-title">Lensa & Cermin</h3>
+                        <p class="sim-description">Pelajari pembiasan dan pemantulan cahaya.</p>
+                        <div class="sim-tags">
+                            <span class="tag physics">Fisika</span>
+                            <span class="tag physics">Optik</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Sound Waves -->
+                <a href="sims/sound.html" class="sim-card" data-category="physics" data-name="Gelombang Bunyi">
+                    <div class="sim-preview" style="background: #FEF9C3;">
+                        <canvas id="preview-sound"></canvas>
+                    </div>
+                    <div class="sim-content">
+                        <h3 class="sim-title">Gelombang Bunyi</h3>
+                        <p class="sim-description">Visualisasi frekuensi, amplitudo, dan resonansi.</p>
+                        <div class="sim-tags">
+                            <span class="tag physics">Fisika</span>
+                            <span class="tag physics">Bunyi</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Thermal -->
+                <a href="sims/thermal.html" class="sim-card" data-category="physics" data-name="Perpindahan Kalor" data-sim="thermal">
+                    <div class="sim-preview" style="background: linear-gradient(135deg, #FFEDD5 0%, #FED7AA 100%);">
+                        <canvas id="preview-thermal"></canvas>
+                    </div>
+                    <div class="sim-content">
+                        <h3 class="sim-title">Perpindahan Kalor</h3>
+                        <p class="sim-description">Konduksi, konveksi, dan radiasi panas.</p>
+                        <div class="sim-tags">
+                            <span class="tag physics">Fisika</span>
+                            <span class="tag physics">Termodinamika</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Function Grapher (NEW) -->
+                <a href="sims/function-graph.html" class="sim-card" data-category="math" data-name="Grafik Fungsi" data-sim="function-graph">
+                    <div class="sim-preview" style="background: linear-gradient(135deg, #EDE9FE 0%, #DDD6FE 100%);">
+                        <canvas id="preview-function-graph"></canvas>
+                        <span class="sim-badge">Baru</span>
+                    </div>
+                    <div class="sim-content">
+                        <h3 class="sim-title">Grafik Fungsi Matematika</h3>
+                        <p class="sim-description">Visualisasikan fungsi linear, kuadrat, dan trigonometri.</p>
+                        <div class="sim-tags">
+                            <span class="tag math">Matematika</span>
+                            <span class="tag math">Aljabar</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Statistics (NEW) -->
+                <a href="sims/statistics.html" class="sim-card" data-category="math" data-name="Statistik Visual" data-sim="statistics">
+                    <div class="sim-preview" style="background: linear-gradient(135deg, #F3E8FF 0%, #E9D5FF 100%);">
+                        <canvas id="preview-statistics"></canvas>
+                        <span class="sim-badge">Baru</span>
+                    </div>
+                    <div class="sim-content">
+                        <h3 class="sim-title">Visualisasi Statistik</h3>
+                        <p class="sim-description">Mean, median, modus, dan standar deviasi visual.</p>
+                        <div class="sim-tags">
+                            <span class="tag math">Matematika</span>
+                            <span class="tag math">Statistika</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Periodic Table (NEW) -->
+                <a href="sims/periodic.html" class="sim-card" data-category="chemistry" data-name="Tabel Periodik" data-sim="periodic">
+                    <div class="sim-preview" style="background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);">
+                        <canvas id="preview-periodic"></canvas>
+                        <span class="sim-badge">Baru</span>
+                    </div>
+                    <div class="sim-content">
+                        <h3 class="sim-title">Tabel Periodik Interaktif</h3>
+                        <p class="sim-description">Jelajahi unsur-unsur dan sifat kimianya.</p>
+                        <div class="sim-tags">
+                            <span class="tag chemistry">Kimia</span>
+                            <span class="tag chemistry">Unsur</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- pH Lab (NEW) -->
+                <a href="sims/ph-lab.html" class="sim-card" data-category="chemistry" data-name="Laboratorium pH" data-sim="ph-lab">
+                    <div class="sim-preview" style="background: linear-gradient(135deg, #D1FAE5 0%, #A7F3D0 100%);">
+                        <canvas id="preview-ph-lab"></canvas>
+                        <span class="sim-badge">Baru</span>
+                    </div>
+                    <div class="sim-content">
+                        <h3 class="sim-title">Laboratorium pH</h3>
+                        <p class="sim-description">Eksperimen asam-basa dengan indikator warna.</p>
+                        <div class="sim-tags">
+                            <span class="tag chemistry">Kimia</span>
+                            <span class="tag chemistry">Asam-Basa</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- DNA Replication (NEW) -->
+                <a href="sims/dna.html" class="sim-card" data-category="biology" data-name="Replikasi DNA" data-sim="dna">
+                    <div class="sim-preview" style="background: linear-gradient(135deg, #FCE7F3 0%, #FBCFE8 100%);">
+                        <canvas id="preview-dna"></canvas>
+                        <span class="sim-badge">Baru</span>
+                    </div>
+                    <div class="sim-content">
+                        <h3 class="sim-title">Replikasi DNA</h3>
+                        <p class="sim-description">Animasi proses duplikasi DNA double helix.</p>
+                        <div class="sim-tags">
+                            <span class="tag biology">Biologi</span>
+                            <span class="tag biology">Genetika</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Mitosis (NEW) -->
+                <a href="sims/mitosis.html" class="sim-card" data-category="biology" data-name="Pembelahan Sel" data-sim="mitosis">
+                    <div class="sim-preview" style="background: linear-gradient(135deg, #F0ABFC 0%, #E879F9 100%);">
+                        <canvas id="preview-mitosis"></canvas>
+                        <span class="sim-badge">Baru</span>
+                    </div>
+                    <div class="sim-content">
+                        <h3 class="sim-title">Pembelahan Sel (Mitosis)</h3>
+                        <p class="sim-description">Visualisasi 6 tahap pembelahan sel mitosis.</p>
+                        <div class="sim-tags">
+                            <span class="tag biology">Biologi</span>
+                            <span class="tag biology">Sel</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Water Cycle (NEW) -->
+                <a href="sims/water-cycle.html" class="sim-card" data-category="earth" data-name="Siklus Air" data-sim="water-cycle">
+                    <div class="sim-preview" style="background: linear-gradient(135deg, #BAE6FD 0%, #7DD3FC 100%);">
+                        <canvas id="preview-water-cycle"></canvas>
+                        <span class="sim-badge">Baru</span>
+                    </div>
+                    <div class="sim-content">
+                        <h3 class="sim-title">Siklus Air</h3>
+                        <p class="sim-description">Evaporasi, kondensasi, presipitasi, dan akumulasi.</p>
+                        <div class="sim-tags">
+                            <span class="tag earth">Bumi</span>
+                            <span class="tag earth">Hidrologi</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Moon Phases (NEW) -->
+                <a href="sims/moon.html" class="sim-card" data-category="earth" data-name="Fase Bulan" data-sim="moon">
+                    <div class="sim-preview" style="background: #1E293B;">
+                        <canvas id="preview-moon"></canvas>
+                        <span class="sim-badge">Baru</span>
+                    </div>
+                    <div class="sim-content">
+                        <h3 class="sim-title">Fase Bulan</h3>
+                        <p class="sim-description">Visualisasi 8 fase bulan dengan kalkulator tanggal.</p>
+                        <div class="sim-tags">
+                            <span class="tag earth">Astronomi</span>
+                            <span class="tag earth">Bulan</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Arduino Assembly Virtual Lab (NEW) -->
+                <a href="sims/arduino-assembly.html" class="sim-card" data-category="computer" data-name="Perakitan Arduino" data-sim="arduino-assembly">
+                    <div class="sim-preview" style="background: linear-gradient(135deg, #cffafe 0%, #a5f3fc 100%);">
+                        <canvas id="preview-arduino-assembly"></canvas>
+                        <span class="sim-badge" style="background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);">Virtual Lab</span>
+                    </div>
+                    <div class="sim-content">
+                        <h3 class="sim-title">Perakitan Arduino</h3>
+                        <p class="sim-description">Virtual Lab untuk belajar merakit rangkaian Arduino dengan LED, resistor, dan push button.</p>
+                        <div class="sim-tags">
+                            <span class="tag computer" style="background: #06b6d4;">Komputer</span>
+                            <span class="tag computer">Elektronika</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24" style="vertical-align:middle;margin-right:8px;"><path d="M9 3h6v7l4.5 7a3 3 0 0 1-2.5 4.5H7a3 3 0 0 1-2.5-4.5L9 10V3z"/><path d="M9 3h6"/><path d="M6 14h12"/></svg>SimuLab</div>
+            <p class="footer-text">© 2026 SimuLab. Dibuat dengan <svg viewBox="0 0 24 24" fill="#EF4444" width="16" height="16" style="vertical-align:middle;"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg> untuk pendidikan Indonesia.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Filter system configuration
+        const FilterSystem = {
+            categories: ['physics', 'math', 'chemistry', 'biology', 'earth', 'computer'],
+            levels: ['smp', 'sma', 'uni'],
+            types: ['interactive', 'virtual-lab'],
+
+            init() {
+                this.setupCategoryFilters();
+                this.setupLevelFilters();
+                this.setupTypeFilters();
+                this.setupSearch();
+                this.setupSort();
+            },
+
+            setupCategoryFilters() {
+                const checkboxes = document.querySelectorAll('.filter-section input[type="checkbox"]');
+                checkboxes.forEach(cb => {
+                    cb.addEventListener('change', () => this.applyFilters());
+                });
+            },
+
+            setupLevelFilters() {
+                const checkboxes = document.querySelectorAll('.filter-section input[type="checkbox"]');
+                checkboxes.forEach(cb => {
+                    if (['smp', 'sma', 'uni'].includes(cb.id)) {
+                        cb.addEventListener('change', () => this.applyFilters());
+                    }
+                });
+            },
+
+            setupTypeFilters() {
+                const checkboxes = document.querySelectorAll('.filter-section input[type="checkbox"]');
+                checkboxes.forEach(cb => {
+                    if (['interactive', 'virtual-lab'].includes(cb.id)) {
+                        cb.addEventListener('change', () => this.applyFilters());
+                    }
+                });
+            },
+
+            setupSearch() {
+                const searchInput = document.getElementById('searchInput');
+                if (searchInput) {
+                    searchInput.addEventListener('input', () => this.applyFilters());
+                }
+            },
+
+            setupSort() {
+                const sortSelect = document.getElementById('sortSelect');
+                if (sortSelect) {
+                    sortSelect.addEventListener('change', () => this.sortSimulations());
+                }
+            },
+
+            getCheckedFilters() {
+                const checked = document.querySelectorAll('.filter-section input[type="checkbox"]:checked');
+                return Array.from(checked).map(cb => cb.id);
+            },
+
+            applyFilters() {
+                const grid = document.getElementById('simulationsGrid');
+                const cards = grid.querySelectorAll('.sim-card');
+                const resultCount = document.getElementById('resultCount');
+
+                const checkedFilters = this.getCheckedFilters();
+                const searchTerm = document.getElementById('searchInput')?.value.toLowerCase() || '';
+
+                let count = 0;
+
+                cards.forEach(card => {
+                    let visible = true;
+
+                    // Category filter
+                    if (checkedFilters.length === 0) {
+                        // If no filters selected, show all
+                        visible = true;
+                    } else {
+                        // Check if card matches any checked filter
+                        const cardCategory = card.dataset.category;
+                        visible = checkedFilters.includes(cardCategory);
+                    }
+
+                    // Search filter
+                    if (searchTerm) {
+                        const name = card.dataset.name.toLowerCase();
+                        const desc = card.querySelector('.sim-description')?.textContent.toLowerCase() || '';
+                        const tags = Array.from(card.querySelectorAll('.tag')).map(t => t.textContent.toLowerCase()).join(' ');
+                        const combined = `${name} ${desc} ${tags}`;
+                        visible = visible && combined.includes(searchTerm);
+                    }
+
+                    card.style.display = visible ? '' : 'none';
+                    if (visible) count++;
+                });
+
+                resultCount.textContent = count;
+            },
+
+            sortSimulations() {
+                const grid = document.getElementById('simulationsGrid');
+                const cards = Array.from(grid.querySelectorAll('.sim-card'));
+                const sortValue = document.getElementById('sortSelect').value;
+
+                let sortedCards;
+
+                switch (sortValue) {
+                    case 'popular':
+                        // Sort by popularity (completed simulations first)
+                        sortedCards = cards.sort((a, b) => {
+                            const aCompleted = a.querySelector('.progress-badge')?.textContent.includes('Selesai');
+                            const bCompleted = b.querySelector('.progress-badge')?.textContent.includes('Selesai');
+                            return bCompleted - aCompleted;
+                        });
+                        break;
+                    case 'newest':
+                        // Sort by new (with "Baru" badge first)
+                        sortedCards = cards.sort((a, b) => {
+                            const aBadge = a.querySelector('.sim-badge');
+                            const bBadge = b.querySelector('.sim-badge');
+                            const aIsNew = aBadge?.textContent.includes('Baru') ? 1 : 0;
+                            const bIsNew = bBadge?.textContent.includes('Baru') ? 1 : 0;
+                            return bIsNew - aIsNew;
+                        });
+                        break;
+                    case 'name-asc':
+                        sortedCards = cards.sort((a, b) => a.dataset.name.localeCompare(b.dataset.name));
+                        break;
+                    case 'name-desc':
+                        sortedCards = cards.sort((a, b) => b.dataset.name.localeCompare(a.dataset.name));
+                        break;
+                    default:
+                        sortedCards = cards;
+                }
+
+                // Re-append cards in sorted order
+                sortedCards.forEach(card => grid.appendChild(card));
+            },
+
+            // Update filter counts based on actual simulations
+            updateCounts() {
+                const grid = document.getElementById('simulationsGrid');
+                const cards = grid.querySelectorAll('.sim-card');
+
+                // Update category counts
+                const categoryCounts = { physics: 0, math: 0, chemistry: 0, biology: 0, earth: 0, computer: 0 };
+                cards.forEach(card => {
+                    const cat = card.dataset.category;
+                    if (categoryCounts.hasOwnProperty(cat)) {
+                        categoryCounts[cat]++;
+                    }
+                });
+
+                // Update count displays
+                const categoryMap = {
+                    'physics': 'physics',
+                    'math': 'math',
+                    'chemistry': 'chemistry',
+                    'biology': 'biology',
+                    'earth': 'earth',
+                    'computer': 'computer'
+                };
+
+                Object.entries(categoryCounts).forEach(([key, count]) => {
+                    const checkbox = document.getElementById(categoryMap[key]);
+                    const countSpan = checkbox?.querySelector('.filter-count');
+                    if (countSpan) countSpan.textContent = count;
+                });
+
+                // Update total count
+                const resultCount = document.getElementById('resultCount');
+                if (resultCount) resultCount.textContent = cards.length;
+            }
+        };
+
+        // Initialize filter system
+        document.addEventListener('DOMContentLoaded', () => {
+            FilterSystem.init();
+            FilterSystem.updateCounts();
+
+            // Handle URL params filter
+            const urlParams = new URLSearchParams(window.location.search);
+            const category = urlParams.get('category');
+            if (category) {
+                const checkbox = document.getElementById(category);
+                if (checkbox) {
+                    // Uncheck all categories, check only the target
+                    document.querySelectorAll('.filter-section input[type="checkbox"]').forEach(cb => {
+                        if (['physics', 'math', 'chemistry', 'biology', 'earth', 'computer'].includes(cb.id)) {
+                            cb.checked = (cb.id === category);
+                        }
+                    });
+                    FilterSystem.applyFilters();
+                }
+            }
+        });
+
+        // Canvas Preview Animations
+        function initPreviews() {
+            console.log('initPreviews called');
+            
+            // Helper function to initialize canvas with fallback dimensions
+            function setupCanvas(canvas) {
+                if (!canvas) return null;
+                const ctx = canvas.getContext('2d');
+                // Use offsetWidth/Height, with fallback to parent or default
+                let w = canvas.offsetWidth || canvas.parentElement?.offsetWidth || 280;
+                let h = canvas.offsetHeight || canvas.parentElement?.offsetHeight || 180;
+                canvas.width = w;
+                canvas.height = h;
+                console.log(`Canvas ${canvas.id}: ${w}x${h}`);
+                return ctx;
+            }
+            
+            // Projectile
+            const proj = document.getElementById('preview-projectile');
+            if (proj) {
+                const ctx = setupCanvas(proj);
+                let t = 0;
+                function animProj() {
+                    ctx.clearRect(0, 0, proj.width, proj.height);
+                    // Sky
+                    ctx.fillStyle = '#87CEEB';
+                    ctx.fillRect(0, 0, proj.width, proj.height - 20);
+                    // Ground
+                    ctx.fillStyle = '#4CAF50';
+                    ctx.fillRect(0, proj.height - 20, proj.width, 20);
+                    // Trajectory
+                    ctx.beginPath();
+                    ctx.strokeStyle = 'rgba(59, 130, 246, 0.5)';
+                    ctx.setLineDash([3, 3]);
+                    for (let i = 0; i <= 100; i++) {
+                        const x = i * (proj.width * 0.8) / 100 + 10;
+                        const y = proj.height - 25 - (60 * Math.sin(Math.PI * i / 100));
+                        i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+                    }
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+                    // Ball
+                    const progress = (t % 150) / 150;
+                    const bx = progress * (proj.width * 0.8) + 10;
+                    const by = proj.height - 25 - (60 * Math.sin(Math.PI * progress));
+                    ctx.beginPath();
+                    ctx.fillStyle = '#EF4444';
+                    ctx.arc(bx, by, 6, 0, Math.PI * 2);
+                    ctx.fill();
+                    t++;
+                    requestAnimationFrame(animProj);
+                }
+                animProj();
+            }
+
+            // Wave
+            const wave = document.getElementById('preview-wave');
+            if (wave) {
+                const ctx = setupCanvas(wave);
+                let phase = 0;
+                function animWave() {
+                    ctx.clearRect(0, 0, wave.width, wave.height);
+                    ctx.beginPath();
+                    ctx.strokeStyle = '#3B82F6';
+                    ctx.lineWidth = 2;
+                    for (let x = 0; x <= wave.width; x++) {
+                        const y = wave.height / 2 + Math.sin((x * 0.06) + phase) * 25;
+                        x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+                    }
+                    ctx.stroke();
+                    ctx.beginPath();
+                    ctx.strokeStyle = '#F97316';
+                    ctx.lineWidth = 2;
+                    for (let x = 0; x <= wave.width; x++) {
+                        const y = wave.height / 2 + Math.sin((x * 0.08) + phase * 1.2) * 20;
+                        x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+                    }
+                    ctx.stroke();
+                    phase += 0.05;
+                    requestAnimationFrame(animWave);
+                }
+                animWave();
+            }
+
+            // Gravity
+            const grav = document.getElementById('preview-gravity');
+            if (grav) {
+                const ctx = setupCanvas(grav);
+                let angle = 0;
+                function animGrav() {
+                    ctx.clearRect(0, 0, grav.width, grav.height);
+                    const cx = grav.width / 2, cy = grav.height / 2;
+                    // Sun
+                    ctx.beginPath();
+                    ctx.fillStyle = '#FBBF24';
+                    ctx.arc(cx, cy, 12, 0, Math.PI * 2);
+                    ctx.fill();
+                    // Orbits
+                    ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+                    ctx.lineWidth = 1;
+                    [25, 40].forEach(r => { ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke(); });
+                    // Planets
+                    ctx.fillStyle = '#3B82F6';
+                    ctx.beginPath();
+                    ctx.arc(cx + Math.cos(angle) * 25, cy + Math.sin(angle) * 25, 5, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.fillStyle = '#EF4444';
+                    ctx.beginPath();
+                    ctx.arc(cx + Math.cos(-angle * 0.6) * 40, cy + Math.sin(-angle * 0.6) * 40, 4, 0, Math.PI * 2);
+                    ctx.fill();
+                    angle += 0.03;
+                    requestAnimationFrame(animGrav);
+                }
+                animGrav();
+            }
+
+            // Pendulum
+            const pend = document.getElementById('preview-pendulum');
+            if (pend) {
+                const ctx = setupCanvas(pend);
+                let ang = Math.PI / 4, vel = 0;
+                function animPend() {
+                    ctx.clearRect(0, 0, pend.width, pend.height);
+                    const px = pend.width / 2, py = 15, len = 50;
+                    vel += -0.3 * Math.sin(ang);
+                    vel *= 0.99;
+                    ang += vel * 0.02;
+                    const bx = px + Math.sin(ang) * len;
+                    const by = py + Math.cos(ang) * len;
+                    ctx.beginPath();
+                    ctx.strokeStyle = '#8B4513';
+                    ctx.lineWidth = 2;
+                    ctx.moveTo(px, py);
+                    ctx.lineTo(bx, by);
+                    ctx.stroke();
+                    ctx.beginPath();
+                    ctx.fillStyle = '#F59E0B';
+                    ctx.arc(bx, by, 10, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.beginPath();
+                    ctx.fillStyle = '#555';
+                    ctx.arc(px, py, 5, 0, Math.PI * 2);
+                    ctx.fill();
+                    requestAnimationFrame(animPend);
+                }
+                animPend();
+            }
+
+            // Friction
+            const fric = document.getElementById('preview-friction');
+            if (fric) {
+                const ctx = setupCanvas(fric);
+                let pos = 20;
+                function animFric() {
+                    ctx.clearRect(0, 0, fric.width, fric.height);
+                    ctx.fillStyle = '#8B4513';
+                    ctx.fillRect(pos, fric.height - 40, 30, 25);
+                    ctx.fillStyle = '#3B82F6';
+                    ctx.beginPath();
+                    ctx.moveTo(pos - 5, fric.height - 28);
+                    ctx.lineTo(pos - 25, fric.height - 28);
+                    ctx.lineTo(pos - 20, fric.height - 33);
+                    ctx.moveTo(pos - 25, fric.height - 28);
+                    ctx.lineTo(pos - 20, fric.height - 23);
+                    ctx.strokeStyle = '#3B82F6';
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                    pos += 0.5;
+                    if (pos > fric.width - 30) pos = 20;
+                    requestAnimationFrame(animFric);
+                }
+                animFric();
+            }
+
+            // Ohm
+            const ohm = document.getElementById('preview-ohm');
+            if (ohm) {
+                const ctx = setupCanvas(ohm);
+                let phase = 0;
+                function animOhm() {
+                    ctx.clearRect(0, 0, ohm.width, ohm.height);
+                    const cy = ohm.height / 2;
+                    ctx.strokeStyle = '#1E40AF';
+                    ctx.lineWidth = 2;
+                    ctx.strokeRect(20, cy - 15, ohm.width - 40, 30);
+                    // Electrons
+                    for (let i = 0; i < 5; i++) {
+                        const ex = ((phase + i * 30) % (ohm.width - 40)) + 20;
+                        ctx.fillStyle = 'rgba(59, 130, 246, 0.8)';
+                        ctx.beginPath();
+                        ctx.arc(ex, cy, 4, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    phase += 1;
+                    requestAnimationFrame(animOhm);
+                }
+                animOhm();
+            }
+
+            // Buoyancy
+            const buoy = document.getElementById('preview-buoyancy');
+            if (buoy) {
+                const ctx = setupCanvas(buoy);
+                let bobY = 40, dir = 1;
+                function animBuoy() {
+                    ctx.clearRect(0, 0, buoy.width, buoy.height);
+                    ctx.fillStyle = 'rgba(59, 130, 246, 0.4)';
+                    ctx.fillRect(0, buoy.height * 0.4, buoy.width, buoy.height);
+                    ctx.fillStyle = '#B45309';
+                    ctx.fillRect(buoy.width / 2 - 15, bobY, 30, 25);
+                    bobY += dir * 0.3;
+                    if (bobY > 45 || bobY < 35) dir *= -1;
+                    requestAnimationFrame(animBuoy);
+                }
+                animBuoy();
+            }
+
+            // Energy
+            const ener = document.getElementById('preview-energy');
+            if (ener) {
+                const ctx = setupCanvas(ener);
+                let bx = 20, dir = 1;
+                function animEner() {
+                    ctx.clearRect(0, 0, ener.width, ener.height);
+                    ctx.fillStyle = '#4ADE80';
+                    ctx.fillRect(0, ener.height - 15, ener.width, 15);
+                    const trackY = ener.height - 20 - Math.sin(bx / ener.width * Math.PI) * 30;
+                    ctx.fillStyle = '#EF4444';
+                    ctx.beginPath();
+                    ctx.arc(bx, trackY, 8, 0, Math.PI * 2);
+                    ctx.fill();
+                    bx += dir * 1.5;
+                    if (bx > ener.width - 20 || bx < 20) dir *= -1;
+                    requestAnimationFrame(animEner);
+                }
+                animEner();
+            }
+
+            // Collision
+            const coll = document.getElementById('preview-collision');
+            if (coll) {
+                const ctx = setupCanvas(coll);
+                let b1 = 30, b2 = coll.width - 30, v1 = 1, v2 = -1;
+                function animColl() {
+                    ctx.clearRect(0, 0, coll.width, coll.height);
+                    const cy = coll.height / 2;
+                    ctx.fillStyle = '#EF4444';
+                    ctx.beginPath();
+                    ctx.arc(b1, cy, 12, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.fillStyle = '#3B82F6';
+                    ctx.beginPath();
+                    ctx.arc(b2, cy, 12, 0, Math.PI * 2);
+                    ctx.fill();
+                    b1 += v1; b2 += v2;
+                    if (Math.abs(b2 - b1) < 24) { v1 *= -1; v2 *= -1; }
+                    if (b1 < 12 || b1 > coll.width - 12) v1 *= -1;
+                    if (b2 < 12 || b2 > coll.width - 12) v2 *= -1;
+                    requestAnimationFrame(animColl);
+                }
+                animColl();
+            }
+
+            // Lens
+            const lens = document.getElementById('preview-lens');
+            if (lens) {
+                const ctx = setupCanvas(lens);
+                function animLens() {
+                    ctx.clearRect(0, 0, lens.width, lens.height);
+                    const cx = lens.width / 2, cy = lens.height / 2;
+                    ctx.strokeStyle = '#7C3AED';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.moveTo(0, cy);
+                    ctx.lineTo(lens.width, cy);
+                    ctx.stroke();
+                    ctx.beginPath();
+                    ctx.strokeStyle = '#3B82F6';
+                    ctx.lineWidth = 3;
+                    ctx.moveTo(cx, cy - 30);
+                    ctx.quadraticCurveTo(cx + 15, cy, cx, cy + 30);
+                    ctx.moveTo(cx, cy - 30);
+                    ctx.quadraticCurveTo(cx - 15, cy, cx, cy + 30);
+                    ctx.stroke();
+                    ctx.strokeStyle = '#F97316';
+                    ctx.lineWidth = 1;
+                    ctx.beginPath();
+                    ctx.moveTo(20, cy - 20);
+                    ctx.lineTo(cx, cy - 20);
+                    ctx.lineTo(lens.width - 20, cy + 20);
+                    ctx.stroke();
+                    requestAnimationFrame(animLens);
+                }
+                animLens();
+            }
+
+            // Sound
+            const snd = document.getElementById('preview-sound');
+            if (snd) {
+                const ctx = setupCanvas(snd);
+                let phase = 0;
+                function animSnd() {
+                    ctx.clearRect(0, 0, snd.width, snd.height);
+                    const cy = snd.height / 2;
+                    for (let i = 0; i < 4; i++) {
+                        const r = 15 + i * 12 + (phase % 12);
+                        const alpha = 1 - i * 0.2;
+                        ctx.strokeStyle = `rgba(234, 179, 8, ${alpha})`;
+                        ctx.lineWidth = 2;
+                        ctx.beginPath();
+                        ctx.arc(25, cy, r, -0.5, 0.5);
+                        ctx.stroke();
+                    }
+                    ctx.fillStyle = '#78350F';
+                    ctx.beginPath();
+                    ctx.arc(25, cy, 10, 0, Math.PI * 2);
+                    ctx.fill();
+                    phase += 0.5;
+                    requestAnimationFrame(animSnd);
+                }
+                animSnd();
+            }
+
+            // Thermal
+            const therm = document.getElementById('preview-thermal');
+            if (therm) {
+                const ctx = setupCanvas(therm);
+                let particles = [];
+                for (let i = 0; i < 15; i++) {
+                    particles.push({ x: 20 + Math.random() * 30, y: therm.height - 20, vy: -1 - Math.random() });
+                }
+                function animTherm() {
+                    ctx.clearRect(0, 0, therm.width, therm.height);
+                    ctx.fillStyle = '#EF4444';
+                    ctx.fillRect(10, therm.height - 15, 50, 15);
+                    particles.forEach(p => {
+                        p.y += p.vy;
+                        p.x += Math.sin(p.y * 0.1) * 0.5;
+                        if (p.y < 10) { p.y = therm.height - 20; p.x = 20 + Math.random() * 30; }
+                        const temp = 1 - p.y / therm.height;
+                        ctx.fillStyle = `rgba(239, 68, 68, ${0.3 + temp * 0.7})`;
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+                        ctx.fill();
+                    });
+                    requestAnimationFrame(animTherm);
+                }
+                animTherm();
+            }
+
+            // ============== CHEMISTRY ==============
+            
+            // Periodic Table Preview
+            const periodic = document.getElementById('preview-periodic');
+            if (periodic) {
+                const ctx = setupCanvas(periodic);
+                let time = 0;
+                const elements = [
+                    { symbol: 'H', x: 0.1, y: 0.2, color: '#3B82F6' },
+                    { symbol: 'He', x: 0.9, y: 0.2, color: '#8B5CF6' },
+                    { symbol: 'Li', x: 0.1, y: 0.4, color: '#EF4444' },
+                    { symbol: 'C', x: 0.5, y: 0.4, color: '#10B981' },
+                    { symbol: 'O', x: 0.7, y: 0.4, color: '#3B82F6' },
+                    { symbol: 'Fe', x: 0.3, y: 0.6, color: '#F59E0B' },
+                    { symbol: 'Au', x: 0.6, y: 0.6, color: '#F59E0B' },
+                    { symbol: 'U', x: 0.5, y: 0.8, color: '#6366F1' }
+                ];
+                function animPeriodic() {
+                    ctx.clearRect(0, 0, periodic.width, periodic.height);
+                    elements.forEach((el, i) => {
+                        const pulse = Math.sin(time * 0.05 + i) * 3;
+                        const x = el.x * periodic.width;
+                        const y = el.y * periodic.height;
+                        const size = 22 + pulse;
+                        
+                        // 3D effect shadow
+                        ctx.fillStyle = 'rgba(0,0,0,0.2)';
+                        ctx.fillRect(x - size/2 + 3, y - size/2 + 3, size, size);
+                        
+                        // Element box
+                        ctx.fillStyle = el.color;
+                        ctx.fillRect(x - size/2, y - size/2, size, size);
+                        
+                        // Symbol
+                        ctx.fillStyle = '#FFFFFF';
+                        ctx.font = 'bold 12px Inter';
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillText(el.symbol, x, y);
+                    });
+                    time++;
+                    requestAnimationFrame(animPeriodic);
+                }
+                animPeriodic();
+            }
+
+            // pH Lab Preview
+            const phLab = document.getElementById('preview-ph-lab');
+            if (phLab) {
+                const ctx = setupCanvas(phLab);
+                let phLevel = 7;
+                let direction = 0.05;
+                function animPhLab() {
+                    ctx.clearRect(0, 0, phLab.width, phLab.height);
+                    
+                    // Beaker
+                    const bx = phLab.width / 2;
+                    const by = phLab.height * 0.6;
+                    
+                    // Liquid color based on pH
+                    const hue = (phLevel / 14) * 280; // Red to Purple
+                    ctx.fillStyle = `hsl(${hue}, 70%, 50%)`;
+                    ctx.beginPath();
+                    ctx.moveTo(bx - 30, by - 40);
+                    ctx.lineTo(bx - 25, by + 20);
+                    ctx.lineTo(bx + 25, by + 20);
+                    ctx.lineTo(bx + 30, by - 40);
+                    ctx.closePath();
+                    ctx.fill();
+                    
+                    // Beaker outline
+                    ctx.strokeStyle = '#64748B';
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                    
+                    // Bubbles
+                    for (let i = 0; i < 5; i++) {
+                        const bubbleX = bx - 15 + Math.sin(Date.now() * 0.003 + i) * 10;
+                        const bubbleY = by - 30 + (Date.now() * 0.02 + i * 20) % 50;
+                        ctx.fillStyle = 'rgba(255,255,255,0.5)';
+                        ctx.beginPath();
+                        ctx.arc(bubbleX, bubbleY, 3, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    
+                    // pH indicator
+                    ctx.fillStyle = '#1E293B';
+                    ctx.font = 'bold 14px Inter';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(`pH ${phLevel.toFixed(1)}`, bx, 20);
+                    
+                    phLevel += direction;
+                    if (phLevel > 13 || phLevel < 1) direction *= -1;
+                    
+                    requestAnimationFrame(animPhLab);
+                }
+                animPhLab();
+            }
+
+            // ============== BIOLOGY ==============
+            
+            // DNA Preview
+            const dna = document.getElementById('preview-dna');
+            if (dna) {
+                const ctx = setupCanvas(dna);
+                let rotation = 0;
+                function animDNA() {
+                    ctx.clearRect(0, 0, dna.width, dna.height);
+                    const cx = dna.width / 2;
+                    const cy = dna.height / 2;
+                    
+                    // Draw double helix
+                    for (let i = 0; i < 12; i++) {
+                        const y = (i / 12) * dna.height;
+                        const angle = rotation + i * 0.5;
+                        const x1 = cx + Math.sin(angle) * 25;
+                        const x2 = cx + Math.sin(angle + Math.PI) * 25;
+                        const depth = Math.cos(angle);
+                        
+                        // Base pair connection
+                        ctx.strokeStyle = depth > 0 ? '#94A3B8' : '#CBD5E1';
+                        ctx.lineWidth = 2;
+                        ctx.beginPath();
+                        ctx.moveTo(x1, y);
+                        ctx.lineTo(x2, y);
+                        ctx.stroke();
+                        
+                        // Nucleotides (A-T, G-C)
+                        const colors = ['#EF4444', '#3B82F6', '#10B981', '#F59E0B'];
+                        const size = 6 + depth * 2;
+                        
+                        ctx.fillStyle = colors[i % 4];
+                        ctx.beginPath();
+                        ctx.arc(x1, y, Math.abs(size), 0, Math.PI * 2);
+                        ctx.fill();
+                        
+                        ctx.fillStyle = colors[(i + 2) % 4];
+                        ctx.beginPath();
+                        ctx.arc(x2, y, Math.abs(size), 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    
+                    rotation += 0.03;
+                    requestAnimationFrame(animDNA);
+                }
+                animDNA();
+            }
+
+            // Mitosis Preview
+            const mitosis = document.getElementById('preview-mitosis');
+            if (mitosis) {
+                const ctx = setupCanvas(mitosis);
+                let phase = 0;
+                function animMitosis() {
+                    ctx.clearRect(0, 0, mitosis.width, mitosis.height);
+                    const cx = mitosis.width / 2;
+                    const cy = mitosis.height / 2;
+                    
+                    const split = Math.sin(phase) * 0.5 + 0.5; // 0 to 1
+                    const offset = split * 30;
+                    
+                    // Cell membrane
+                    ctx.strokeStyle = '#E879F9';
+                    ctx.lineWidth = 3;
+                    
+                    // Left cell
+                    ctx.beginPath();
+                    ctx.ellipse(cx - offset, cy, 35 - split * 10, 30, 0, 0, Math.PI * 2);
+                    ctx.stroke();
+                    ctx.fillStyle = 'rgba(240, 171, 252, 0.3)';
+                    ctx.fill();
+                    
+                    // Right cell (appears during split)
+                    if (split > 0.3) {
+                        ctx.beginPath();
+                        ctx.ellipse(cx + offset, cy, 35 - split * 10, 30, 0, 0, Math.PI * 2);
+                        ctx.stroke();
+                        ctx.fillStyle = 'rgba(240, 171, 252, 0.3)';
+                        ctx.fill();
+                    }
+                    
+                    // Chromosomes
+                    ctx.fillStyle = '#7C3AED';
+                    const chromoSize = 8 - split * 3;
+                    ctx.beginPath();
+                    ctx.arc(cx - offset, cy, chromoSize, 0, Math.PI * 2);
+                    ctx.fill();
+                    
+                    if (split > 0.3) {
+                        ctx.beginPath();
+                        ctx.arc(cx + offset, cy, chromoSize, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    
+                    // Spindle fibers
+                    if (split > 0.1 && split < 0.8) {
+                        ctx.strokeStyle = 'rgba(124, 58, 237, 0.4)';
+                        ctx.lineWidth = 1;
+                        for (let i = 0; i < 5; i++) {
+                            ctx.beginPath();
+                            ctx.moveTo(cx - offset - 20, cy - 20 + i * 10);
+                            ctx.lineTo(cx + offset + 20, cy - 20 + i * 10);
+                            ctx.stroke();
+                        }
+                    }
+                    
+                    phase += 0.02;
+                    requestAnimationFrame(animMitosis);
+                }
+                animMitosis();
+            }
+
+            // ============== MATHEMATICS ==============
+            
+            // Function Graph Preview
+            const funcGraph = document.getElementById('preview-function-graph');
+            if (funcGraph) {
+                const ctx = setupCanvas(funcGraph);
+                let time = 0;
+                function animFuncGraph() {
+                    ctx.clearRect(0, 0, funcGraph.width, funcGraph.height);
+                    const w = funcGraph.width;
+                    const h = funcGraph.height;
+                    
+                    // Grid
+                    ctx.strokeStyle = 'rgba(139, 92, 246, 0.2)';
+                    ctx.lineWidth = 1;
+                    for (let i = 0; i <= 4; i++) {
+                        ctx.beginPath();
+                        ctx.moveTo(i * w / 4, 0);
+                        ctx.lineTo(i * w / 4, h);
+                        ctx.stroke();
+                        ctx.beginPath();
+                        ctx.moveTo(0, i * h / 4);
+                        ctx.lineTo(w, i * h / 4);
+                        ctx.stroke();
+                    }
+                    
+                    // Axes
+                    ctx.strokeStyle = '#7C3AED';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.moveTo(0, h / 2);
+                    ctx.lineTo(w, h / 2);
+                    ctx.moveTo(w / 2, 0);
+                    ctx.lineTo(w / 2, h);
+                    ctx.stroke();
+                    
+                    // Sine wave (animated)
+                    ctx.strokeStyle = '#3B82F6';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    for (let x = 0; x <= w; x++) {
+                        const y = h / 2 - Math.sin((x / w) * 4 * Math.PI + time) * 30;
+                        x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+                    }
+                    ctx.stroke();
+                    
+                    // Parabola
+                    ctx.strokeStyle = '#EF4444';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    for (let x = 0; x <= w; x++) {
+                        const nx = (x - w / 2) / (w / 4);
+                        const y = h / 2 - (nx * nx) * 15 + Math.sin(time) * 5;
+                        x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+                    }
+                    ctx.stroke();
+                    
+                    time += 0.05;
+                    requestAnimationFrame(animFuncGraph);
+                }
+                animFuncGraph();
+            }
+
+            // Statistics Preview
+            const stats = document.getElementById('preview-statistics');
+            if (stats) {
+                const ctx = setupCanvas(stats);
+                let bars = [0.3, 0.5, 0.8, 0.6, 0.4, 0.7];
+                let targetBars = [...bars];
+                function animStats() {
+                    ctx.clearRect(0, 0, stats.width, stats.height);
+                    const w = stats.width;
+                    const h = stats.height;
+                    const barWidth = w / (bars.length * 2);
+                    
+                    // Animate bars toward targets
+                    bars = bars.map((b, i) => b + (targetBars[i] - b) * 0.05);
+                    
+                    // Randomly change targets
+                    if (Math.random() < 0.02) {
+                        const idx = Math.floor(Math.random() * bars.length);
+                        targetBars[idx] = 0.2 + Math.random() * 0.7;
+                    }
+                    
+                    // Draw bars with 3D effect
+                    bars.forEach((bar, i) => {
+                        const x = barWidth / 2 + i * barWidth * 2;
+                        const barH = bar * (h - 30);
+                        const y = h - 15 - barH;
+                        
+                        // Shadow
+                        ctx.fillStyle = 'rgba(0,0,0,0.15)';
+                        ctx.fillRect(x + 3, y + 3, barWidth - 4, barH);
+                        
+                        // Bar gradient
+                        const gradient = ctx.createLinearGradient(x, y, x, h);
+                        gradient.addColorStop(0, '#A855F7');
+                        gradient.addColorStop(1, '#6366F1');
+                        ctx.fillStyle = gradient;
+                        ctx.fillRect(x, y, barWidth - 4, barH);
+                        
+                        // Highlight
+                        ctx.fillStyle = 'rgba(255,255,255,0.3)';
+                        ctx.fillRect(x, y, (barWidth - 4) / 3, barH);
+                    });
+                    
+                    // Mean line
+                    const mean = bars.reduce((a, b) => a + b) / bars.length;
+                    const meanY = h - 15 - mean * (h - 30);
+                    ctx.strokeStyle = '#EF4444';
+                    ctx.lineWidth = 2;
+                    ctx.setLineDash([5, 3]);
+                    ctx.beginPath();
+                    ctx.moveTo(10, meanY);
+                    ctx.lineTo(w - 10, meanY);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+                    
+                    // Label
+                    ctx.fillStyle = '#EF4444';
+                    ctx.font = '10px Inter';
+                    ctx.fillText('μ', w - 20, meanY - 5);
+                    
+                    requestAnimationFrame(animStats);
+                }
+                animStats();
+            }
+
+            // ============== EARTH SCIENCE ==============
+            
+            // Water Cycle Preview
+            const waterCycle = document.getElementById('preview-water-cycle');
+            if (waterCycle) {
+                const ctx = setupCanvas(waterCycle);
+                let drops = [];
+                for (let i = 0; i < 20; i++) {
+                    drops.push({
+                        x: Math.random() * waterCycle.width,
+                        y: Math.random() * waterCycle.height * 0.5,
+                        speed: 1 + Math.random(),
+                        phase: Math.random() < 0.5 ? 'rain' : 'evap'
+                    });
+                }
+                
+                function animWaterCycle() {
+                    ctx.clearRect(0, 0, waterCycle.width, waterCycle.height);
+                    const w = waterCycle.width;
+                    const h = waterCycle.height;
+                    
+                    // Sky gradient
+                    const skyGrad = ctx.createLinearGradient(0, 0, 0, h * 0.6);
+                    skyGrad.addColorStop(0, '#87CEEB');
+                    skyGrad.addColorStop(1, '#E0F2FE');
+                    ctx.fillStyle = skyGrad;
+                    ctx.fillRect(0, 0, w, h * 0.6);
+                    
+                    // Mountains
+                    ctx.fillStyle = '#059669';
+                    ctx.beginPath();
+                    ctx.moveTo(0, h * 0.6);
+                    ctx.lineTo(w * 0.3, h * 0.35);
+                    ctx.lineTo(w * 0.5, h * 0.5);
+                    ctx.lineTo(w * 0.7, h * 0.3);
+                    ctx.lineTo(w, h * 0.55);
+                    ctx.lineTo(w, h * 0.6);
+                    ctx.closePath();
+                    ctx.fill();
+                    
+                    // Water/Ocean
+                    ctx.fillStyle = '#3B82F6';
+                    ctx.fillRect(0, h * 0.6, w, h * 0.4);
+                    
+                    // Waves
+                    ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+                    ctx.lineWidth = 2;
+                    for (let i = 0; i < 3; i++) {
+                        ctx.beginPath();
+                        const waveY = h * 0.65 + i * 15;
+                        for (let x = 0; x <= w; x += 10) {
+                            const y = waveY + Math.sin(Date.now() * 0.003 + x * 0.05 + i) * 3;
+                            x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+                        }
+                        ctx.stroke();
+                    }
+                    
+                    // Cloud
+                    ctx.fillStyle = 'rgba(255,255,255,0.9)';
+                    ctx.beginPath();
+                    ctx.arc(w * 0.3, h * 0.2, 20, 0, Math.PI * 2);
+                    ctx.arc(w * 0.4, h * 0.18, 25, 0, Math.PI * 2);
+                    ctx.arc(w * 0.5, h * 0.2, 18, 0, Math.PI * 2);
+                    ctx.fill();
+                    
+                    // Water drops
+                    drops.forEach(drop => {
+                        if (drop.phase === 'rain') {
+                            // Falling rain
+                            ctx.fillStyle = '#60A5FA';
+                            ctx.beginPath();
+                            ctx.ellipse(drop.x, drop.y, 2, 4, 0, 0, Math.PI * 2);
+                            ctx.fill();
+                            drop.y += drop.speed * 2;
+                            if (drop.y > h * 0.6) {
+                                drop.phase = 'evap';
+                                drop.y = h * 0.65;
+                                drop.x = Math.random() * w;
+                            }
+                        } else {
+                            // Evaporation (rising)
+                            ctx.fillStyle = 'rgba(96, 165, 250, 0.5)';
+                            ctx.beginPath();
+                            ctx.arc(drop.x, drop.y, 3, 0, Math.PI * 2);
+                            ctx.fill();
+                            drop.y -= drop.speed * 0.5;
+                            drop.x += Math.sin(drop.y * 0.1) * 0.5;
+                            if (drop.y < h * 0.15) {
+                                drop.phase = 'rain';
+                                drop.y = h * 0.25;
+                                drop.x = w * 0.3 + Math.random() * w * 0.3;
+                            }
+                        }
+                    });
+                    
+                    requestAnimationFrame(animWaterCycle);
+                }
+                animWaterCycle();
+            }
+
+            // Moon Phases Preview
+            const moon = document.getElementById('preview-moon');
+            if (moon) {
+                const ctx = setupCanvas(moon);
+                let phase = 0;
+                function animMoon() {
+                    ctx.clearRect(0, 0, moon.width, moon.height);
+                    const cx = moon.width / 2;
+                    const cy = moon.height / 2;
+                    const r = Math.min(cx, cy) - 15;
+                    
+                    // Stars background
+                    ctx.fillStyle = '#FBBF24';
+                    for (let i = 0; i < 15; i++) {
+                        const sx = (Math.sin(i * 7.3) * 0.5 + 0.5) * moon.width;
+                        const sy = (Math.cos(i * 5.7) * 0.5 + 0.5) * moon.height;
+                        const twinkle = Math.sin(Date.now() * 0.005 + i) * 0.5 + 0.5;
+                        ctx.globalAlpha = 0.3 + twinkle * 0.7;
+                        ctx.beginPath();
+                        ctx.arc(sx, sy, 1, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    ctx.globalAlpha = 1;
+                    
+                    // Full moon base
+                    ctx.fillStyle = '#FEF3C7';
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+                    ctx.fill();
+                    
+                    // Moon shadow (phase)
+                    const phaseAngle = (phase % 360) * Math.PI / 180;
+                    const shadowOffset = Math.cos(phaseAngle) * r;
+                    
+                    ctx.fillStyle = '#1E293B';
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, r, -Math.PI / 2, Math.PI / 2, false);
+                    ctx.ellipse(cx, cy, Math.abs(shadowOffset), r, 0, Math.PI / 2, -Math.PI / 2, shadowOffset > 0);
+                    ctx.closePath();
+                    ctx.fill();
+                    
+                    // Moon craters
+                    ctx.fillStyle = 'rgba(0,0,0,0.1)';
+                    ctx.beginPath();
+                    ctx.arc(cx - r * 0.3, cy - r * 0.2, r * 0.15, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.beginPath();
+                    ctx.arc(cx + r * 0.2, cy + r * 0.3, r * 0.1, 0, Math.PI * 2);
+                    ctx.fill();
+                    
+                    phase += 0.5;
+                    requestAnimationFrame(animMoon);
+                }
+                animMoon();
+            }
+
+            // ============== COMPUTER / VIRTUAL LAB ==============
+
+            // Arduino Assembly Preview
+            const arduinoAssembly = document.getElementById('preview-arduino-assembly');
+            if (arduinoAssembly) {
+                const ctx = setupCanvas(arduinoAssembly);
+                let ledState = false;
+                let blinkTimer = 0;
+
+                function animArduinoAssembly() {
+                    ctx.clearRect(0, 0, arduinoAssembly.width, arduinoAssembly.height);
+                    const w = arduinoAssembly.width;
+                    const h = arduinoAssembly.height;
+
+                    // Arduino Board
+                    const boardX = w * 0.15;
+                    const boardY = h * 0.25;
+                    const boardW = w * 0.35;
+                    const boardH = h * 0.5;
+
+                    // Board gradient
+                    const boardGrad = ctx.createLinearGradient(boardX, boardY, boardX + boardW, boardY + boardH);
+                    boardGrad.addColorStop(0, '#0EA5E9');
+                    boardGrad.addColorStop(1, '#0284C7');
+
+                    ctx.fillStyle = boardGrad;
+                    ctx.beginPath();
+                    ctx.roundRect(boardX, boardY, boardW, boardH, 6);
+                    ctx.fill();
+
+                    // Board label
+                    ctx.fillStyle = 'rgba(255,255,255,0.9)';
+                    ctx.font = 'bold 8px Inter';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('ARDUINO', boardX + boardW / 2, boardY + 12);
+                    ctx.fillText('UNO', boardX + boardW / 2, boardY + 22);
+
+                    // Pins
+                    const pinSize = 4;
+                    ctx.fillStyle = '#1E293B';
+                    for (let i = 0; i < 6; i++) {
+                        // Digital pins
+                        ctx.beginPath();
+                        ctx.arc(boardX + boardW - 8, boardY + 30 + i * 10, pinSize, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        // Power pins
+                        ctx.beginPath();
+                        ctx.arc(boardX + 8, boardY + 30 + i * 10, pinSize, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+
+                    // USB Port
+                    ctx.fillStyle = '#64748B';
+                    ctx.fillRect(boardX + boardW / 2 - 10, boardY - 6, 20, 8);
+
+                    // Onboard LED
+                    ledState = Math.sin(blinkTimer) > 0;
+                    ctx.fillStyle = ledState ? '#22C55E' : '#1E293B';
+                    ctx.beginPath();
+                    ctx.arc(boardX + boardW - 15, boardY + boardH - 15, 5, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // LED Glow
+                    if (ledState) {
+                        ctx.fillStyle = 'rgba(34, 197, 94, 0.3)';
+                        ctx.beginPath();
+                        ctx.arc(boardX + boardW - 15, boardY + boardH - 15, 10, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+
+                    // Breadboard
+                    const breadX = w * 0.58;
+                    const breadY = h * 0.2;
+                    const breadW = w * 0.35;
+                    const breadH = h * 0.6;
+
+                    ctx.fillStyle = '#F1F5F9';
+                    ctx.beginPath();
+                    ctx.roundRect(breadX, breadY, breadW, breadH, 4);
+                    ctx.fill();
+
+                    // Breadboard holes
+                    ctx.fillStyle = '#1E293B';
+                    for (let row = 0; row < 8; row++) {
+                        for (let col = 0; col < 5; col++) {
+                            const holeX = breadX + 8 + col * (breadW - 16) / 4;
+                            const holeY = breadY + 15 + row * (breadH - 20) / 7;
+
+                            // Highlight some holes to show components
+                            const isHighlighted = (row === 3 && col === 2) || (row === 4 && col === 2);
+
+                            ctx.fillStyle = isHighlighted ? '#06B6D4' : '#1E293B';
+                            ctx.beginPath();
+                            ctx.arc(holeX, holeY, isHighlighted ? 3 : 2, 0, Math.PI * 2);
+                            ctx.fill();
+                        }
+                    }
+
+                    // LED on breadboard
+                    const ledX = breadX + breadW / 2 - 10;
+                    const ledY = breadY + breadH * 0.45;
+
+                    // LED body
+                    const ledGrad = ctx.createRadialGradient(ledX, ledY, 0, ledX, ledY, 10);
+                    ledGrad.addColorStop(0, ledState ? '#FCA5A5' : '#EF4444');
+                    ledGrad.addColorStop(1, '#DC2626');
+                    ctx.fillStyle = ledGrad;
+                    ctx.beginPath();
+                    ctx.arc(ledX, ledY, 8, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // LED legs
+                    ctx.strokeStyle = '#94A3B8';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.moveTo(ledX - 3, ledY + 8);
+                    ctx.lineTo(ledX - 5, ledY + 20);
+                    ctx.moveTo(ledX + 3, ledY + 8);
+                    ctx.lineTo(ledX + 5, ledY + 20);
+                    ctx.stroke();
+
+                    // Resistor
+                    const resX = breadX + breadW / 2 + 15;
+                    const resY = breadY + breadH * 0.55;
+
+                    ctx.fillStyle = '#FBBF24';
+                    ctx.beginPath();
+                    ctx.roundRect(resX - 12, resY - 4, 24, 8, 2);
+                    ctx.fill();
+
+                    // Resistor bands
+                    const colors = ['#8B4513', '#EF4444', '#10B981', '#D4AF37'];
+                    colors.forEach((color, i) => {
+                        ctx.fillStyle = color;
+                        ctx.fillRect(resX - 8 + i * 5, resY - 4, 2, 8);
+                    });
+
+                    // Wires connecting Arduino to breadboard
+                    ctx.strokeStyle = '#EF4444';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.moveTo(boardX + boardW - 8, boardY + 50);
+                    ctx.bezierCurveTo(
+                        boardX + boardW + 10, breadY + breadH * 0.3,
+                        breadX - 10, breadY + breadH * 0.4,
+                        ledX, ledY - 10
+                    );
+                    ctx.stroke();
+
+                    ctx.strokeStyle = '#1E293B';
+                    ctx.beginPath();
+                    ctx.moveTo(boardX + 8, boardY + 70);
+                    ctx.bezierCurveTo(
+                        boardX + boardW + 5, breadY + breadH * 0.6,
+                        breadX - 5, breadY + breadH * 0.7,
+                        resX, resY + 10
+                    );
+                    ctx.stroke();
+
+                    blinkTimer += 0.1;
+                    requestAnimationFrame(animArduinoAssembly);
+                }
+                animArduinoAssembly();
+            }
+        }
+        // Initialize previews after a short delay to ensure DOM is fully rendered
+        window.addEventListener('load', () => {
+            // Small delay to ensure CSS has been applied and elements have dimensions
+            setTimeout(initPreviews, 100);
+        });
+        
+        // Re-initialize on resize to handle dynamic canvas dimensions
+        let resizeTimeout;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(() => {
+                // Reinitialize canvas sizes on resize
+                const canvases = document.querySelectorAll('.sim-preview canvas');
+                canvases.forEach(canvas => {
+                    if (canvas.offsetWidth > 0 && canvas.offsetHeight > 0) {
+                        canvas.width = canvas.offsetWidth;
+                        canvas.height = canvas.offsetHeight;
+                    }
+                });
+            }, 250);
+        });
+
+        // Update auth UI and progress indicators
+        document.addEventListener('DOMContentLoaded', () => {
+            // Update auth button
+            const authBtn = document.querySelector('.auth-button');
+            const dashboardLink = document.querySelector('.dashboard-link');
+
+            if (AuthManager && AuthManager.isLoggedIn()) {
+                const user = AuthManager.getUser();
+                if (authBtn) {
+                    authBtn.textContent = user.name;
+                    authBtn.href = 'dashboard.html';
+                }
+                if (dashboardLink) {
+                    dashboardLink.style.display = 'block';
+                }
+            }
+
+            // Update progress indicators on cards
+            if (ProgressTracker && AuthManager && AuthManager.isLoggedIn()) {
+                const cards = document.querySelectorAll('.sim-card');
+                cards.forEach(card => {
+                    const simId = card.dataset.sim;
+                    if (simId) {
+                        const progress = ProgressTracker.getProgress(simId);
+                        const content = card.querySelector('.sim-content');
+
+                        if (progress && progress.completed) {
+                            const badge = document.createElement('span');
+                            badge.className = 'progress-badge';
+                            badge.textContent = '✓ Selesai';
+                            content.appendChild(badge);
+                        } else if (progress && progress.time > 0) {
+                            const badge = document.createElement('span');
+                            badge.className = 'progress-badge partial';
+                            badge.textContent = `${Math.round(progress.time)} min`;
+                            content.appendChild(badge);
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

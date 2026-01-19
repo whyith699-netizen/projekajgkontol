@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistik Visual - SimuLab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/sim-page.css">
+</head>
+<body class="sim-page">
+    <header class="sim-header">
+        <div class="sim-header-content">
+            <a href="../simulations.html" class="back-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M19 12H5"/><polyline points="12 19 5 12 12 5"/></svg>
+                Kembali
+            </a>
+            <h1 class="sim-title-header">Visualisasi Statistik</h1>
+        </div>
+    </header>
+
+    <main class="sim-container">
+        <div class="sim-canvas-wrapper">
+            <canvas id="simCanvas"></canvas>
+        </div>
+
+        <aside class="control-panel">
+            <div class="panel-section">
+                <h3 class="panel-title">Jenis Grafik</h3>
+                <div class="btn-group">
+                    <button class="btn btn-primary chart-type-btn" id="barChart">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+                        Batang
+                    </button>
+                    <button class="btn btn-secondary chart-type-btn" id="lineChart">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M3 12c2-3 4-6 6-3s4 6 6 3 4-6 6-3 2 3 2 3"/></svg>
+                        Garis
+                    </button>
+                    <button class="btn btn-secondary chart-type-btn" id="pieChart">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+                        Pie
+                    </button>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h3 class="panel-title">Data</h3>
+                <label class="control-label">Nilai Data (pisahkan dengan koma)</label>
+                <textarea id="dataInput" rows="2" style="width: 100%; padding: var(--space-sm); border: 1px solid var(--gray-200); border-radius: var(--radius-md); font-family: monospace;">12, 19, 8, 15, 22, 10, 18, 14, 20, 16</textarea>
+
+                <div class="btn-group" style="margin-top: var(--space-md);">
+                    <button class="btn btn-secondary" id="addData">+ Tambah</button>
+                    <button class="btn btn-secondary" id="removeData">− Hapus</button>
+                    <button class="btn btn-secondary" id="randomData">🎲 Acak</button>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h3 class="panel-title">Statistik</h3>
+                <div class="data-grid">
+                    <div class="data-item">
+                        <div class="data-value" id="statMean">0</div>
+                        <div class="data-label">Mean (Rata-rata)</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-value" id="statMedian">0</div>
+                        <div class="data-label">Median</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-value" id="statMode">-</div>
+                        <div class="data-label">Modus</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-value" id="statStdDev">0</div>
+                        <div class="data-label">Std. Deviasi</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-value" id="statMin">0</div>
+                        <div class="data-label">Minimum</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-value" id="statMax">0</div>
+                        <div class="data-label">Maximum</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-value" id="statRange">0</div>
+                        <div class="data-label">Rentang</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-value" id="statSum">0</div>
+                        <div class="data-label">Jumlah</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h3 class="panel-title">Konsep</h3>
+                <div style="font-size: var(--font-size-sm); color: var(--gray-600); line-height: 1.6;">
+                    <strong>Mean:</strong> Jumlah semua nilai dibagi banyaknya data<br>
+                    <strong>Median:</strong> Nilai tengah setelah data diurutkan<br>
+                    <strong>Modus:</strong> Nilai yang paling sering muncul<br>
+                    <strong>Std. Deviasi:</strong> Ukuran sebaran data dari mean
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <script src="../js/simulations/statistics.js"></script>
+</body>
+</html>

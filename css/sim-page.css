@@ -1,0 +1,412 @@
+/* ========================================
+   SIMULATION PAGE STYLES
+   Shared styles for all simulation pages
+   ======================================== */
+
+/* Simulation Page Layout */
+.sim-page {
+    background: var(--gray-100);
+    min-height: 100vh;
+}
+
+.sim-header {
+    background: var(--gradient-hero);
+    padding: var(--space-md) var(--space-xl);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.sim-header-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+}
+
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: var(--space-sm) var(--space-md);
+    background: rgba(255, 255, 255, 0.15);
+    color: var(--white);
+    border-radius: var(--radius-full);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: var(--font-size-sm);
+    transition: background var(--transition-fast);
+}
+
+.back-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.sim-title-header {
+    color: var(--white);
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    margin: 0;
+}
+
+/* Main Container */
+.sim-container {
+    display: flex;
+    gap: var(--space-lg);
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: var(--space-lg);
+    min-height: calc(100vh - 80px);
+}
+
+/* Canvas Wrapper */
+.sim-canvas-wrapper {
+    flex: 1;
+    background: var(--white);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    position: relative;
+    min-height: 500px;
+}
+
+.sim-canvas-wrapper canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Control Panel */
+.control-panel {
+    width: 320px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.panel-section {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    box-shadow: var(--shadow-card);
+}
+
+.panel-title {
+    font-size: var(--font-size-base);
+    font-weight: 700;
+    color: var(--gray-900);
+    margin: 0 0 var(--space-md) 0;
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+/* Control Groups */
+.control-group {
+    margin-bottom: var(--space-md);
+}
+
+.control-group:last-child {
+    margin-bottom: 0;
+}
+
+.control-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-xs);
+    font-size: var(--font-size-sm);
+    color: var(--gray-700);
+}
+
+.control-value {
+    font-weight: 600;
+    color: var(--primary);
+}
+
+/* Range Sliders */
+input[type="range"] {
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--gray-200);
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--primary);
+    cursor: pointer;
+    transition: transform var(--transition-fast);
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--primary);
+    cursor: pointer;
+    border: none;
+}
+
+/* Data Grid */
+.data-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-sm);
+}
+
+.data-item {
+    background: var(--gray-50);
+    padding: var(--space-sm);
+    border-radius: var(--radius-md);
+    text-align: center;
+}
+
+.data-value {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: var(--gray-900);
+}
+
+.data-label {
+    font-size: var(--font-size-xs);
+    color: var(--gray-500);
+    margin-top: 2px;
+}
+
+/* Buttons */
+.btn-group {
+    display: flex;
+    gap: var(--space-sm);
+}
+
+.btn {
+    padding: var(--space-sm) var(--space-md);
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: inherit;
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    flex: 1;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background: var(--gray-100);
+    color: var(--gray-700);
+}
+
+.btn-secondary:hover {
+    background: var(--gray-200);
+}
+
+.btn-secondary.active {
+    background: var(--primary-soft);
+    color: var(--primary);
+}
+
+/* Utility Classes */
+.mt-lg {
+    margin-top: var(--space-lg);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .sim-container {
+        flex-direction: column;
+    }
+    
+    .control-panel {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+    
+    .panel-section {
+        flex: 1;
+        min-width: 280px;
+    }
+}
+
+@media (max-width: 768px) {
+    .sim-header-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-sm);
+    }
+    
+    .sim-title-header {
+        font-size: var(--font-size-lg);
+    }
+    
+    .control-panel {
+        flex-direction: column;
+    }
+    
+    .panel-section {
+        min-width: 100%;
+    }
+}
+
+/* ========================================
+   EDUCATIONAL INTRO SECTION
+   ======================================== */
+
+.edu-intro {
+    width: 100%;
+    background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-card);
+    margin-bottom: var(--space-lg);
+    overflow: hidden;
+}
+
+.edu-intro-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-md) var(--space-lg);
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.edu-intro-header:hover {
+    filter: brightness(1.05);
+}
+
+.edu-intro-header h2 {
+    color: var(--white);
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    margin: 0;
+    display: flex;
+    align-items: center;
+}
+
+.edu-toggle {
+    color: var(--white);
+    font-size: var(--font-size-lg);
+    transition: transform var(--transition-fast);
+}
+
+.edu-intro.collapsed .edu-toggle {
+    transform: rotate(-90deg);
+}
+
+.edu-intro-content {
+    padding: var(--space-lg);
+    max-height: 600px;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+}
+
+.edu-intro.collapsed .edu-intro-content {
+    max-height: 0;
+    padding: 0 var(--space-lg);
+}
+
+.edu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+}
+
+.edu-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: var(--space-md);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.edu-card h3 {
+    font-size: var(--font-size-base);
+    font-weight: 700;
+    color: var(--gray-900);
+    margin: 0 0 var(--space-sm) 0;
+}
+
+.edu-card p {
+    font-size: var(--font-size-sm);
+    color: var(--gray-600);
+    line-height: 1.6;
+    margin: 0 0 var(--space-sm) 0;
+}
+
+.edu-card p:last-child {
+    margin-bottom: 0;
+}
+
+.edu-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.edu-card ul li {
+    font-size: var(--font-size-sm);
+    color: var(--gray-600);
+    padding: var(--space-xs) 0;
+    border-bottom: 1px solid var(--gray-100);
+}
+
+.edu-card ul li:last-child {
+    border-bottom: none;
+}
+
+.edu-card.highlight {
+    background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+    border: 2px solid #F59E0B;
+}
+
+.edu-card.highlight h3 {
+    color: #92400E;
+}
+
+.edu-card.highlight p {
+    color: #78350F;
+}
+
+.edu-start-btn {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+    padding: var(--space-md) var(--space-xl);
+    font-size: var(--font-size-base);
+}
+
+@media (max-width: 768px) {
+    .edu-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .edu-intro-content {
+        max-height: 1000px;
+    }
+}

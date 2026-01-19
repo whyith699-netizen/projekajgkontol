@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gelombang Bunyi - SimuLab</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="sim-page">
+    <header class="sim-header">
+        <div class="sim-header-content">
+            <a href="../simulations.html" class="back-btn">← Kembali</a>
+            <h1 class="sim-title-header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24" style="vertical-align:middle;margin-right:8px;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>Gelombang Bunyi</h1>
+        </div>
+    </header>
+    <main class="sim-container">
+        <!-- Educational Intro Section -->
+        <div class="edu-intro" id="eduIntro">
+            <div class="edu-intro-header" onclick="toggleIntro()">
+                <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" style="vertical-align:middle;margin-right:8px;"><path d="M12 2a8 8 0 0 1 8 8c0 3-2 5.5-4 7l-1 3H9l-1-3c-2-1.5-4-4-4-7a8 8 0 0 1 8-8z"/><path d="M9 22h6"/></svg>Pelajari Dulu!</h2>
+                <span class="edu-toggle" id="eduToggle">▼</span>
+            </div>
+            <div class="edu-intro-content" id="eduContent">
+                <div class="edu-grid">
+                    <div class="edu-card">
+                        <h3>📖 Gelombang Bunyi</h3>
+                        <p>Bunyi adalah <strong>gelombang longitudinal</strong> yang merambat melalui medium (udara). Frekuensi menentukan nada, amplitudo menentukan keras.</p>
+                        <p style="text-align:center;font-weight:bold;color:#3B82F6;">v = f × λ = 343 m/s</p>
+                    </div>
+                    <div class="edu-card">
+                        <h3>🌍 Contoh di Kehidupan Nyata</h3>
+                        <ul>
+                            <li>🎵 Musik dan instrumen</li>
+                            <li>📢 Speaker dan mikrofon</li>
+                            <li>🦇 Ekolokasi kelelawar</li>
+                            <li>🏥 USG (ultrasonografi)</li>
+                            <li>🔔 Bel dan alarm</li>
+                        </ul>
+                    </div>
+                    <div class="edu-card">
+                        <h3>🎯 Tujuan Pembelajaran</h3>
+                        <ul>
+                            <li>Memahami hubungan frekuensi & nada</li>
+                            <li>Menghitung panjang gelombang</li>
+                            <li>Mengukur periode bunyi</li>
+                            <li>Mengenal tangga nada (Do-Re-Mi)</li>
+                        </ul>
+                    </div>
+                    <div class="edu-card highlight">
+                        <h3>💡 Tips Eksperimen</h3>
+                        <p>Klik <strong>Play</strong> untuk dengar bunyi! Frekuensi tinggi = nada tinggi. Amplitudo besar = suara keras.</p>
+                    </div>
+                </div>
+                <button class="btn btn-primary edu-start-btn" onclick="toggleIntro()">🔊 Mulai Simulasi!</button>
+            </div>
+        </div>
+        <div class="sim-canvas-wrapper"><canvas id="simCanvas"></canvas></div>
+        <aside class="control-panel">
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><circle cx="12" cy="12" r="2"/><path d="M12 2a10 10 0 0 1 10 10"/><path d="M12 2a10 10 0 0 0-10 10"/><path d="M12 22a10 10 0 0 1-10-10"/><path d="M12 22a10 10 0 0 0 10-10"/></svg>Parameter Bunyi</h3>
+                <div class="control-group">
+                    <div class="control-label"><span>Frekuensi</span><span class="control-value" id="freqV">440 Hz</span></div>
+                    <input type="range" id="freqSlider" min="100" max="1000" value="440">
+                </div>
+                <div class="control-group">
+                    <div class="control-label"><span>Amplitudo</span><span class="control-value" id="ampV">50%</span></div>
+                    <input type="range" id="ampSlider" min="10" max="100" value="50">
+                </div>
+                <div style="display:flex;gap:8px;margin-top:12px">
+                    <button class="btn btn-secondary note-btn" data-freq="262">Do</button>
+                    <button class="btn btn-secondary note-btn" data-freq="294">Re</button>
+                    <button class="btn btn-secondary note-btn" data-freq="330">Mi</button>
+                    <button class="btn btn-secondary note-btn" data-freq="349">Fa</button>
+                    <button class="btn btn-secondary note-btn" data-freq="392">Sol</button>
+                    <button class="btn btn-secondary note-btn" data-freq="440">La</button>
+                    <button class="btn btn-secondary note-btn" data-freq="494">Si</button>
+                </div>
+            </div>
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Persepsi</h3>
+                <div class="data-grid">
+                    <div class="data-item">
+                        <div class="data-value" id="pitchV">Sedang</div>
+                        <div class="data-label">Nada</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-value" id="loudV">Normal</div>
+                        <div class="data-label">Keras</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-value" id="wavelenV">0.78 m</div>
+                        <div class="data-label">Panjang Gelombang</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-value" id="periodV">2.3 ms</div>
+                        <div class="data-label">Periode</div>
+                    </div>
+                </div>
+            </div>
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>Speaker</h3>
+                <div id="speaker" style="width:80px;height:80px;margin:0 auto;border-radius:50%;background:linear-gradient(135deg,#374151,#1F2937);display:flex;align-items:center;justify-content:center;">
+                    <div id="cone" style="width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,#6B7280,#4B5563);transition:transform 0.05s;"></div>
+                </div>
+                <div class="btn-group mt-lg">
+                    <button class="btn btn-primary" id="playBtn"><svg viewBox="0 0 24 24" fill="currentColor" width="12" height="12" style="vertical-align:middle;margin-right:4px;"><polygon points="5 3 19 12 5 21 5 3"/></svg>Play</button>
+                    <button class="btn btn-secondary" id="stopBtn"><svg viewBox="0 0 24 24" fill="currentColor" width="12" height="12" style="vertical-align:middle;margin-right:4px;"><rect x="4" y="4" width="16" height="16"/></svg>Stop</button>
+                </div>
+            </div>
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><path d="M4 4h16"/><path d="M4 12h8"/><path d="M4 20h16"/><path d="M16 12l4 4-4 4"/></svg>Rumus</h3>
+                <p style="font-size:0.85rem;color:#666">v = fλ = 343 m/s | T = 1/f | Pitch ∝ f | Loudness ∝ A²</p>
+            </div>
+        </aside>
+    </main>
+    <script>
+        const canvas = document.getElementById('simCanvas'), ctx = canvas.getContext('2d');
+        let freq = 440, amp = 50, isPlaying = false, time = 0, audioCtx, oscillator, gainNode;
+        const soundSpeed = 343;
+        
+        function resize() { canvas.width = canvas.parentElement.clientWidth; canvas.height = canvas.parentElement.clientHeight; }
+        
+        function updateInfo() {
+            const wavelength = soundSpeed / freq;
+            const period = 1000 / freq;
+            document.getElementById('wavelenV').textContent = wavelength.toFixed(2) + ' m';
+            document.getElementById('periodV').textContent = period.toFixed(1) + ' ms';
+            document.getElementById('pitchV').textContent = freq < 300 ? 'Rendah' : freq < 600 ? 'Sedang' : 'Tinggi';
+            document.getElementById('loudV').textContent = amp < 30 ? 'Pelan' : amp < 70 ? 'Normal' : 'Keras';
+        }
+        
+        function draw() {
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+            
+            // Background
+            ctx.fillStyle = '#FEF9C3'; ctx.fillRect(0,0,canvas.width,canvas.height);
+            
+            const cy = canvas.height / 2;
+            const waveAmp = amp * 1.5;
+            const waveFreq = freq / 100;
+            
+            // Compression waves (circles from left)
+            if (isPlaying) {
+                for (let i = 0; i < 10; i++) {
+                    const radius = ((time * 2 + i * 50) % 400);
+                    const alpha = 1 - radius / 400;
+                    ctx.beginPath();
+                    ctx.strokeStyle = `rgba(234, 179, 8, ${alpha * 0.5})`;
+                    ctx.lineWidth = 3 + amp/20;
+                    ctx.arc(50, cy, radius, -Math.PI/3, Math.PI/3);
+                    ctx.stroke();
+                }
+            }
+            
+            // Waveform
+            ctx.beginPath();
+            ctx.strokeStyle = '#CA8A04';
+            ctx.lineWidth = 3;
+            for (let x = 100; x < canvas.width; x++) {
+                const phase = isPlaying ? time * waveFreq * 0.1 : 0;
+                const y = cy + Math.sin((x - 100) * waveFreq * 0.02 - phase) * waveAmp;
+                x === 100 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+            
+            // Particles
+            if (isPlaying) {
+                for (let i = 0; i < 30; i++) {
+                    const baseX = 100 + i * 30;
+                    const phase = time * waveFreq * 0.1;
+                    const displacement = Math.sin((baseX - 100) * waveFreq * 0.02 - phase) * (amp / 5);
+                    ctx.beginPath();
+                    ctx.fillStyle = '#78350F';
+                    ctx.arc(baseX + displacement, cy, 4, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+            
+            // Speaker visualization
+            if (isPlaying) {
+                const scale = 1 + Math.sin(time * freq * 0.01) * 0.1 * (amp / 100);
+                document.getElementById('cone').style.transform = `scale(${scale})`;
+            }
+            
+            // Labels
+            ctx.fillStyle = '#78350F';
+            ctx.font = '14px Inter';
+            ctx.fillText('🔊 Sumber Bunyi', 20, cy - 150);
+            ctx.fillText('Arah perambatan →', canvas.width/2, cy + 100);
+            
+            if (isPlaying) time++;
+        }
+        
+        function startAudio() {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            oscillator = audioCtx.createOscillator();
+            gainNode = audioCtx.createGain();
+            oscillator.type = 'sine';
+            oscillator.frequency.value = freq;
+            gainNode.gain.value = amp / 200;
+            oscillator.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            oscillator.start();
+            isPlaying = true;
+        }
+        
+        function stopAudio() {
+            if (oscillator) { oscillator.stop(); oscillator = null; }
+            isPlaying = false;
+            document.getElementById('cone').style.transform = 'scale(1)';
+        }
+        
+        function animate() { draw(); requestAnimationFrame(animate); }
+        
+        document.getElementById('freqSlider').addEventListener('input', e => {
+            freq = parseInt(e.target.value);
+            document.getElementById('freqV').textContent = freq + ' Hz';
+            if (oscillator) oscillator.frequency.value = freq;
+            updateInfo();
+        });
+        document.getElementById('ampSlider').addEventListener('input', e => {
+            amp = parseInt(e.target.value);
+            document.getElementById('ampV').textContent = amp + '%';
+            if (gainNode) gainNode.gain.value = amp / 200;
+            updateInfo();
+        });
+        document.querySelectorAll('.note-btn').forEach(b => b.addEventListener('click', () => {
+            freq = parseInt(b.dataset.freq);
+            document.getElementById('freqSlider').value = freq;
+            document.getElementById('freqV').textContent = freq + ' Hz';
+            if (oscillator) oscillator.frequency.value = freq;
+            updateInfo();
+        }));
+        document.getElementById('playBtn').addEventListener('click', startAudio);
+        document.getElementById('stopBtn').addEventListener('click', stopAudio);
+        
+        window.addEventListener('resize', resize);
+        window.addEventListener('load', () => { resize(); updateInfo(); animate(); });
+        function toggleIntro(){document.getElementById('eduIntro').classList.toggle('collapsed');}
+    </script>
+</body>
+</html>

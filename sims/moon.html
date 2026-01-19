@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fase Bulan - SimuLab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/sim-page.css">
+</head>
+<body class="sim-page">
+    <header class="sim-header">
+        <div class="sim-header-content">
+            <a href="../simulations.html" class="back-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M19 12H5"/><polyline points="12 19 5 12 12 5"/></svg>
+                Kembali
+            </a>
+            <h1 class="sim-title-header">Fase Bulan</h1>
+        </div>
+    </header>
+
+    <main class="sim-container">
+        <div class="sim-canvas-wrapper">
+            <canvas id="simCanvas"></canvas>
+        </div>
+
+        <aside class="control-panel">
+            <div class="panel-section">
+                <h3 class="panel-title">Fase Saat Ini</h3>
+                <div class="data-item">
+                    <div class="data-value" id="phaseName" style="font-size: 1.3rem;">🌑</div>
+                    <div class="data-label">Nama Fase</div>
+                </div>
+                <p id="dateDisplay" style="text-align: center; color: var(--gray-600); margin-top: var(--space-sm);"></p>
+            </div>
+
+            <div class="panel-section">
+                <h3 class="panel-title">Kontrol Tanggal</h3>
+
+                <label class="control-label">Pilih Tanggal</label>
+                <input type="date" id="dateInput" style="width: 100%; padding: var(--space-sm); border: 1px solid var(--gray-200); border-radius: var(--radius-md); margin-bottom: var(--space-md);">
+
+                <label class="control-label">Hari dalam Siklus (0-29.5)</label>
+                <input type="range" id="phaseSlider" min="0" max="1" step="0.01" value="0" style="width: 100%;">
+
+                <div class="btn-group" style="margin-top: var(--space-md);">
+                    <button class="btn btn-primary" id="animateBtn">▶ Animasi</button>
+                    <button class="btn btn-secondary" id="todayBtn">Hari Ini</button>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h3 class="panel-title">Fase-fase Bulan</h3>
+                <div class="btn-group" style="flex-wrap: wrap;">
+                    <button class="btn btn-secondary" id="phase0">🌑 Baru</button>
+                    <button class="btn btn-secondary" id="phase1">🌒 Sabit</button>
+                    <button class="btn btn-secondary" id="phase2">🌓 K1</button>
+                    <button class="btn btn-secondary" id="phase3">🌔 Besar</button>
+                    <button class="btn btn-secondary" id="phase7">🌕 Purnama</button>
+                    <button class="btn btn-secondary" id="phase8">🌖 Besar</button>
+                    <button class="btn btn-secondary" id="phase9">🌗 K4</button>
+                    <button class="btn btn-secondary" id="phase10">🌘 Sabit</button>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h3 class="panel-title">Konsep</h3>
+                <div style="font-size: var(--font-size-sm); color: var(--gray-600); line-height: 1.6;">
+                    <strong>Siklus Bulan:</strong> 29.53 hari (satu bulan sinodis)<br><br>
+                    <strong>Fase Baru:</strong> Bulan di antara Bumi & Matahari<br><br>
+                    <strong>Purnama:</strong> Bumi di antara Bulan & Matahari<br><br>
+                    <strong>Iluminasi:</strong> Persentase permukaan yang terlihat terang
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <script src="../js/simulations/moon.js"></script>
+</body>
+</html>

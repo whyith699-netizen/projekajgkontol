@@ -1,0 +1,2433 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SimuLab - Interactive Science Simulations</title>
+    <meta name="description" content="Simulasi interaktif untuk Fisika, Matematika, Kimia, dan Biologi. Belajar sains dengan cara yang menyenangkan!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        /* ============================================
+           ROBOT MASCOT 3D - SciBot Character
+           ============================================ */
+        .robot-mascot {
+            position: fixed;
+            bottom: -320px;
+            right: 50px;
+            z-index: 1000;
+            animation: robotPeek 10s ease-in-out infinite;
+            transform-origin: bottom center;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .robot-mascot:hover {
+            transform: scale(1.05);
+        }
+
+        .robot-mascot:hover .robot-eyebrow.left {
+            transform: rotate(-15deg) translateY(-5px);
+        }
+
+        .robot-mascot:hover .robot-eyebrow.right {
+            transform: rotate(15deg) translateY(-5px);
+        }
+
+        .robot-mascot:hover .robot-mouth {
+            height: 30px;
+            border-radius: 0 0 50% 50%;
+        }
+
+        @keyframes robotPeek {
+            0%, 100% {
+                bottom: -320px;
+                transform: translateX(0) rotate(0deg);
+            }
+            8%, 28% {
+                bottom: 30px;
+                transform: translateX(0) rotate(0deg);
+            }
+            12% {
+                bottom: 50px;
+                transform: translateX(-15px) rotate(-5deg);
+            }
+            16% {
+                bottom: 20px;
+                transform: translateX(15px) rotate(5deg);
+            }
+            20% {
+                bottom: 40px;
+                transform: translateX(-8px) rotate(-2deg);
+            }
+            24% {
+                bottom: 30px;
+                transform: translateX(0) rotate(0deg);
+            }
+            32% {
+                bottom: 30px;
+            }
+            75% {
+                bottom: -320px;
+            }
+        }
+
+        .robot-body {
+            position: relative;
+            transform-style: preserve-3d;
+            animation: robotBounce 1.5s ease-in-out infinite;
+        }
+
+        @keyframes robotBounce {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-8px) rotate(-1deg); }
+            50% { transform: translateY(0) rotate(0deg); }
+            75% { transform: translateY(-4px) rotate(1deg); }
+        }
+
+        /* ==================== ROBOT HEAD ==================== */
+        .robot-head {
+            position: relative;
+            width: 240px;
+            height: 210px;
+            background: linear-gradient(160deg, #ffffff 0%, #f0f9ff 30%, #dbeafe 70%, #bfdbfe 100%);
+            border-radius: 55% 55% 50% 50%;
+            box-shadow:
+                inset -15px -15px 40px rgba(59, 130, 246, 0.15),
+                inset 15px 15px 40px rgba(255, 255, 255, 0.9),
+                inset 0 -20px 40px rgba(59, 130, 246, 0.1),
+                0 25px 70px rgba(0, 0, 0, 0.25),
+                0 0 0 10px rgba(59, 130, 246, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: headTilt 5s ease-in-out infinite;
+            overflow: visible;
+        }
+
+        @keyframes headTilt {
+            0%, 100% { transform: rotate(0deg) translateY(0); }
+            20% { transform: rotate(-8deg) translateY(-5px); }
+            40% { transform: rotate(5deg) translateY(-2px); }
+            60% { transform: rotate(-3deg) translateY(-3px); }
+            80% { transform: rotate(6deg) translateY(-1px); }
+        }
+
+        /* Head shine effect */
+        .robot-head::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            width: 60px;
+            height: 30px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.8), transparent);
+            border-radius: 50%;
+            transform: rotate(-30deg);
+        }
+
+        /* Robot Ears */
+        .robot-ear {
+            position: absolute;
+            top: 50%;
+            width: 35px;
+            height: 50px;
+            background: linear-gradient(180deg, #e0f2fe, #bae6fd);
+            border-radius: 50% 50% 40% 40%;
+            box-shadow:
+                inset -5px 0 15px rgba(59, 130, 246, 0.3),
+                0 5px 15px rgba(0, 0, 0, 0.15);
+            animation: earWiggle 3s ease-in-out infinite;
+        }
+
+        .robot-ear.left {
+            left: -20px;
+            animation-delay: 0s;
+        }
+
+        .robot-ear.right {
+            right: -20px;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes earWiggle {
+            0%, 85%, 100% { transform: rotate(0deg); }
+            90% { transform: rotate(-15deg); }
+            95% { transform: rotate(10deg); }
+        }
+
+        /* ==================== ROBOT FACE ==================== */
+        .robot-face {
+            position: relative;
+            width: 180px;
+            height: 150px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Eyebrows - Expressive! */
+        .robot-eyebrows {
+            position: absolute;
+            top: 20px;
+            width: 140px;
+            display: flex;
+            justify-content: space-between;
+            z-index: 10;
+        }
+
+        .robot-eyebrow {
+            width: 45px;
+            height: 12px;
+            background: linear-gradient(180deg, #3b82f6, #1d4ed8);
+            border-radius: 10px 10px 5px 5px;
+            box-shadow: 0 3px 10px rgba(59, 130, 246, 0.4);
+            transition: transform 0.3s ease;
+            animation: eyebrowDance 6s ease-in-out infinite;
+        }
+
+        .robot-eyebrow.left {
+            transform-origin: right center;
+            animation-delay: 0s;
+        }
+
+        .robot-eyebrow.right {
+            transform-origin: left center;
+            animation-delay: 0.2s;
+        }
+
+        @keyframes eyebrowDance {
+            0%, 70%, 100% { transform: translateY(0); }
+            75% { transform: translateY(-8px); }
+            80% { transform: translateY(3px); }
+            85% { transform: translateY(-5px); }
+        }
+
+        /* Eyes Container */
+        .robot-eyes {
+            display: flex;
+            gap: 35px;
+            margin-bottom: 20px;
+            animation: eyesLook 10s ease-in-out infinite;
+        }
+
+        @keyframes eyesLook {
+            0%, 35%, 100% { transform: translateX(0); }
+            40%, 50% { transform: translateX(20px); }
+            55%, 65% { transform: translateX(-15px); }
+            70%, 75% { transform: translateX(5px); }
+        }
+
+        /* Robot Eye - Big & Expressive */
+        .robot-eye {
+            position: relative;
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(145deg, #1e3a8a 0%, #3b82f6 50%, #60a5fa 100%);
+            border-radius: 50%;
+            box-shadow:
+                inset 0 8px 20px rgba(0, 0, 0, 0.5),
+                inset 0 -5px 15px rgba(96, 165, 250, 0.3),
+                0 8px 25px rgba(59, 130, 246, 0.6),
+                0 0 0 6px rgba(59, 130, 246, 0.3);
+            overflow: hidden;
+            animation: eyeBlink 5s ease-in-out infinite;
+        }
+
+        @keyframes eyeBlink {
+            0%, 92%, 100% { transform: scaleY(1); }
+            94%, 96% { transform: scaleY(0.08); }
+        }
+
+        /* Eyelid for blinking */
+        .robot-eyelid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 0%;
+            background: linear-gradient(180deg, #bfdbfe, #dbeafe);
+            animation: eyelidBlink 5s ease-in-out infinite;
+            z-index: 5;
+        }
+
+        @keyframes eyelidBlink {
+            0%, 92%, 100% { height: 0%; }
+            94%, 96% { height: 100%; }
+        }
+
+        /* Pupil */
+        .robot-pupil {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 30px;
+            height: 30px;
+            background: radial-gradient(circle at 30% 30%, #ffffff, #e0e7ff 40%, #c7d2fe 100%);
+            border-radius: 50%;
+            box-shadow:
+                0 0 15px rgba(255, 255, 255, 0.8),
+                inset 0 0 10px rgba(59, 130, 246, 0.3);
+            animation: pupilLook 10s ease-in-out infinite;
+        }
+
+        @keyframes pupilLook {
+            0%, 35%, 100% { transform: translate(-50%, -50%); }
+            40%, 50% { transform: translate(-30%, -50%); }
+            55%, 65% { transform: translate(-70%, -50%); }
+            70%, 75% { transform: translate(-40%, -50%); }
+        }
+
+        .robot-pupil-shine {
+            position: absolute;
+            top: 5px;
+            left: 8px;
+            width: 10px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+        }
+
+        /* Eye shine */
+        .robot-shine {
+            position: absolute;
+            top: 10px;
+            left: 12px;
+            width: 18px;
+            height: 18px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            z-index: 3;
+        }
+
+        /* Robot Nose */
+        .robot-nose {
+            width: 18px;
+            height: 12px;
+            background: linear-gradient(180deg, #93c5fd, #60a5fa);
+            border-radius: 50%;
+            box-shadow: inset 0 -3px 8px rgba(37, 99, 235, 0.4);
+            margin-bottom: 8px;
+        }
+
+        /* Robot Mouth - More expressive */
+        .robot-mouth {
+            position: relative;
+            width: 55px;
+            height: 25px;
+            background: linear-gradient(180deg, #1e40af, #1e3a8a);
+            border-radius: 0 0 50% 50%;
+            box-shadow:
+                inset 0 -8px 15px rgba(0, 0, 0, 0.4),
+                0 5px 15px rgba(59, 130, 246, 0.3);
+            overflow: hidden;
+            animation: mouthTalk 10s ease-in-out infinite;
+        }
+
+        @keyframes mouthTalk {
+            0%, 30%, 70%, 100% {
+                width: 55px;
+                height: 25px;
+                border-radius: 0 0 50% 50%;
+            }
+            35%, 40%, 50%, 55%, 60%, 65% {
+                width: 45px;
+                height: 35px;
+                border-radius: 50%;
+            }
+            45%, 58% {
+                width: 40px;
+                height: 28px;
+            }
+        }
+
+        .mouth-line {
+            position: absolute;
+            bottom: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 2px;
+        }
+
+        /* Tongue (inside mouth) */
+        .robot-mouth::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 15px;
+            background: linear-gradient(180deg, #f87171, #ef4444);
+            border-radius: 50% 50% 0 0;
+            opacity: 0.6;
+        }
+
+        /* Robot Cheeks - Blush! */
+        .robot-cheek {
+            position: absolute;
+            width: 35px;
+            height: 22px;
+            background: radial-gradient(ellipse, rgba(244, 114, 182, 0.6), rgba(236, 72, 153, 0.3) 70%);
+            border-radius: 50%;
+            top: 55%;
+            animation: blushPulse 3s ease-in-out infinite;
+        }
+
+        .robot-cheek.left { left: 10px; }
+        .robot-cheek.right { right: 10px; }
+
+        @keyframes blushPulse {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 0.9; transform: scale(1.1); }
+        }
+
+        /* Blush overlay */
+        .robot-blush {
+            position: absolute;
+            top: 45%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 40px;
+            background: radial-gradient(ellipse, rgba(252, 165, 165, 0.15), transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        /* ==================== ROBOT ANTENNA ==================== */
+        .robot-antenna {
+            position: absolute;
+            top: -55px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: antennaWiggle 2.5s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes antennaWiggle {
+            0%, 100% { transform: translateX(-50%) rotate(0deg); }
+            20% { transform: translateX(-50%) rotate(-15deg); }
+            40% { transform: translateX(-50%) rotate(12deg); }
+            60% { transform: translateX(-50%) rotate(-8deg); }
+            80% { transform: translateX(-50%) rotate(5deg); }
+        }
+
+        .antenna-stem {
+            width: 10px;
+            height: 50px;
+            background: linear-gradient(180deg, #60a5fa, #3b82f6, #1d4ed8);
+            border-radius: 5px;
+            margin: 0 auto;
+            box-shadow: 0 3px 10px rgba(59, 130, 246, 0.4);
+        }
+
+        .antenna-ball {
+            position: relative;
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(145deg, #fcd34d, #f59e0b, #d97706);
+            border-radius: 50%;
+            margin: 0 auto;
+            box-shadow:
+                0 0 25px rgba(251, 191, 36, 0.8),
+                0 0 50px rgba(251, 191, 36, 0.5),
+                inset -5px -5px 10px rgba(217, 119, 6, 0.5),
+                inset 5px 5px 10px rgba(253, 224, 71, 0.8);
+            animation: antennaGlow 1.5s ease-in-out infinite;
+        }
+
+        .antenna-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.6), transparent 70%);
+            border-radius: 50%;
+            animation: glowPulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes antennaGlow {
+            0%, 100% { box-shadow: 0 0 25px rgba(251, 191, 36, 0.8), 0 0 50px rgba(251, 191, 36, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(251, 191, 36, 1), 0 0 80px rgba(251, 191, 36, 0.7); }
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+            50% { transform: translate(-50%, -50%) scale(1.5); opacity: 1; }
+        }
+
+        /* ==================== ROBOT BODY ==================== */
+        .robot-shoulders {
+            position: absolute;
+            bottom: -75px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 220px;
+            height: 100px;
+            background: linear-gradient(180deg, #f0f9ff 0%, #dbeafe 30%, #bfdbfe 70%, #93c5fd 100%);
+            border-radius: 50% 50% 40% 40%;
+            box-shadow:
+                inset -10px -10px 30px rgba(59, 130, 246, 0.2),
+                inset 10px 10px 30px rgba(255, 255, 255, 0.8),
+                0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Chest panel */
+        .robot-chest {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 50px;
+            background: linear-gradient(180deg, #1e3a8a, #1e40af);
+            border-radius: 15px;
+            box-shadow: inset 0 5px 15px rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .chest-light {
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(145deg, #4ade80, #22c55e);
+            border-radius: 50%;
+            box-shadow: 0 0 15px rgba(74, 222, 128, 0.8);
+            animation: chestPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes chestPulse {
+            0%, 100% { box-shadow: 0 0 15px rgba(74, 222, 128, 0.8); }
+            50% { box-shadow: 0 0 30px rgba(74, 222, 128, 1), 0 0 50px rgba(74, 222, 128, 0.5); }
+        }
+
+        .chest-panel {
+            width: 50px;
+            height: 8px;
+            background: linear-gradient(90deg, #3b82f6, #60a5fa, #3b82f6);
+            border-radius: 4px;
+            display: flex;
+            gap: 3px;
+            padding: 0 5px;
+            align-items: center;
+        }
+
+        .chest-panel::before,
+        .chest-panel::after {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: #93c5fd;
+            border-radius: 50%;
+            animation: panelBlink 1s ease-in-out infinite;
+        }
+
+        .chest-panel::after { animation-delay: 0.5s; }
+
+        @keyframes panelBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        /* ==================== ROBOT ARMS ==================== */
+        .robot-arm {
+            position: absolute;
+            bottom: 15px;
+            width: 45px;
+            height: 90px;
+            background: linear-gradient(145deg, #ffffff 0%, #e0f2fe 50%, #bae6fd 100%);
+            border-radius: 25px;
+            box-shadow:
+                0 8px 20px rgba(0, 0, 0, 0.15),
+                inset -5px 0 15px rgba(59, 130, 246, 0.2);
+        }
+
+        .robot-arm.left {
+            left: -25px;
+            transform: rotate(25deg);
+            animation: armWaveLeft 1.8s ease-in-out infinite;
+        }
+
+        .robot-arm.right {
+            right: -25px;
+            transform: rotate(-25deg);
+            animation: armWaveRight 1.8s ease-in-out infinite 0.3s;
+        }
+
+        @keyframes armWaveLeft {
+            0%, 100% { transform: rotate(25deg); }
+            50% { transform: rotate(45deg); }
+        }
+
+        @keyframes armWaveRight {
+            0%, 100% { transform: rotate(-25deg); }
+            50% { transform: rotate(-45deg); }
+        }
+
+        /* Robot Hand */
+        .robot-hand {
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(145deg, #ffffff, #dbeafe);
+            border-radius: 50%;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+        }
+
+        .finger {
+            width: 8px;
+            height: 18px;
+            background: linear-gradient(180deg, #f0f9ff, #dbeafe);
+            border-radius: 4px;
+        }
+
+        /* ==================== ROBOT SHADOW ==================== */
+        .robot-shadow {
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 180px;
+            height: 35px;
+            background: radial-gradient(ellipse, rgba(0, 0, 0, 0.25), transparent 70%);
+            animation: shadowPulse 10s ease-in-out infinite;
+        }
+
+        @keyframes shadowPulse {
+            0%, 100% {
+                opacity: 0;
+                transform: translateX(-50%) scale(0.5);
+            }
+            8%, 70% {
+                opacity: 1;
+                transform: translateX(-50%) scale(1);
+            }
+            75% {
+                opacity: 0;
+                transform: translateX(-50%) scale(0.5);
+            }
+        }
+
+        /* ==================== SPEECH BUBBLE ==================== */
+        .robot-speech {
+            position: absolute;
+            bottom: 220px;
+            right: 180px;
+            background: #ffffff;
+            padding: 15px 25px;
+            border-radius: 25px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            opacity: 0;
+            transform: scale(0.8);
+            animation: speechPop 10s ease-in-out infinite;
+            z-index: 1001;
+        }
+
+        .speech-text {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1e40af;
+            white-space: nowrap;
+        }
+
+        .speech-arrow {
+            position: absolute;
+            bottom: -15px;
+            right: 30px;
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-top: 20px solid #ffffff;
+        }
+
+        @keyframes speechPop {
+            0%, 25%, 100% {
+                opacity: 0;
+                transform: scale(0.8) translateY(10px);
+            }
+            30%, 50% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        /* ==================== SPARKLES ==================== */
+        .robot-sparkles {
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .sparkle {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0;
+            animation: sparklePop 10s ease-in-out infinite;
+        }
+
+        .sparkle.s1 { top: 30px; left: 10px; animation-delay: 8s; }
+        .sparkle.s2 { top: 60px; right: 0; animation-delay: 8.3s; }
+        .sparkle.s3 { top: 100px; left: -10px; animation-delay: 8.6s; }
+
+        @keyframes sparklePop {
+            0%, 85%, 100% {
+                opacity: 0;
+                transform: scale(0) rotate(0deg);
+            }
+            90%, 95% {
+                opacity: 1;
+                transform: scale(1) rotate(180deg);
+            }
+        }
+
+        /* ==================== CATEGORIES SECTION - UPGRADED ==================== */
+        .categories-section {
+            padding: var(--space-2xl) var(--space-xl);
+            background: var(--white);
+        }
+
+        .categories-header {
+            text-align: center;
+            margin-bottom: var(--space-2xl);
+        }
+
+        .categories-subtitle {
+            font-size: var(--font-size-lg);
+            color: var(--gray-600);
+            margin-top: var(--space-sm);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--space-lg);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .category-card {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            padding: var(--space-lg);
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            border: 2px solid var(--gray-200);
+            overflow: hidden;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            text-decoration: none;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .category-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity var(--transition-normal);
+        }
+
+        .category-card:hover .category-bg {
+            opacity: 0.1;
+        }
+
+        .category-card.physics { border-color: #3b82f6; }
+        .category-card.physics .category-bg { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+        .category-card.physics .category-icon-wrapper { background: linear-gradient(135deg, #dbeafe, #bfdbfe); color: #1e40af; }
+        .category-card.physics:hover { background: linear-gradient(135deg, #eff6ff, #dbeafe); border-color: #3b82f6; }
+
+        .category-card.math { border-color: #8b5cf6; }
+        .category-card.math .category-bg { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
+        .category-card.math .category-icon-wrapper { background: linear-gradient(135deg, #ede9fe, #ddd6fe); color: #5b21b6; }
+        .category-card.math:hover { background: linear-gradient(135deg, #f5f3ff, #ede9fe); border-color: #8b5cf6; }
+
+        .category-card.chemistry { border-color: #10b981; }
+        .category-card.chemistry .category-bg { background: linear-gradient(135deg, #10b981, #059669); }
+        .category-card.chemistry .category-icon-wrapper { background: linear-gradient(135deg, #d1fae5, #a7f3d0); color: #065f46; }
+        .category-card.chemistry:hover { background: linear-gradient(135deg, #ecfdf5, #d1fae5); border-color: #10b981; }
+
+        .category-card.biology { border-color: #ef4444; }
+        .category-card.biology .category-bg { background: linear-gradient(135deg, #ef4444, #dc2626); }
+        .category-card.biology .category-icon-wrapper { background: linear-gradient(135deg, #fee2e2, #fecaca); color: #991b1b; }
+        .category-card.biology:hover { background: linear-gradient(135deg, #fef2f2, #fee2e2); border-color: #ef4444; }
+
+        .category-card.earth { border-color: #f59e0b; }
+        .category-card.earth .category-bg { background: linear-gradient(135deg, #f59e0b, #d97706); }
+        .category-card.earth .category-icon-wrapper { background: linear-gradient(135deg, #fef3c7, #fde68a); color: #92400e; }
+        .category-card.earth:hover { background: linear-gradient(135deg, #fffbeb, #fef3c7); border-color: #f59e0b; }
+
+        .category-icon-wrapper {
+            position: relative;
+            z-index: 1;
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-lg);
+            flex-shrink: 0;
+        }
+
+        .category-content {
+            position: relative;
+            z-index: 1;
+            flex: 1;
+        }
+
+        .category-title {
+            font-size: var(--font-size-lg);
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 4px;
+        }
+
+        .category-desc {
+            font-size: var(--font-size-sm);
+            color: var(--gray-600);
+            margin-bottom: var(--space-sm);
+        }
+
+        .category-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .category-count {
+            font-size: var(--font-size-xs);
+            font-weight: 600;
+            color: var(--gray-500);
+            background: var(--gray-100);
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        .category-arrow {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--gray-400);
+            transition: all var(--transition-fast);
+        }
+
+        .category-card:hover .category-arrow {
+            transform: translateX(5px);
+            color: var(--primary);
+        }
+
+        @media (max-width: 640px) {
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .category-card {
+                flex-direction: column;
+                text-align: center;
+                padding: var(--space-md);
+            }
+
+            .category-icon-wrapper {
+                margin-bottom: var(--space-sm);
+            }
+
+            .category-meta {
+                flex-direction: column;
+                gap: var(--space-xs);
+            }
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 768px) {
+            .robot-mascot {
+                right: 20px;
+                transform: scale(0.65);
+                transform-origin: bottom right;
+            }
+
+            .robot-speech {
+                display: none;
+            }
+
+            @keyframes robotPeek {
+                0%, 100% { bottom: -220px; }
+                8%, 28% { bottom: 20px; }
+                75% { bottom: -220px; }
+            }
+        }
+
+        /* ============================================
+           FEATURES SECTION
+           ============================================ */
+        .features-section {
+            padding: var(--space-2xl) var(--space-xl);
+            padding-top: var(--space-3xl);
+            background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--space-xl);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            padding: var(--space-xl);
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-normal);
+            border: 2px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--primary);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), #60a5fa);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: var(--space-md);
+            color: var(--white);
+        }
+
+        .feature-icon svg {
+            width: 30px;
+            height: 30px;
+        }
+
+        .feature-title {
+            font-size: var(--font-size-lg);
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: var(--space-sm);
+        }
+
+        .feature-desc {
+            color: var(--gray-600);
+            line-height: 1.6;
+        }
+
+        /* ============================================
+           HOW IT WORKS SECTION
+           ============================================ */
+        .how-section {
+            padding: var(--space-2xl) var(--space-xl);
+            background: var(--white);
+        }
+
+        .how-section .section-title {
+            text-align: center;
+            margin-bottom: var(--space-2xl);
+        }
+
+        .how-steps {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-xl);
+            max-width: 1000px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+
+        .how-step {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            position: relative;
+        }
+
+        .how-step-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), #1d4ed8);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--space-md);
+            color: var(--white);
+            font-size: var(--font-size-xl);
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+        }
+
+        .how-step-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gray-50);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--space-md);
+        }
+
+        .how-step-icon svg {
+            width: 40px;
+            height: 40px;
+            color: var(--primary);
+        }
+
+        .how-step-title {
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: var(--space-xs);
+        }
+
+        .how-step-desc {
+            font-size: var(--font-size-sm);
+            color: var(--gray-600);
+        }
+
+        /* ============================================
+           STATS SECTION
+           ============================================ */
+        .stats-section {
+            padding: var(--space-2xl) var(--space-xl);
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: var(--white);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-xl);
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .stat-item-new {
+            padding: var(--space-lg);
+        }
+
+        .stat-number-new {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: var(--space-xs);
+            background: linear-gradient(180deg, #ffffff, #dbeafe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label-new {
+            font-size: var(--font-size-base);
+            opacity: 0.9;
+        }
+
+        /* ============================================
+           TESTIMONIALS SECTION
+           ============================================ */
+        .testimonials-section {
+            padding: var(--space-2xl) var(--space-xl);
+            background: var(--gray-50);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-lg);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            padding: var(--space-lg);
+            box-shadow: var(--shadow-sm);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: var(--space-md);
+            left: var(--space-md);
+            font-size: 60px;
+            color: var(--primary);
+            opacity: 0.2;
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+
+        .testimonial-text {
+            color: var(--gray-700);
+            line-height: 1.7;
+            margin-bottom: var(--space-md);
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+        }
+
+        .testimonial-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), #60a5fa);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        .testimonial-info {
+            flex: 1;
+        }
+
+        .testimonial-name {
+            font-weight: 600;
+            color: var(--gray-900);
+        }
+
+        .testimonial-role {
+            font-size: var(--font-size-sm);
+            color: var(--gray-500);
+        }
+
+        .testimonial-rating {
+            color: #fbbf24;
+            font-size: 14px;
+        }
+
+        /* ============================================
+           FAQ SECTION
+           ============================================ */
+        .faq-section {
+            padding: var(--space-2xl) var(--space-xl);
+            background: var(--white);
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border: 2px solid var(--gray-100);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--space-sm);
+            overflow: hidden;
+            transition: all var(--transition-fast);
+        }
+
+        .faq-item:hover {
+            border-color: var(--primary);
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: var(--space-md) var(--space-lg);
+            background: var(--white);
+            border: none;
+            text-align: left;
+            font-size: var(--font-size-base);
+            font-weight: 600;
+            color: var(--gray-900);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: var(--space-md);
+        }
+
+        .faq-question:hover {
+            background: var(--gray-50);
+        }
+
+        .faq-question::after {
+            content: '+';
+            font-size: 24px;
+            color: var(--primary);
+            transition: transform var(--transition-fast);
+        }
+
+        .faq-item.active .faq-question::after {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height var(--transition-normal), padding var(--transition-normal);
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding: 0 var(--space-lg) var(--space-md);
+        }
+
+        .faq-answer p {
+            color: var(--gray-600);
+            line-height: 1.7;
+        }
+
+        /* ============================================
+           CTA SECTION
+           ============================================ */
+        .cta-section {
+            padding: var(--space-2xl) var(--space-xl);
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%233b82f6' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .cta-title {
+            font-size: var(--font-size-3xl);
+            font-weight: 800;
+            color: var(--gray-900);
+            margin-bottom: var(--space-md);
+        }
+
+        .cta-subtitle {
+            font-size: var(--font-size-lg);
+            color: var(--gray-600);
+            margin-bottom: var(--space-xl);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: var(--space-md);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            padding: var(--space-md) var(--space-xl);
+            border-radius: var(--radius-lg);
+            font-size: var(--font-size-base);
+            font-weight: 600;
+            text-decoration: none;
+            transition: all var(--transition-normal);
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .cta-btn-primary {
+            background: var(--primary);
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+        }
+
+        .cta-btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.5);
+        }
+
+        .cta-btn-secondary {
+            background: var(--white);
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .cta-btn-secondary:hover {
+            background: var(--gray-50);
+        }
+
+        /* ============================================
+           RESPONSIVE FOR NEW SECTIONS
+           ============================================ */
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stat-number-new {
+                font-size: 36px;
+            }
+
+            .how-steps {
+                flex-direction: column;
+            }
+
+            .how-step {
+                margin-bottom: var(--space-lg);
+            }
+
+            .cta-title {
+                font-size: var(--font-size-2xl);
+            }
+        }
+    </style>
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/simulations.js"></script>
+</head>
+<body>
+    <!-- Header with Navigation -->
+    <header class="header">
+        <!-- Animated Bubbles Background -->
+        <div class="bubbles">
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+        </div>
+
+        <nav class="nav">
+            <a href="index.html" class="logo">
+                <div class="logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="28" height="28"><path d="M9 3h6v7l4.5 7a3 3 0 0 1-2.5 4.5H7a3 3 0 0 1-2.5-4.5L9 10V3z"/><path d="M9 3h6"/><path d="M6 14h12"/></svg></div>
+                <span class="logo-text">Simu<span>Lab</span></span>
+            </a>
+            <div class="nav-links">
+                <a href="simulations.html" class="nav-link" data-i18n="nav.simulations">Simulasi</a>
+                <a href="dashboard.html" class="nav-link dashboard-link" style="display:none;" data-i18n="nav.dashboard">Dashboard</a>
+                <a href="#tentang" class="nav-link smooth-scroll" data-i18n="nav.about">Tentang</a>
+                <a href="#bantuan" class="nav-link smooth-scroll" data-i18n="nav.help">Bantuan</a>
+                <button class="lang-toggle" id="langToggle" title="Switch Language">
+                    <span class="lang-flag">🇮🇩</span>
+                    <span class="lang-code">ID</span>
+                </button>
+                <a href="login.html" class="nav-btn auth-button" data-i18n="nav.login">Masuk</a>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1 data-i18n="home.title">Interactive <span>Simulations</span> for Science & Math</h1>
+                <p data-i18n="home.subtitle">Pelajari konsep Fisika, Matematika, Kimia, dan Biologi melalui simulasi interaktif yang menarik dan mudah dipahami.</p>
+                <a href="simulations.html" class="hero-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                    <span data-i18n="home.btn">Jelajahi Simulasi</span>
+                </a>
+                
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">25+</div>
+                        <div class="stat-label" data-i18n="stats.simulations">Simulasi Interaktif</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">4</div>
+                        <div class="stat-label" data-i18n="stats.subjects">Mata Pelajaran</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">1000+</div>
+                        <div class="stat-label" data-i18n="stats.users">Pengguna Aktif</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </header>
+
+    <!-- Categories Section -->
+    <section class="categories-section">
+        <div class="categories-header">
+            <h2 class="section-title">Pilih Kategori</h2>
+            <p class="categories-subtitle">Temukan simulasi interaktif di berbagai mata pelajaran</p>
+        </div>
+        <div class="categories-grid">
+            <!-- Physics -->
+            <a href="simulations.html?category=physics" class="category-card physics reveal-left stagger-1">
+                <div class="category-bg"></div>
+                <div class="category-icon-wrapper physics">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="32" height="32">
+                        <circle cx="12" cy="12" r="3"/>
+                        <ellipse cx="12" cy="12" rx="10" ry="4"/>
+                        <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/>
+                        <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/>
+                    </svg>
+                </div>
+                <div class="category-content">
+                    <h3 class="category-title">Fisika</h3>
+                    <p class="category-desc">Gerak, Gaya, Energi, Gelombang</p>
+                    <div class="category-meta">
+                        <span class="category-count">8 Simulasi</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Math -->
+            <a href="simulations.html?category=math" class="category-card math reveal-left stagger-2">
+                <div class="category-bg"></div>
+                <div class="category-icon-wrapper math">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="32" height="32">
+                        <path d="M3 3v18h18"/>
+                        <path d="M18 9l-5 5-4-4-6 6"/>
+                    </svg>
+                </div>
+                <div class="category-content">
+                    <h3 class="category-title">Matematika</h3>
+                    <p class="category-desc">Aljabar, Geometri, Statistika</p>
+                    <div class="category-meta">
+                        <span class="category-count">6 Simulasi</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Chemistry -->
+            <a href="simulations.html?category=chemistry" class="category-card chemistry reveal-left stagger-3">
+                <div class="category-bg"></div>
+                <div class="category-icon-wrapper chemistry">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="32" height="32">
+                        <path d="M10 2v6.5l-4 7a3 3 0 0 0 2.5 5h7a3 3 0 0 0 2.5-5l-4-7V2"/>
+                        <path d="M8.5 2h7"/>
+                        <path d="M7 14.5h10"/>
+                    </svg>
+                </div>
+                <div class="category-content">
+                    <h3 class="category-title">Kimia</h3>
+                    <p class="category-desc">Atom, Molekul, Reaksi</p>
+                    <div class="category-meta">
+                        <span class="category-count">5 Simulasi</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Biology -->
+            <a href="simulations.html?category=biology" class="category-card biology reveal-left stagger-4">
+                <div class="category-bg"></div>
+                <div class="category-icon-wrapper biology">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="32" height="32">
+                        <path d="M12 22c-4-3-8-7-8-12a8 8 0 0 1 16 0c0 5-4 9-8 12z"/>
+                        <path d="M12 6v10"/>
+                        <path d="M9 9l3 3 3-3"/>
+                    </svg>
+                </div>
+                <div class="category-content">
+                    <h3 class="category-title">Biologi</h3>
+                    <p class="category-desc">Sel, DNA, Organisme</p>
+                    <div class="category-meta">
+                        <span class="category-count">4 Simulasi</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Earth & Space -->
+            <a href="simulations.html?category=earth" class="category-card earth reveal-left stagger-5">
+                <div class="category-bg"></div>
+                <div class="category-icon-wrapper earth">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="32" height="32">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M2 12h20"/>
+                        <path d="M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/>
+                    </svg>
+                </div>
+                <div class="category-content">
+                    <h3 class="category-title">Bumi & Luar Angkasa</h3>
+                    <p class="category-desc">Planet, Orbit, Gravitasi</p>
+                    <div class="category-meta">
+                        <span class="category-count">2 Simulasi</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Featured Simulations -->
+    <section class="simulations-section">
+        <div class="simulations-header">
+            <h2 class="section-title">Simulasi Populer</h2>
+            <a href="simulations.html" class="btn btn-secondary">Lihat Semua →</a>
+        </div>
+
+        <div class="simulations-grid">
+            <!-- Projectile Motion -->
+            <a href="sims/projectile.html" class="sim-card reveal-zoom stagger-1">
+                <div class="sim-preview" style="background: linear-gradient(135deg, #DBEAFE 0%, #BFDBFE 100%);">
+                    <canvas id="preview-projectile"></canvas>
+                    <span class="sim-badge"><svg viewBox="0 0 24 24" fill="currentColor" width="12" height="12"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Populer</span>
+                </div>
+                <div class="sim-content">
+                    <h3 class="sim-title">Gerak Parabola</h3>
+                    <p class="sim-description">Pelajari gerak peluru dengan mengubah sudut dan kecepatan awal.</p>
+                    <div class="sim-tags">
+                        <span class="tag physics">Fisika</span>
+                        <span class="tag math">Kinematika</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Wave Simulation -->
+            <a href="sims/wave.html" class="sim-card reveal-zoom stagger-2">
+                <div class="sim-preview" style="background: linear-gradient(135deg, #E0E7FF 0%, #C7D2FE 100%);">
+                    <canvas id="preview-wave"></canvas>
+                    <span class="sim-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg> Baru</span>
+                </div>
+                <div class="sim-content">
+                    <h3 class="sim-title">Gelombang</h3>
+                    <p class="sim-description">Visualisasikan gelombang sinus dan pahami konsep interferensi.</p>
+                    <div class="sim-tags">
+                        <span class="tag physics">Fisika</span>
+                        <span class="tag physics">Gelombang</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Gravity Simulation -->
+            <a href="sims/gravity.html" class="sim-card reveal-zoom stagger-3">
+                <div class="sim-preview" style="background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%);">
+                    <canvas id="preview-gravity"></canvas>
+                </div>
+                <div class="sim-content">
+                    <h3 class="sim-title">Gravitasi & Orbit</h3>
+                    <p class="sim-description">Simulasikan orbit planet dan pahami hukum gravitasi Newton.</p>
+                    <div class="sim-tags">
+                        <span class="tag physics">Fisika</span>
+                        <span class="tag earth">Astronomi</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Pendulum -->
+            <a href="sims/pendulum.html" class="sim-card reveal-zoom stagger-4">
+                <div class="sim-preview" style="background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);">
+                    <canvas id="preview-pendulum"></canvas>
+                    <span class="sim-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Interaktif</span>
+                </div>
+                <div class="sim-content">
+                    <h3 class="sim-title">Bandul Sederhana</h3>
+                    <p class="sim-description">Pelajari gerak harmonik sederhana dengan bandul.</p>
+                    <div class="sim-tags">
+                        <span class="tag physics">Fisika</span>
+                        <span class="tag physics">Mekanika</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Friction -->
+            <a href="sims/friction.html" class="sim-card reveal-zoom stagger-5">
+                <div class="sim-preview" style="background: linear-gradient(135deg, #D1FAE5 0%, #A7F3D0 100%);">
+                    <canvas id="preview-friction"></canvas>
+                </div>
+                <div class="sim-content">
+                    <h3 class="sim-title">Gaya Gesek</h3>
+                    <p class="sim-description">Eksperimen dengan gaya gesek pada berbagai permukaan.</p>
+                    <div class="sim-tags">
+                        <span class="tag physics">Fisika</span>
+                        <span class="tag physics">Dinamika</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Ohm's Law -->
+            <a href="sims/ohm.html" class="sim-card reveal-zoom stagger-6">
+                <div class="sim-preview" style="background: linear-gradient(135deg, #FCE7F3 0%, #FBCFE8 100%);">
+                    <canvas id="preview-ohm"></canvas>
+                </div>
+                <div class="sim-content">
+                    <h3 class="sim-title">Hukum Ohm</h3>
+                    <p class="sim-description">Rangkaian listrik sederhana dengan resistor dan baterai.</p>
+                    <div class="sim-tags">
+                        <span class="tag physics">Fisika</span>
+                        <span class="tag physics">Listrik</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="tentang" class="about-section">
+        <div class="section-container">
+            <div class="section-header-center">
+                <h2 class="section-title">Tentang SimuLab</h2>
+                <p class="section-subtitle">Platform simulasi interaktif untuk pembelajaran sains dan matematika</p>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-card reveal-zoom stagger-1">
+                    <div class="about-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 16v-4"/>
+                            <path d="M12 8h.01"/>
+                        </svg>
+                    </div>
+                    <h3>Apa itu SimuLab?</h3>
+                    <p>SimuLab adalah platform simulasi interaktif yang dikembangkan untuk membantu siswa, guru, dan siapa saja yang ingin memahami konsep-konsep ilmiah melalui visualisasi dan eksperimen virtual.</p>
+                </div>
+
+                <div class="about-card reveal-zoom stagger-2">
+                    <div class="about-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                        </svg>
+                    </div>
+                    <h3>Fitur Utama</h3>
+                    <ul>
+                        <li>20+ Simulasi interaktif</li>
+                        <li>5 Kategori materi</li>
+                        <li>Simpan progress belajar</li>
+                        <li>Bahasa Indonesia & Inggris</li>
+                        <li>Responsif untuk semua perangkat</li>
+                    </ul>
+                </div>
+
+                <div class="about-card reveal-zoom stagger-3">
+                    <div class="about-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                            <path d="M2 17l10 5 10-5"/>
+                            <path d="M2 12l10 5 10-5"/>
+                        </svg>
+                    </div>
+                    <h3>Kategori Simulasi</h3>
+                    <ul>
+                        <li><strong>Fisika:</strong> Gerak, Gaya, Energi, Listrik</li>
+                        <li><strong>Matematika:</strong> Grafik, Statistika</li>
+                        <li><strong>Kimia:</strong> Tabel Periodik, pH Lab</li>
+                        <li><strong>Biologi:</strong> DNA, Mitosis</li>
+                        <li><strong>Bumi & Luar Angkasa:</strong> Bulan, Daur Air</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <h2 class="section-title" style="text-align: center; margin-bottom: var(--space-2xl);">Kenapa SimuLab?</h2>
+        <div class="features-grid">
+            <div class="feature-card reveal-rotate stagger-1">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">Belajar Visual</h3>
+                <p class="feature-desc">Lihat konsep sains menjadi hidup dengan simulasi interaktif. Lebih mudah dipahami daripada membaca teks panjang.</p>
+            </div>
+            <div class="feature-card reveal-rotate stagger-2">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                        <line x1="8" y1="21" x2="16" y2="21"/>
+                        <line x1="12" y1="17" x2="12" y2="21"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">Akses Mudah</h3>
+                <p class="feature-desc">Belajar di mana saja, kapan saja. Tersedia di desktop, tablet, dan smartphone Anda.</p>
+            </div>
+            <div class="feature-card reveal-rotate stagger-3">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">Gratis Selamanya</h3>
+                <p class="feature-desc">Akses semua simulasi tanpa biaya. Pendidikan berkualitas harus tersedia untuk semua orang.</p>
+            </div>
+            <div class="feature-card reveal-rotate stagger-4">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">Belajar Mandiri</h3>
+                <p class="feature-desc">Tentukan sendiri kecepatan belajar. Ulangi simulasi sebanyak yang Anda mau.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-section">
+        <h2 class="section-title">Cara Belajar di SimuLab</h2>
+        <div class="how-steps">
+            <div class="how-step reveal-right stagger-1">
+                <div class="how-step-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+                        <rect x="3" y="3" width="7" height="7"/>
+                        <rect x="14" y="3" width="7" height="7"/>
+                        <rect x="14" y="14" width="7" height="7"/>
+                        <rect x="3" y="14" width="7" height="7"/>
+                    </svg>
+                </div>
+                <h3 class="how-step-title">Pilih Kategori</h3>
+                <p class="how-step-desc">Pilih mata pelajaran: Fisika, Matematika, Kimia, atau Biologi</p>
+            </div>
+            <div class="how-step reveal-right stagger-2">
+                <div class="how-step-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+                        <polygon points="5 3 19 12 5 21 5 3"/>
+                    </svg>
+                </div>
+                <h3 class="how-step-title">Mulai Simulasi</h3>
+                <p class="how-step-desc">Klik tombol play dan interaksi dengan simulasi</p>
+            </div>
+            <div class="how-step reveal-right stagger-3">
+                <div class="how-step-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+                        <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                    </svg>
+                </div>
+                <h3 class="how-step-title">Pelajari Konsep</h3>
+                <p class="how-step-desc">Amati hasil dan pahami konsep sains di baliknya</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-item-new reveal-zoom stagger-1">
+                <div class="stat-number-new">25+</div>
+                <div class="stat-label-new">Simulasi Interaktif</div>
+            </div>
+            <div class="stat-item-new reveal-zoom stagger-2">
+                <div class="stat-number-new">10K+</div>
+                <div class="stat-label-new">Siswa Aktif</div>
+            </div>
+            <div class="stat-item-new reveal-zoom stagger-3">
+                <div class="stat-number-new">50+</div>
+                <div class="stat-label-new">Sekolah</div>
+            </div>
+            <div class="stat-item-new reveal-zoom stagger-4">
+                <div class="stat-number-new">4.8</div>
+                <div class="stat-label-new">Rating Pengguna</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <h2 class="section-title" style="text-align: center; margin-bottom: var(--space-2xl);">Apa Kata Mereka?</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial-card reveal-flip stagger-1">
+                <p class="testimonial-text">"SimuLab membantu saya paham konsep fisika yang dulunya sulit. Sekarang belajar jadi lebih seru dan mudah dipahami!"</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">B</div>
+                    <div class="testimonial-info">
+                        <div class="testimonial-name">Budi Santoso</div>
+                        <div class="testimonial-role">Siswa SMA Kelas 11</div>
+                    </div>
+                    <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                </div>
+            </div>
+            <div class="testimonial-card reveal-flip stagger-2">
+                <p class="testimonial-text">"Sangat membantu untuk mengajar siswa. Mereka jadi lebih antusias dan aktif saat pelajaran sains."</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">P</div>
+                    <div class="testimonial-info">
+                        <div class="testimonial-name">Pak Herman</div>
+                        <div class="testimonial-role">Guru Fisika SMPN 1 Jakarta</div>
+                    </div>
+                    <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                </div>
+            </div>
+            <div class="testimonial-card reveal-flip stagger-3">
+                <p class="testimonial-text">"Anak saya sekarang lebih suka belajar sains. Simulasi di SimuLab sangat interaktif dan menarik."</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">I</div>
+                    <div class="testimonial-info">
+                        <div class="testimonial-name">Ibu Rina</div>
+                        <div class="testimonial-role">Orang Tua Siswa SD</div>
+                    </div>
+                    <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <h2 class="section-title" style="text-align: center; margin-bottom: var(--space-2xl);">Pertanyaan Umum</h2>
+        <div class="faq-container">
+            <div class="faq-item scroll-reveal stagger-1">
+                <button class="faq-question">Apakah SimuLab gratis?</button>
+                <div class="faq-answer">
+                    <p>Ya! SimuLab sepenuhnya gratis untuk digunakan. Kami percaya pendidikan berkualitas harus dapat diakses oleh semua orang.</p>
+                </div>
+            </div>
+            <div class="faq-item scroll-reveal stagger-2">
+                <button class="faq-question">Apakah perlu registrasi untuk menggunakan simulasi?</button>
+                <div class="faq-answer">
+                    <p>Tidak wajib! Anda bisa langsung menggunakan semua simulasi tanpa mendaftar. Namun, dengan mendaftar, Anda bisa menyimpan progres belajar dan mendapatkan akses ke dashboard personal.</p>
+                </div>
+            </div>
+            <div class="faq-item scroll-reveal stagger-3">
+                <button class="faq-question">Simulasi apa saja yang tersedia?</button>
+                <div class="faq-answer">
+                    <p>Kami menyediakan simulasi untuk Fisika (Gerak, Gelombang, Listrik), Matematika (Grafik, Geometri), Kimia (Reaksi, Atom), dan Biologi (Sel, DNA). Terus ditambah!</p>
+                </div>
+            </div>
+            <div class="faq-item scroll-reveal stagger-4">
+                <button class="faq-question">Apakah bisa diakses offline?</button>
+                <div class="faq-answer">
+                    <p>Untuk saat ini, SimuLab membutuhkan koneksi internet. Kami sedang mengembangkan fitur offline untuk penggunaan tanpa internet.</p>
+                </div>
+            </div>
+            <div class="faq-item scroll-reveal stagger-5">
+                <button class="faq-question">Apakah simulasi ini sesuai dengan kurikulum?</button>
+                <div class="faq-answer">
+                    <p>Ya! Semua simulasi disesuaikan dengan kurikulum Indonesia untuk SD, SMP, hingga SMA. Sangat cocok untuk melengkapi pembelajaran di sekolah.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-content scroll-reveal">
+            <h2 class="cta-title">Siap Belajar Sains dengan Cara yang Menyenangkan?</h2>
+            <p class="cta-subtitle">Bergabunglah dengan ribuan siswa yang sudah merasakan keseruan belajar di SimuLab!</p>
+            <div class="cta-buttons">
+                <a href="simulations.html" class="cta-btn cta-btn-primary">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                        <polygon points="5 3 19 12 5 21 5 3"/>
+                    </svg>
+                    Mulai Belajar
+                </a>
+                <a href="login.html" class="cta-btn cta-btn-secondary">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                    Daftar Gratis
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Robot Mascot -->
+    <div class="robot-mascot" id="robotMascot">
+        <div class="robot-body">
+            <!-- Robot Head -->
+            <div class="robot-head">
+                <!-- Ears -->
+                <div class="robot-ear left"></div>
+                <div class="robot-ear right"></div>
+
+                <div class="robot-face">
+                    <!-- Eyebrows -->
+                    <div class="robot-eyebrows">
+                        <div class="robot-eyebrow left"></div>
+                        <div class="robot-eyebrow right"></div>
+                    </div>
+
+                    <!-- Eyes -->
+                    <div class="robot-eyes">
+                        <div class="robot-eye left">
+                            <div class="robot-eyelid"></div>
+                            <div class="robot-pupil">
+                                <div class="robot-pupil-shine"></div>
+                            </div>
+                            <div class="robot-shine"></div>
+                        </div>
+                        <div class="robot-eye right">
+                            <div class="robot-eyelid"></div>
+                            <div class="robot-pupil">
+                                <div class="robot-pupil-shine"></div>
+                            </div>
+                            <div class="robot-shine"></div>
+                        </div>
+                    </div>
+
+                    <!-- Nose -->
+                    <div class="robot-nose"></div>
+
+                    <!-- Mouth -->
+                    <div class="robot-mouth">
+                        <div class="mouth-line"></div>
+                    </div>
+
+                    <!-- Cheeks -->
+                    <div class="robot-cheek left"></div>
+                    <div class="robot-cheek right"></div>
+
+                    <!-- Blush overlay -->
+                    <div class="robot-blush"></div>
+                </div>
+
+                <!-- Antenna -->
+                <div class="robot-antenna">
+                    <div class="antenna-stem"></div>
+                    <div class="antenna-ball">
+                        <div class="antenna-glow"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Robot Body (shoulders) -->
+            <div class="robot-shoulders">
+                <!-- Chest details -->
+                <div class="robot-chest">
+                    <div class="chest-light"></div>
+                    <div class="chest-panel"></div>
+                </div>
+
+                <div class="robot-arm left">
+                    <div class="robot-hand">
+                        <div class="finger"></div>
+                        <div class="finger"></div>
+                        <div class="finger"></div>
+                    </div>
+                </div>
+                <div class="robot-arm right">
+                    <div class="robot-hand">
+                        <div class="finger"></div>
+                        <div class="finger"></div>
+                        <div class="finger"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Shadow -->
+        <div class="robot-shadow"></div>
+
+        <!-- Speech bubble (optional) -->
+        <div class="robot-speech" id="robotSpeech">
+            <span class="speech-text">Halo! 👋</span>
+            <div class="speech-arrow"></div>
+        </div>
+
+        <!-- Sparkles -->
+        <div class="robot-sparkles">
+            <div class="sparkle s1">✨</div>
+            <div class="sparkle s2">✨</div>
+            <div class="sparkle s3">✨</div>
+        </div>
+    </div>
+
+    <!-- Help Section -->
+    <section id="bantuan" class="help-section">
+        <div class="section-container">
+            <div class="section-header-center">
+                <h2 class="section-title">Bantuan</h2>
+                <p class="section-subtitle">Panduan menggunakan SimuLab</p>
+            </div>
+
+            <div class="help-grid">
+                <div class="help-step reveal-top stagger-1">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Pilih Simulasi</h3>
+                        <p>Klik kategori yang diinginkan, lalu pilih simulasi dari daftar yang tersedia.</p>
+                    </div>
+                </div>
+
+                <div class="help-step reveal-top stagger-2">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Atur Parameter</h3>
+                        <p>Gunakan slider, input, atau tombol untuk mengubah variabel simulasi.</p>
+                    </div>
+                </div>
+
+                <div class="help-step reveal-top stagger-3">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Jalankan Simulasi</h3>
+                        <p>Klik tombol "Mulai" atau "Play" untuk memulai animasi.</p>
+                    </div>
+                </div>
+
+                <div class="help-step reveal-top stagger-4">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Simpan Progress</h3>
+                        <p>Login untuk menyimpan progress belajar Anda secara otomatis.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-grid">
+                <div class="faq-item scroll-reveal stagger-1">
+                    <h4>Apakah SimuLab gratis?</h4>
+                    <p>Ya, semua simulasi di SimuLab dapat diakses secara gratis.</p>
+                </div>
+                <div class="faq-item scroll-reveal stagger-2">
+                    <h4>Apakah bisa offline?</h4>
+                    <p>Beberapa simulasi memerlukan koneksi internet untuk memuat resource pertama kali.</p>
+                </div>
+                <div class="faq-item scroll-reveal stagger-3">
+                    <h4>Perlu akun?</h4>
+                    <p>Tidak wajib. Anda bisa menggunakan semua simulasi tanpa login.</p>
+                </div>
+            </div>
+
+            <div class="help-cta scroll-reveal">
+                <p>Belum punya akun? Daftar sekarang untuk menyimpan progress belajar Anda!</p>
+                <a href="login.html" class="btn btn-primary">Login / Daftar</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24" style="vertical-align:middle;margin-right:8px;"><path d="M9 3h6v7l4.5 7a3 3 0 0 1-2.5 4.5H7a3 3 0 0 1-2.5-4.5L9 10V3z"/><path d="M9 3h6"/><path d="M6 14h12"/></svg>SimuLab</div>
+            <p class="footer-text">Simulasi interaktif untuk pembelajaran sains yang menyenangkan</p>
+            <p class="footer-text mt-sm">© 2026 SimuLab. Dibuat dengan <svg viewBox="0 0 24 24" fill="#EF4444" width="16" height="16" style="vertical-align:middle;"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg> untuk pendidikan Indonesia.</p>
+        </div>
+    </footer>
+
+    <!-- Preview Animations -->
+    <script>
+        // Update auth UI on load
+        document.addEventListener('DOMContentLoaded', () => {
+            const authBtn = document.querySelector('.auth-button');
+            const dashboardLink = document.querySelector('.dashboard-link');
+
+            if (AuthManager && AuthManager.isLoggedIn()) {
+                const user = AuthManager.getUser();
+                if (authBtn) {
+                    authBtn.textContent = user.name;
+                    authBtn.href = 'dashboard.html';
+                }
+                if (dashboardLink) {
+                    dashboardLink.style.display = 'block';
+                }
+            }
+
+            // FAQ Accordion
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                question.addEventListener('click', () => {
+                    const isActive = item.classList.contains('active');
+
+                    // Close all other items
+                    faqItems.forEach(otherItem => {
+                        otherItem.classList.remove('active');
+                    });
+
+                    // Toggle current item
+                    if (!isActive) {
+                        item.classList.add('active');
+                    }
+                });
+            });
+
+            // Update category counts automatically
+            // Multiple attempts to ensure it runs
+            setTimeout(() => {
+                if (typeof updateCategoryCounts === 'function') {
+                    updateCategoryCounts();
+                }
+            }, 100);
+            setTimeout(() => {
+                if (typeof updateCategoryCounts === 'function') {
+                    updateCategoryCounts();
+                }
+            }, 500);
+        });
+
+        // Mini preview animations for cards
+        function initPreviewAnimations() {
+            // Projectile preview
+            const projCanvas = document.getElementById('preview-projectile');
+            if (projCanvas) {
+                const ctx = projCanvas.getContext('2d');
+                projCanvas.width = projCanvas.offsetWidth;
+                projCanvas.height = projCanvas.offsetHeight;
+                
+                let t = 0;
+                function animateProjectile() {
+                    ctx.clearRect(0, 0, projCanvas.width, projCanvas.height);
+                    
+                    // Draw trajectory
+                    ctx.beginPath();
+                    ctx.strokeStyle = 'rgba(59, 130, 246, 0.5)';
+                    ctx.lineWidth = 2;
+                    ctx.setLineDash([5, 5]);
+                    
+                    for (let i = 0; i <= 100; i++) {
+                        const x = i * (projCanvas.width * 0.8) / 100 + 20;
+                        const y = projCanvas.height - 30 - (80 * Math.sin(Math.PI * i / 100));
+                        if (i === 0) ctx.moveTo(x, y);
+                        else ctx.lineTo(x, y);
+                    }
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+                    
+                    // Animate ball
+                    const progress = (t % 200) / 200;
+                    const x = progress * (projCanvas.width * 0.8) + 20;
+                    const y = projCanvas.height - 30 - (80 * Math.sin(Math.PI * progress));
+                    
+                    ctx.beginPath();
+                    ctx.fillStyle = '#3B82F6';
+                    ctx.arc(x, y, 8, 0, Math.PI * 2);
+                    ctx.fill();
+                    
+                    t++;
+                    requestAnimationFrame(animateProjectile);
+                }
+                animateProjectile();
+            }
+            
+            // Wave preview
+            const waveCanvas = document.getElementById('preview-wave');
+            if (waveCanvas) {
+                const ctx = waveCanvas.getContext('2d');
+                waveCanvas.width = waveCanvas.offsetWidth;
+                waveCanvas.height = waveCanvas.offsetHeight;
+                
+                let phase = 0;
+                function animateWave() {
+                    ctx.clearRect(0, 0, waveCanvas.width, waveCanvas.height);
+                    
+                    ctx.beginPath();
+                    ctx.strokeStyle = '#6366F1';
+                    ctx.lineWidth = 3;
+                    
+                    for (let x = 0; x <= waveCanvas.width; x++) {
+                        const y = waveCanvas.height / 2 + Math.sin((x * 0.05) + phase) * 30;
+                        if (x === 0) ctx.moveTo(x, y);
+                        else ctx.lineTo(x, y);
+                    }
+                    ctx.stroke();
+                    
+                    phase += 0.05;
+                    requestAnimationFrame(animateWave);
+                }
+                animateWave();
+            }
+            
+            // Gravity preview
+            const gravCanvas = document.getElementById('preview-gravity');
+            if (gravCanvas) {
+                const ctx = gravCanvas.getContext('2d');
+                gravCanvas.width = gravCanvas.offsetWidth;
+                gravCanvas.height = gravCanvas.offsetHeight;
+                
+                let angle = 0;
+                function animateGravity() {
+                    ctx.clearRect(0, 0, gravCanvas.width, gravCanvas.height);
+                    
+                    const centerX = gravCanvas.width / 2;
+                    const centerY = gravCanvas.height / 2;
+                    
+                    // Draw sun
+                    ctx.beginPath();
+                    ctx.fillStyle = '#F59E0B';
+                    ctx.arc(centerX, centerY, 15, 0, Math.PI * 2);
+                    ctx.fill();
+                    
+                    // Draw orbit path
+                    ctx.beginPath();
+                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
+                    ctx.lineWidth = 1;
+                    ctx.arc(centerX, centerY, 50, 0, Math.PI * 2);
+                    ctx.stroke();
+                    
+                    // Draw planet
+                    const planetX = centerX + Math.cos(angle) * 50;
+                    const planetY = centerY + Math.sin(angle) * 50;
+                    
+                    ctx.beginPath();
+                    ctx.fillStyle = '#3B82F6';
+                    ctx.arc(planetX, planetY, 8, 0, Math.PI * 2);
+                    ctx.fill();
+                    
+                    angle += 0.02;
+                    requestAnimationFrame(animateGravity);
+                }
+                animateGravity();
+            }
+
+            // Pendulum preview
+            const pendCanvas = document.getElementById('preview-pendulum');
+            if (pendCanvas) {
+                const ctx = pendCanvas.getContext('2d');
+                pendCanvas.width = pendCanvas.offsetWidth;
+                pendCanvas.height = pendCanvas.offsetHeight;
+                
+                let t = 0;
+                function animatePendulum() {
+                    ctx.clearRect(0, 0, pendCanvas.width, pendCanvas.height);
+                    
+                    const centerX = pendCanvas.width / 2;
+                    const anchorY = 20;
+                    const length = 60;
+                    const angle = Math.sin(t * 0.05) * 0.5;
+                    
+                    const bobX = centerX + Math.sin(angle) * length;
+                    const bobY = anchorY + Math.cos(angle) * length;
+                    
+                    // String
+                    ctx.beginPath();
+                    ctx.moveTo(centerX, anchorY);
+                    ctx.lineTo(bobX, bobY);
+                    ctx.strokeStyle = '#92400e';
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                    
+                    // Bob
+                    ctx.beginPath();
+                    ctx.arc(bobX, bobY, 10, 0, Math.PI * 2);
+                    ctx.fillStyle = '#b45309';
+                    ctx.fill();
+                    
+                    t++;
+                    requestAnimationFrame(animatePendulum);
+                }
+                animatePendulum();
+            }
+
+            // Friction preview
+            const fricCanvas = document.getElementById('preview-friction');
+            if (fricCanvas) {
+                const ctx = fricCanvas.getContext('2d');
+                fricCanvas.width = fricCanvas.offsetWidth;
+                fricCanvas.height = fricCanvas.offsetHeight;
+                
+                let boxX = 20;
+                let velocity = 2;
+                
+                function animateFriction() {
+                    ctx.clearRect(0, 0, fricCanvas.width, fricCanvas.height);
+                    
+                    // Floor
+                    ctx.fillStyle = '#059669';
+                    ctx.fillRect(0, fricCanvas.height - 20, fricCanvas.width, 20);
+                    
+                    // Box
+                    ctx.fillStyle = '#047857';
+                    ctx.fillRect(boxX, fricCanvas.height - 45, 30, 25);
+                    
+                    // Movement logic
+                    boxX += velocity;
+                    if (boxX > fricCanvas.width + 20) {
+                        boxX = -30;
+                    }
+                    
+                    // Speed lines (friction effect)
+                    if (boxX > 0 && boxX < fricCanvas.width) {
+                        ctx.beginPath();
+                        ctx.moveTo(boxX, fricCanvas.height - 20);
+                        ctx.lineTo(boxX - 10, fricCanvas.height - 15);
+                        ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+                        ctx.stroke();
+                    }
+                    
+                    requestAnimationFrame(animateFriction);
+                }
+                animateFriction();
+            }
+
+            // Ohm's Law preview
+            const ohmCanvas = document.getElementById('preview-ohm');
+            if (ohmCanvas) {
+                const ctx = ohmCanvas.getContext('2d');
+                ohmCanvas.width = ohmCanvas.offsetWidth;
+                ohmCanvas.height = ohmCanvas.offsetHeight;
+                
+                let electronOffset = 0;
+                
+                function animateOhm() {
+                    ctx.clearRect(0, 0, ohmCanvas.width, ohmCanvas.height);
+                    
+                    const w = ohmCanvas.width;
+                    const h = ohmCanvas.height;
+                    const pad = 20;
+                    
+                    // Circuit path
+                    ctx.beginPath();
+                    ctx.rect(pad, pad, w - pad*2, h - pad*2);
+                    ctx.strokeStyle = '#db2777';
+                    ctx.lineWidth = 3;
+                    ctx.stroke();
+                    
+                    // Resistor (zigzag)
+                    ctx.beginPath();
+                    const rY = h - pad;
+                    const rStart = w/2 - 15;
+                    ctx.moveTo(rStart, rY);
+                    ctx.lineTo(rStart + 5, rY - 5);
+                    ctx.lineTo(rStart + 10, rY + 5);
+                    ctx.lineTo(rStart + 15, rY - 5);
+                    ctx.lineTo(rStart + 20, rY + 5);
+                    ctx.lineTo(rStart + 25, rY - 5);
+                    ctx.lineTo(rStart + 30, rY);
+                    ctx.strokeStyle = '#db2777';
+                    ctx.lineWidth = 3;
+                    ctx.stroke();
+                    
+                    // Electrons
+                    ctx.fillStyle = '#fbcfe8';
+                    const pathLength = (w - pad*2) * 2 + (h - pad*2) * 2;
+                    
+                    for(let i=0; i<8; i++) {
+                        // Simplified movement along rect
+                        let pos = (electronOffset + i * (pathLength/8)) % pathLength;
+                        let x, y;
+                        
+                        // Determine x,y based on pos along rectangle perimeter
+                        // Top edge
+                        if (pos < w - pad*2) {
+                            x = pad + pos;
+                            y = pad;
+                        } 
+                        // Right edge
+                        else if (pos < (w - pad*2) + (h - pad*2)) {
+                            x = w - pad;
+                            y = pad + (pos - (w - pad*2));
+                        }
+                        // Bottom edge
+                        else if (pos < (w - pad*2)*2 + (h - pad*2)) {
+                            x = w - pad - (pos - ((w - pad*2) + (h - pad*2)));
+                            y = h - pad;
+                        }
+                        // Left edge
+                        else {
+                            x = pad;
+                            y = h - pad - (pos - ((w - pad*2)*2 + (h - pad*2)));
+                        }
+                        
+                        ctx.beginPath();
+                        ctx.arc(x, y, 3, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    
+                    electronOffset += 1;
+                    requestAnimationFrame(animateOhm);
+                }
+                animateOhm();
+            }
+        }
+
+        
+        // Initialize after load
+        window.addEventListener('load', initPreviewAnimations);
+
+        // Fallback: Update category counts on window load
+        window.addEventListener('load', () => {
+            if (typeof updateCategoryCounts === 'function') {
+                updateCategoryCounts();
+            }
+        });
+    </script>
+
+    <!-- Smooth Scroll Script -->
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a.smooth-scroll').forEach(function(anchor) {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    const headerOffset = 80;
+                    const elementPosition = targetElement.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+
+    <!-- Scroll Animations -->
+    <script>
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const scrollObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                    // Optional: stop observing once revealed
+                    scrollObserver.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe all elements with scroll animation classes
+        document.querySelectorAll('.scroll-reveal, .reveal-left, .reveal-right, .reveal-top, .reveal-zoom, .reveal-rotate, .reveal-flip').forEach(el => {
+            scrollObserver.observe(el);
+        });
+
+        // Also observe elements added dynamically
+        const observeNewElements = () => {
+            document.querySelectorAll('.scroll-reveal:not(.revealed), .reveal-left:not(.revealed), .reveal-right:not(.revealed), .reveal-top:not(.revealed), .reveal-zoom:not(.revealed), .reveal-rotate:not(.revealed), .reveal-flip:not(.revealed)').forEach(el => {
+                scrollObserver.observe(el);
+            });
+        };
+
+        // Run periodically for dynamic content
+        setInterval(observeNewElements, 1000);
+        window.addEventListener('load', observeNewElements);
+    </script>
+
+    <!-- Page Transitions -->
+    <script src="js/transitions.js"></script>
+</body>
+</html>

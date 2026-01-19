@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Replikasi DNA - SimuLab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/sim-page.css">
+    <style>
+        .stage-indicator {
+            background: var(--gray-50);
+            border-radius: var(--radius-md);
+            padding: var(--space-md);
+            margin-bottom: var(--space-md);
+        }
+
+        .stage-name {
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: var(--space-xs);
+        }
+
+        .stage-description {
+            font-size: var(--font-size-sm);
+            color: var(--gray-600);
+            line-height: 1.5;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--gray-200);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+            margin-top: var(--space-sm);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            border-radius: var(--radius-full);
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+
+        .base-legend {
+            display: flex;
+            gap: var(--space-sm);
+            flex-wrap: wrap;
+            margin-top: var(--space-md);
+        }
+
+        .base-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+            font-size: var(--font-size-xs);
+        }
+
+        .base-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+        }
+
+        .info-card {
+            background: var(--gray-50);
+            border-radius: var(--radius-md);
+            padding: var(--space-md);
+            margin-top: var(--space-md);
+        }
+
+        .info-card h4 {
+            font-size: var(--font-size-sm);
+            color: var(--gray-700);
+            margin-bottom: var(--space-xs);
+        }
+
+        .info-card p {
+            font-size: var(--font-size-xs);
+            color: var(--gray-600);
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body class="sim-page">
+    <header class="sim-header">
+        <div class="sim-header-content">
+            <a href="../simulations.html" class="back-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M19 12H5"/><polyline points="12 19 5 12 12 5"/></svg>
+                Kembali
+            </a>
+            <h1 class="sim-title-header">Replikasi DNA</h1>
+        </div>
+    </header>
+
+    <main class="sim-container">
+        <div class="sim-canvas-wrapper">
+            <canvas id="simCanvas"></canvas>
+        </div>
+
+        <aside class="control-panel">
+            <div class="panel-section">
+                <h3 class="panel-title">Tahap Replikasi</h3>
+                <div class="stage-indicator">
+                    <div class="stage-name" id="stageName">Struktur DNA Normal</div>
+                    <div class="stage-description" id="stageDescription">DNA double helix dengan base pair terhubung</div>
+                </div>
+
+                <label class="control-label">Progres Replikasi</label>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="replicationProgress"></div>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-top: var(--space-xs);">
+                    <span class="control-value" id="replicationPercent">0%</span>
+                    <span style="font-size: var(--font-size-xs); color: var(--gray-500);">Base Pair: <span id="basePairCount">40</span></span>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h3 class="panel-title">Kontrol</h3>
+                <div class="btn-group">
+                    <button class="btn btn-primary" id="playPause">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                        Jeda
+                    </button>
+                    <button class="btn btn-success" id="startReplication">Mulai Replikasi</button>
+                </div>
+                <button class="btn btn-secondary" id="resetDNA" style="width: 100%; margin-top: var(--space-sm);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                    Reset
+                </button>
+
+                <label class="control-label" style="margin-top: var(--space-md);">Kecepatan</label>
+                <input type="range" id="speedSlider" min="0" max="2" step="0.1" value="1" style="width: 100%;">
+            </div>
+
+            <div class="panel-section">
+                <h3 class="panel-title">Legenda Basa Nitrogen</h3>
+                <div class="base-legend">
+                    <div class="base-item"><span class="base-color" style="background: #EF4444;"></span> A (Adenin)</div>
+                    <div class="base-item"><span class="base-color" style="background: #3B82F6;"></span> T (Timin)</div>
+                    <div class="base-item"><span class="base-color" style="background: #F59E0B;"></span> G (Guanin)</div>
+                    <div class="base-item"><span class="base-color" style="background: #10B981;"></span> C (Sitosin)</div>
+                </div>
+                <div class="base-legend" style="margin-top: var(--space-sm);">
+                    <div class="base-item"><span class="base-color" style="background: #6366F1;"></span> Backbone</div>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h3 class="panel-title">Konsep Kunci</h3>
+                <div class="info-card">
+                    <h4>Base Pair</h4>
+                    <p>A selalu berpasangan dengan T, G selalu dengan C</p>
+                </div>
+                <div class="info-card">
+                    <h4>Helikase</h4>
+                    <p>Enzim yang membuka double helix DNA</p>
+                </div>
+                <div class="info-card">
+                    <h4>DNA Polymerase</h4>
+                    <p>Enzim yang menyalin strand DNA</p>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <script src="../js/simulations/dna.js"></script>
+</body>
+</html>

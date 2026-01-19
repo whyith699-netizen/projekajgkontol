@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masuk - SimuLab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/i18n.js"></script>
+    <script async src="https://accounts.google.com/gsi/client"></script>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+
+    <style>
+        :root {
+            --primary: #3B82F6;
+            --primary-dark: #2563EB;
+            --primary-soft: rgba(59, 130, 246, 0.2);
+            --white: #ffffff;
+            --gray-50: #F9FAFB;
+            --gray-100: #F3F4F6;
+            --gray-200: #E5E7EB;
+            --gray-300: #D1D5DB;
+            --gray-500: #6B7280;
+            --gray-600: #4B5563;
+            --gray-700: #374151;
+            --gray-900: #111827;
+            --error: #EF4444;
+            
+            --space-xs: 0.5rem;
+            --space-sm: 0.75rem;
+            --space-md: 1rem;
+            --space-lg: 1.5rem;
+            --space-xl: 2rem;
+            --space-2xl: 3rem;
+            
+            --radius-md: 0.5rem;
+            --radius-lg: 0.75rem;
+            --radius-xl: 1rem;
+            --radius-full: 9999px;
+            
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            
+            --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-normal: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            background: var(--white);
+        }
+
+        /* ==================== SPLIT LAYOUT ==================== */
+        .split-layout {
+            display: flex;
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        /* Visual Side (Left) */
+        .visual-side {
+            flex: 1;
+            background: linear-gradient(135deg, #1E3A8A 0%, #3B82F6 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: var(--space-xl);
+        }
+
+        .visual-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .visual-title {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: var(--space-md);
+            text-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .visual-subtitle {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            max-width: 500px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Form Side (Right) */
+        .form-side {
+            width: 100%;
+            max-width: 600px;
+            background: var(--white);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: var(--space-2xl);
+            position: relative;
+            box-shadow: -10px 0 30px rgba(0,0,0,0.05);
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 420px;
+            margin: 0 auto;
+        }
+
+        /* ==================== ROBOT MASCOT CSS ==================== */
+        /* Adjusted for centered display */
+        .robot-mascot {
+            position: relative; /* Changed from fixed */
+            width: 300px;
+            height: 400px;
+            margin: 0 auto var(--space-xl);
+            /* bottom: auto; right: auto; removed */
+            /* animation: robotPeek ... removed, using pure bound/float manually */
+            transform: scale(0.9);
+        }
+
+        .robot-body {
+            position: relative;
+            transform-style: preserve-3d;
+            animation: robotBounce 3s ease-in-out infinite;
+        }
+
+        @keyframes robotBounce {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(1deg); }
+        }
+
+        .robot-head {
+            position: relative;
+            width: 240px;
+            height: 210px;
+            background: linear-gradient(160deg, #ffffff 0%, #f0f9ff 30%, #dbeafe 70%, #bfdbfe 100%);
+            border-radius: 55% 55% 50% 50%;
+            box-shadow:
+                inset -15px -15px 40px rgba(59, 130, 246, 0.15),
+                inset 15px 15px 40px rgba(255, 255, 255, 0.9),
+                inset 0 -20px 40px rgba(59, 130, 246, 0.1),
+                0 25px 70px rgba(0, 0, 0, 0.25),
+                0 0 0 10px rgba(59, 130, 246, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            animation: headTilt 5s ease-in-out infinite;
+        }
+
+        @keyframes headTilt {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        /* Head shine effect */
+        .robot-head::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            width: 60px;
+            height: 30px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.8), transparent);
+            border-radius: 50%;
+            transform: rotate(-30deg);
+        }
+
+        .robot-ear {
+            position: absolute;
+            top: 50%;
+            width: 35px;
+            height: 50px;
+            background: linear-gradient(180deg, #e0f2fe, #bae6fd);
+            border-radius: 50% 50% 40% 40%;
+            box-shadow: inset -5px 0 15px rgba(59, 130, 246, 0.3), 0 5px 15px rgba(0, 0, 0, 0.15);
+        }
+        .robot-ear.left { left: -20px; }
+        .robot-ear.right { right: -20px; }
+
+        .robot-face {
+            position: relative;
+            width: 180px;
+            height: 150px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .robot-eyebrows {
+            position: absolute;
+            top: 20px;
+            width: 140px;
+            display: flex;
+            justify-content: space-between;
+            z-index: 10;
+        }
+
+        .robot-eyebrow {
+            width: 45px;
+            height: 12px;
+            background: linear-gradient(180deg, #3b82f6, #1d4ed8);
+            border-radius: 10px 10px 5px 5px;
+            box-shadow: 0 3px 10px rgba(59, 130, 246, 0.4);
+        }
+
+        .robot-eyes {
+            display: flex;
+            gap: 35px;
+            margin-bottom: 20px;
+        }
+
+        .robot-eye {
+            position: relative;
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(145deg, #1e3a8a 0%, #3b82f6 50%, #60a5fa 100%);
+            border-radius: 50%;
+            box-shadow: inset 0 8px 20px rgba(0, 0, 0, 0.5), inset 0 -5px 15px rgba(96, 165, 250, 0.3), 0 8px 25px rgba(59, 130, 246, 0.6), 0 0 0 6px rgba(59, 130, 246, 0.3);
+            overflow: hidden;
+            animation: eyeBlink 4s ease-in-out infinite;
+        }
+
+        @keyframes eyeBlink {
+            0%, 96%, 100% { transform: scaleY(1); }
+            98% { transform: scaleY(0.1); }
+        }
+
+        .robot-pupil {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 30px;
+            height: 30px;
+            background: radial-gradient(circle at 30% 30%, #ffffff, #e0e7ff 40%, #c7d2fe 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+        }
+
+        .robot-nose {
+            width: 18px;
+            height: 12px;
+            background: linear-gradient(180deg, #93c5fd, #60a5fa);
+            border-radius: 50%;
+            margin-bottom: 8px;
+        }
+
+        .robot-mouth {
+            position: relative;
+            width: 55px;
+            height: 25px;
+            background: linear-gradient(180deg, #1e40af, #1e3a8a);
+            border-radius: 0 0 50% 50%;
+            overflow: hidden;
+            animation: mouthSmile 5s ease-in-out infinite;
+        }
+
+        @keyframes mouthSmile {
+            0%, 100% { width: 55px; height: 25px; border-radius: 0 0 50% 50%; }
+            50% { height: 20px; width: 50px; }
+        }
+
+        .mouth-line {
+            position: absolute;
+            bottom: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .robot-cheek {
+            position: absolute;
+            width: 35px;
+            height: 22px;
+            background: radial-gradient(ellipse, rgba(244, 114, 182, 0.6), rgba(236, 72, 153, 0.3) 70%);
+            border-radius: 50%;
+            top: 55%;
+        }
+        .robot-cheek.left { left: 10px; }
+        .robot-cheek.right { right: 10px; }
+
+        .robot-antenna {
+            position: absolute;
+            top: -55px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .antenna-stem {
+            width: 10px;
+            height: 50px;
+            background: linear-gradient(180deg, #60a5fa, #3b82f6, #1d4ed8);
+            border-radius: 5px;
+            margin: 0 auto;
+        }
+
+        .antenna-ball {
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(145deg, #fcd34d, #f59e0b, #d97706);
+            border-radius: 50%;
+            margin: 0 auto;
+            position: relative;
+            box-shadow: 0 0 25px rgba(251, 191, 36, 0.8);
+            animation: antennaPulse 2s infinite;
+        }
+
+        @keyframes antennaPulse {
+            0%, 100% { box-shadow: 0 0 25px rgba(251, 191, 36, 0.8); }
+            50% { box-shadow: 0 0 40px rgba(251, 191, 36, 1); }
+        }
+
+        .robot-shoulders {
+            position: absolute;
+            bottom: -75px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 220px;
+            height: 100px;
+            background: linear-gradient(180deg, #f0f9ff 0%, #dbeafe 30%, #bfdbfe 70%, #93c5fd 100%);
+            border-radius: 50% 50% 40% 40%;
+        }
+
+        .robot-chest {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 50px;
+            background: linear-gradient(180deg, #1e3a8a, #1e40af);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .chest-light {
+            width: 20px;
+            height: 20px;
+            background: #4ade80;
+            border-radius: 50%;
+            box-shadow: 0 0 15px rgba(74, 222, 128, 0.8);
+        }
+
+        .robot-arm {
+            position: absolute;
+            bottom: 15px;
+            width: 45px;
+            height: 90px;
+            background: linear-gradient(145deg, #ffffff 0%, #e0f2fe 50%, #bae6fd 100%);
+            border-radius: 25px;
+        }
+        .robot-arm.left {
+            left: -25px;
+            transform: rotate(25deg);
+        }
+        .robot-arm.right {
+            right: -25px;
+            transform: rotate(-25deg);
+        }
+
+        .robot-hand {
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(145deg, #ffffff, #dbeafe);
+            border-radius: 50%;
+        }
+
+        /* Sparkles */
+        .robot-sparkles {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%; pointer-events: none;
+        }
+        .sparkle {
+            position: absolute;
+            color: #fff;
+            animation: sparklePop 3s infinite;
+        }
+        .sparkle.s1 { top: 20%; left: 20%; animation-delay: 0s; }
+        .sparkle.s2 { top: 30%; right: 20%; animation-delay: 1s; }
+        .sparkle.s3 { bottom: 30%; left: 30%; animation-delay: 2s; }
+
+        @keyframes sparklePop {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        /* Gradient Circles Background for Visual Content */
+        .bg-circles {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+        }
+        .circle:nth-child(1) { width: 400px; height: 400px; top: -100px; left: -100px; }
+        .circle:nth-child(2) { width: 300px; height: 300px; bottom: 50px; right: -50px; }
+        .circle:nth-child(3) { width: 100px; height: 100px; top: 20%; right: 20%; background: rgba(255,255,255,0.1); }
+
+        /* ==================== AUTH FORM STYLES ==================== */
+        .login-header {
+            text-align: center;
+            margin-bottom: var(--space-xl);
+        }
+
+        .login-logo {
+            width: 64px;
+            height: 64px;
+            background: var(--primary);
+            border-radius: var(--radius-lg);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: var(--space-md);
+            color: var(--white);
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+        }
+
+        .login-title {
+            font-size: var(--font-size-2xl);
+            font-weight: 800;
+            color: var(--gray-900);
+            margin-bottom: var(--space-xs);
+        }
+
+        .login-subtitle {
+            font-size: var(--font-size-sm);
+            color: var(--gray-500);
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-xs);
+        }
+
+        .form-label {
+            font-weight: 500;
+            color: var(--gray-700);
+            font-size: var(--font-size-sm);
+        }
+
+        .form-input {
+            padding: var(--space-md);
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius-md);
+            font-size: var(--font-size-base);
+            font-family: inherit;
+            transition: all var(--transition-fast);
+            background: var(--gray-50);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: var(--white);
+            box-shadow: 0 0 0 4px var(--primary-soft);
+        }
+
+        .form-error {
+            color: var(--error);
+            font-size: var(--font-size-xs);
+            margin-top: var(--space-xs);
+            display: none;
+            background: #FEE2E2;
+            padding: var(--space-sm);
+            border-radius: var(--radius-md);
+            border: 1px solid #FECACA;
+        }
+
+        .form-error.show {
+            display: block;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: var(--space-md);
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: var(--font-size-base);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            margin-top: var(--space-sm);
+            box-shadow: 0 4px 6px rgba(37, 99, 235, 0.2);
+        }
+
+        .login-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px rgba(37, 99, 235, 0.3);
+        }
+
+        .login-divider {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            margin: var(--space-lg) 0;
+        }
+
+        .login-divider::before,
+        .login-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--gray-200);
+        }
+
+        .login-divider span, .google-divider span {
+            font-size: 0.875rem;
+            color: var(--gray-500);
+        }
+
+        .login-link {
+            text-align: center;
+            font-size: 0.875rem;
+            color: var(--gray-600);
+            margin-top: var(--space-lg);
+        }
+
+        .login-link a {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        .back-home {
+            position: absolute;
+            top: var(--space-lg);
+            right: var(--space-lg);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            padding: var(--space-sm) var(--space-md);
+            background: var(--white);
+            color: var(--gray-600);
+            border-radius: var(--radius-full);
+            font-weight: 500;
+            font-size: 0.875rem;
+            transition: all var(--transition-fast);
+            z-index: 20;
+            border: 1px solid var(--gray-200);
+        }
+
+        .back-home:hover {
+            background: var(--gray-50);
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .name-field {
+            display: none;
+        }
+
+        .name-field.show {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-xs);
+        }
+
+        /* Google Sign-In Button */
+        .google-divider {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            margin: var(--space-lg) 0;
+        }
+        
+        .google-divider::before,
+        .google-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--gray-200);
+        }
+
+        .google-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-md);
+            padding: var(--space-md);
+            background: var(--white);
+            color: var(--gray-700);
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius-md);
+            font-size: var(--font-size-base);
+            font-weight: 500;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            position: relative;
+        }
+
+        .google-btn:hover:not(:disabled) {
+            background: var(--gray-50);
+            border-color: var(--gray-300);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .google-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .google-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .google-loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: none;
+            align-items: center;
+            gap: var(--space-sm);
+            background: var(--white);
+            padding: var(--space-sm) var(--space-md);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-md);
+            z-index: 10;
+        }
+
+        .google-loading.show {
+            display: flex;
+        }
+
+        .spinner {
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--gray-300);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .split-layout {
+                flex-direction: column;
+            }
+            
+            .visual-side {
+                padding: var(--space-xl) var(--space-md);
+                min-height: 300px;
+                flex: none;
+            }
+            
+            .visual-title {
+                font-size: 2rem;
+            }
+            
+            .robot-mascot {
+                transform: scale(0.7);
+                margin-bottom: 0;
+            }
+            
+            .form-side {
+                padding: var(--space-xl) var(--space-md);
+                border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+                margin-top: -40px;
+                max-width: 100%;
+                box-shadow: 0 -10px 20px rgba(0,0,0,0.05);
+            }
+            
+            .back-home {
+                top: var(--space-md);
+                right: var(--space-md);
+                background: rgba(255,255,255,0.2);
+                color: var(--white);
+                border: none;
+            }
+            
+            .back-home:hover {
+                background: rgba(255,255,255,0.3);
+                color: var(--white);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="split-layout">
+        <!-- LEFT SIDE: Visual & Mascot -->
+        <div class="visual-side">
+            <div class="bg-circles">
+                <div class="circle"></div>
+                <div class="circle"></div>
+                <div class="circle"></div>
+            </div>
+
+            <div class="visual-content">
+                <!-- ROBOT MASCOT (Imported from index.html) -->
+                <div class="robot-mascot">
+                    <div class="robot-body">
+                        <!-- Head -->
+                        <div class="robot-head">
+                            <div class="robot-ear left"></div>
+                            <div class="robot-ear right"></div>
+                            <div class="robot-face">
+                                <div class="robot-eyebrows">
+                                    <div class="robot-eyebrow left"></div>
+                                    <div class="robot-eyebrow right"></div>
+                                </div>
+                                <div class="robot-eyes">
+                                    <div class="robot-eye left">
+                                        <div class="robot-pupil"></div>
+                                    </div>
+                                    <div class="robot-eye right">
+                                        <div class="robot-pupil"></div>
+                                    </div>
+                                </div>
+                                <div class="robot-nose"></div>
+                                <div class="robot-mouth">
+                                    <div class="mouth-line"></div>
+                                </div>
+                                <div class="robot-cheek left"></div>
+                                <div class="robot-cheek right"></div>
+                            </div>
+                            <div class="robot-antenna">
+                                <div class="antenna-stem"></div>
+                                <div class="antenna-ball"></div>
+                            </div>
+                        </div>
+                        <!-- Shoulders & Arms -->
+                        <div class="robot-shoulders">
+                            <div class="robot-chest">
+                                <div class="chest-light"></div>
+                            </div>
+                            <div class="robot-arm left">
+                                <div class="robot-hand"></div>
+                            </div>
+                            <div class="robot-arm right">
+                                <div class="robot-hand"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 class="visual-title">Selamat Datang!</h2>
+                <p class="visual-subtitle" id="visualText">Siap untuk petualangan sains hari ini? <br>Ayo mulai belajar dengan simulasi seru!</p>
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE: Login Form -->
+        <div class="form-side">
+            <a href="index.html" class="back-home" data-i18n="ctrl.back">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M19 12H5"/><polyline points="12 19 5 12 12 5"/></svg>
+                Kembali
+            </a>
+
+            <div class="login-container">
+                <div class="login-header">
+                    <div class="login-logo">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="32" height="32"><path d="M9 3h6v7l4.5 7a3 3 0 0 1-2.5 4.5H7a3 3 0 0 1-2.5-4.5L9 10V3z"/><path d="M9 3h6"/><path d="M6 14h12"/></svg>
+                    </div>
+                    <h1 class="login-title" id="formTitle">Masuk ke SimuLab</h1>
+                    <p class="login-subtitle" id="formSubtitle">Lanjutkan pembelajaran sains Anda</p>
+                </div>
+
+                <!-- Google Sign-In -->
+                <button type="button" class="google-btn" id="googleBtn">
+                    <svg viewBox="0 0 24 24">
+                        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                    </svg>
+                    <span id="googleBtnText">Masuk dengan Google</span>
+                    
+                    <div class="google-loading" id="googleLoading">
+                        <div class="spinner"></div>
+                        <span>Memproses...</span>
+                    </div>
+                </button>
+
+                <div class="google-divider">
+                    <span>atau dengan email</span>
+                </div>
+
+                <form class="login-form" id="authForm">
+                    <div class="form-group name-field" id="nameGroup">
+                        <label class="form-label" for="name">Nama Lengkap</label>
+                        <input type="text" id="name" class="form-input" placeholder="Masukkan nama Anda">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="email">Email</label>
+                        <input type="email" id="email" class="form-input" placeholder="nama@email.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="password">Kata Sandi</label>
+                        <input type="password" id="password" class="form-input" placeholder="Minimal 4 karakter" required>
+                    </div>
+
+                    <div class="form-error" id="formError"></div>
+
+                    <button type="submit" class="login-btn" id="submitBtn">Masuk</button>
+                </form>
+
+                <p class="login-link">
+                    <span id="toggleText">Belum punya akun?</span>
+                    <a href="#" id="toggleMode">Daftar Sekarang</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRESERVED SCRIPTS -->
+    <script>
+        // =====================================================
+        // KONFIGURASI FIREBASE
+        // =====================================================
+        // Ganti dengan konfigurasi Firebase project Anda
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_PROJECT_ID.appspot.com",
+            messagingSenderId: "YOUR_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+
+        // =====================================================
+        // INISIALISASI FIREBASE
+        // =====================================================
+        let firebaseInitialized = false;
+        let auth = null;
+
+        function initFirebase() {
+            if (firebaseInitialized) return;
+
+            try {
+                if (firebaseConfig.apiKey === "YOUR_API_KEY") {
+                    console.warn('Firebase belum dikonfigurasi');
+                    return false;
+                }
+
+                firebase.initializeApp(firebaseConfig);
+                auth = firebase.auth();
+                firebaseInitialized = true;
+                return true;
+            } catch (error) {
+                console.error('Firebase init error:', error);
+                if (error.code !== 'app/duplicate-app') {
+                    return false;
+                }
+                // App already initialized
+                auth = firebase.auth();
+                firebaseInitialized = true;
+                return true;
+            }
+        }
+
+        // =====================================================
+        // STATE & ELEMENTS
+        // =====================================================
+        let isRegisterMode = false;
+
+        const formTitle = document.getElementById('formTitle');
+        const formSubtitle = document.getElementById('formSubtitle');
+        const nameGroup = document.getElementById('nameGroup');
+        const submitBtn = document.getElementById('submitBtn');
+        const toggleText = document.getElementById('toggleText');
+        const toggleMode = document.getElementById('toggleMode');
+        const formError = document.getElementById('formError');
+        const authForm = document.getElementById('authForm');
+        const googleBtn = document.getElementById('googleBtn');
+        const googleBtnText = document.getElementById('googleBtnText');
+        const googleLoading = document.getElementById('googleLoading');
+        const visualText = document.getElementById('visualText');
+
+        // =====================================================
+        // GOOGLE SIGN-IN HANDLER
+        // =====================================================
+        googleBtn.addEventListener('click', async () => {
+            showGoogleLoading();
+
+            if (!initFirebase()) {
+                showGoogleError('Firebase belum dikonfigurasi. Silakan hubungi administrator.');
+                hideGoogleLoading();
+                return;
+            }
+
+            try {
+                const provider = new firebase.auth.GoogleAuthProvider();
+                provider.addScope('email');
+                provider.addScope('profile');
+
+                const result = await auth.signInWithPopup(provider);
+
+                if (result.user) {
+                    const user = result.user;
+                    const userData = {
+                        uid: user.uid,
+                        email: user.email,
+                        displayName: user.displayName,
+                        photoURL: user.photoURL,
+                        emailVerified: user.emailVerified
+                    };
+
+                    const authResult = AuthManager.loginWithFirebase(userData);
+
+                    if (authResult.success) {
+                        const urlParams = new URLSearchParams(window.location.search);
+                        const redirect = urlParams.get('redirect') || 'dashboard.html';
+                        window.location.href = redirect;
+                    } else {
+                        showGoogleError(authResult.error);
+                    }
+                }
+            } catch (error) {
+                console.error('Google sign-in error:', error);
+                if (error.code === 'auth/popup-closed-by-user') {
+                    showGoogleError('Login dibatalkan.');
+                } else if (error.code === 'auth/unauthorized-domain') {
+                    showGoogleError('Domain ini belum diizinkan. Tambahkan domain ke Firebase Console.');
+                } else {
+                    showGoogleError('Gagal login dengan Google: ' + error.message);
+                }
+            } finally {
+                hideGoogleLoading();
+            }
+        });
+
+        function showGoogleLoading() {
+            googleBtn.disabled = true;
+            googleBtnText.style.opacity = '0';
+            googleLoading.classList.add('show');
+            formError.classList.remove('show');
+        }
+
+        function hideGoogleLoading() {
+            googleBtn.disabled = false;
+            googleBtnText.style.opacity = '1';
+            googleLoading.classList.remove('show');
+        }
+
+        function showGoogleError(message) {
+            formError.textContent = message;
+            formError.classList.add('show');
+        }
+
+        // =====================================================
+        // FORM HANDLERS
+        // =====================================================
+        toggleMode.addEventListener('click', (e) => {
+            e.preventDefault();
+            isRegisterMode = !isRegisterMode;
+            updateForm();
+        });
+
+        function updateForm() {
+            if (isRegisterMode) {
+                formTitle.textContent = 'Daftar Akun Baru';
+                formSubtitle.textContent = 'Mulai perjalanan pembelajaran sains Anda';
+                nameGroup.classList.add('show');
+                submitBtn.textContent = 'Daftar';
+                toggleText.textContent = 'Sudah punya akun?';
+                toggleMode.textContent = 'Masuk Sekarang';
+                googleBtnText.textContent = 'Daftar dengan Google';
+                if(visualText) visualText.innerHTML = "Gabung komunitas kami dan <br>akses semua fitur gratis!";
+            } else {
+                formTitle.textContent = 'Masuk ke SimuLab';
+                formSubtitle.textContent = 'Lanjutkan pembelajaran sains Anda';
+                nameGroup.classList.remove('show');
+                submitBtn.textContent = 'Masuk';
+                toggleText.textContent = 'Belum punya akun?';
+                toggleMode.textContent = 'Daftar Sekarang';
+                googleBtnText.textContent = 'Masuk dengan Google';
+                if(visualText) visualText.innerHTML = "Siap untuk petualangan sains hari ini? <br>Ayo mulai belajar dengan simulasi seru!";
+            }
+            formError.classList.remove('show');
+        }
+
+        authForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            formError.classList.remove('show');
+
+            let result;
+            if (isRegisterMode) {
+                result = AuthManager.register(name, email, password);
+            } else {
+                result = AuthManager.login(email, password);
+            }
+
+            if (result.success) {
+                const urlParams = new URLSearchParams(window.location.search);
+                const redirect = urlParams.get('redirect') || 'dashboard.html';
+                window.location.href = redirect;
+            } else {
+                formError.textContent = result.error;
+                formError.classList.add('show');
+            }
+        });
+
+        // =====================================================
+        // INIT
+        // =====================================================
+        if (AuthManager.isLoggedIn()) {
+            const urlParams = new URLSearchParams(window.location.search);
+            const redirect = urlParams.get('redirect') || 'dashboard.html';
+            window.location.href = redirect;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                initFirebase();
+            }, 100);
+        });
+    </script>
+    <!-- Page Transitions -->
+    <script src="js/transitions.js"></script>
+</body>
+</html>

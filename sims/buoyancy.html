@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gaya Apung - SimuLab</title>
+    <meta name="description" content="Simulasi gaya apung dan hukum Archimedes. Pelajari mengapa benda terapung atau tenggelam.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="sim-page">
+    <header class="sim-header">
+        <div class="sim-header-content">
+            <a href="../simulations.html" class="back-btn">← Kembali</a>
+            <h1 class="sim-title-header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24" style="vertical-align:middle;margin-right:8px;"><path d="M2 12c2-3 4-6 6-3s4 6 6 3 4-6 6-3 2 3 2 3"/></svg>Gaya Apung (Hukum Archimedes)</h1>
+        </div>
+    </header>
+
+    <main class="sim-container">
+        <!-- Educational Intro Section -->
+        <div class="edu-intro" id="eduIntro">
+            <div class="edu-intro-header" onclick="toggleIntro()">
+                <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" style="vertical-align:middle;margin-right:8px;"><path d="M12 2a8 8 0 0 1 8 8c0 3-2 5.5-4 7l-1 3H9l-1-3c-2-1.5-4-4-4-7a8 8 0 0 1 8-8z"/><path d="M9 22h6"/></svg>Pelajari Dulu!</h2>
+                <span class="edu-toggle" id="eduToggle">▼</span>
+            </div>
+            <div class="edu-intro-content" id="eduContent">
+                <div class="edu-grid">
+                    <div class="edu-card">
+                        <h3>📖 Hukum Archimedes</h3>
+                        <p>Benda yang tercelup dalam fluida akan mendapat <strong>gaya apung</strong> ke atas yang besarnya sama dengan berat fluida yang dipindahkan.</p>
+                        <p style="text-align:center;font-weight:bold;color:#3B82F6;">Fa = ρ × g × V</p>
+                    </div>
+                    <div class="edu-card">
+                        <h3>🌍 Contoh di Kehidupan Nyata</h3>
+                        <ul>
+                            <li>🚢 Kapal besar mengapung</li>
+                            <li>🏊 Berenang di kolam renang</li>
+                            <li>🎈 Balon udara melayang</li>
+                            <li>🧊 Es batu mengapung</li>
+                            <li>⛵ Kapal selam naik turun</li>
+                        </ul>
+                    </div>
+                    <div class="edu-card">
+                        <h3>🎯 Tujuan Pembelajaran</h3>
+                        <ul>
+                            <li>Memahami konsep gaya apung</li>
+                            <li>Menentukan syarat terapung/tenggelam</li>
+                            <li>Menghitung volume yang terendam</li>
+                            <li>Membandingkan massa jenis benda dan fluida</li>
+                        </ul>
+                    </div>
+                    <div class="edu-card highlight">
+                        <h3>💡 Tips Eksperimen</h3>
+                        <p>Benda <strong>terapung jika ρ_benda < ρ_fluida</strong>, tenggelam jika sebaliknya! Coba ganti material dan lihat perbedaannya.</p>
+                    </div>
+                </div>
+                <button class="btn btn-primary edu-start-btn" onclick="toggleIntro()">🌊 Mulai Simulasi!</button>
+            </div>
+        </div>
+        
+        <div class="sim-canvas-wrapper">
+            <canvas id="simCanvas"></canvas>
+        </div>
+
+        <aside class="control-panel">
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>Properti Benda</h3>
+                
+                <div class="control-group">
+                    <div class="control-label">
+                        <span>Massa Jenis Benda</span>
+                        <span class="control-value" id="densityValue">500 kg/m³</span>
+                    </div>
+                    <input type="range" id="densitySlider" min="100" max="2000" value="500" step="50">
+                </div>
+                
+                <div class="control-group">
+                    <div class="control-label">
+                        <span>Volume Benda</span>
+                        <span class="control-value" id="volumeValue">0.5 m³</span>
+                    </div>
+                    <input type="range" id="volumeSlider" min="0.1" max="2" value="0.5" step="0.1">
+                </div>
+                
+                <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;">
+                    <button class="btn btn-secondary material-btn" data-density="700"><svg viewBox="0 0 24 24" fill="#8B4513" width="12" height="12" style="vertical-align:middle;margin-right:4px;"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>Kayu</button>
+                    <button class="btn btn-secondary material-btn" data-density="920"><svg viewBox="0 0 24 24" fill="#60A5FA" width="12" height="12" style="vertical-align:middle;margin-right:4px;"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>Es</button>
+                    <button class="btn btn-secondary material-btn" data-density="1000"><svg viewBox="0 0 24 24" fill="#3B82F6" width="12" height="12" style="vertical-align:middle;margin-right:4px;"><circle cx="12" cy="14" r="6"/><path d="M12 2v6" stroke="#3B82F6" fill="none" stroke-width="2"/></svg>Air</button>
+                    <button class="btn btn-secondary material-btn" data-density="2700"><svg viewBox="0 0 24 24" fill="#9CA3AF" width="12" height="12" style="vertical-align:middle;margin-right:4px;"><circle cx="12" cy="12" r="8"/></svg>Aluminium</button>
+                    <button class="btn btn-secondary material-btn" data-density="7800"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12" style="vertical-align:middle;margin-right:4px;"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4"/></svg>Besi</button>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="#3B82F6" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><circle cx="12" cy="14" r="6"/><path d="M12 2v6" stroke="#3B82F6" fill="none" stroke-width="2"/></svg>Cairan</h3>
+                
+                <div class="control-group">
+                    <div class="control-label">
+                        <span>Massa Jenis Cairan</span>
+                        <span class="control-value" id="fluidDensityValue">1000 kg/m³</span>
+                    </div>
+                    <input type="range" id="fluidDensitySlider" min="500" max="2000" value="1000" step="50">
+                </div>
+                
+                <div style="display: flex; gap: 8px; margin-top: 8px;">
+                    <button class="btn btn-secondary fluid-btn" data-density="1000"><svg viewBox="0 0 24 24" fill="#3B82F6" width="12" height="12" style="vertical-align:middle;margin-right:4px;"><circle cx="12" cy="14" r="6"/></svg>Air</button>
+                    <button class="btn btn-secondary fluid-btn" data-density="1025"><svg viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2" width="12" height="12" style="vertical-align:middle;margin-right:4px;"><path d="M2 12c2-3 4-6 6-3s4 6 6 3"/></svg>Air Laut</button>
+                    <button class="btn btn-secondary fluid-btn" data-density="1260"><svg viewBox="0 0 24 24" fill="#F59E0B" width="12" height="12" style="vertical-align:middle;margin-right:4px;"><circle cx="12" cy="14" r="6"/></svg>Gliserin</button>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><path d="M12 3v18M3 12h18"/></svg>Gaya-Gaya</h3>
+                <div class="data-grid">
+                    <div class="data-item">
+                        <div class="data-value" id="weightForce" style="color: #EF4444;">2450 N</div>
+                        <div class="data-label">Berat (W) ↓</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-value" id="buoyantForce" style="color: #3B82F6;">4900 N</div>
+                        <div class="data-label">Gaya Apung (Fa) ↑</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><path d="M3 3v18h18"/><path d="M18 9l-5 5-4-4-6 6"/></svg>Status</h3>
+                <div class="data-grid">
+                    <div class="data-item" style="grid-column: span 2;">
+                        <div class="data-value" id="floatStatus" style="font-size: 1.5rem;">🚢 TERAPUNG</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-value" id="submergedPercent">50%</div>
+                        <div class="data-label">Bagian Terendam</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-value" id="displacedVolume">0.25 m³</div>
+                        <div class="data-label">Vol. Dipindahkan</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><path d="M4 4h16"/><path d="M4 12h8"/><path d="M4 20h16"/><path d="M16 12l4 4-4 4"/></svg>Hukum Archimedes</h3>
+                <div style="font-size: var(--font-size-sm); color: var(--gray-600); line-height: 1.8;">
+                    <p style="font-size: 1.1em; text-align: center; font-weight: bold; color: var(--primary); margin: 8px 0;">Fa = ρ × g × V</p>
+                    <p><strong>Fa</strong> = Gaya apung</p>
+                    <p><strong>ρ</strong> = Massa jenis cairan</p>
+                    <p><strong>V</strong> = Volume yang terendam</p>
+                    <p style="margin-top: 8px;"><strong>Syarat:</strong></p>
+                    <p>• ρ_benda &lt; ρ_cairan → Terapung</p>
+                    <p>• ρ_benda = ρ_cairan → Melayang</p>
+                    <p>• ρ_benda &gt; ρ_cairan → Tenggelam</p>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <script>
+        const canvas = document.getElementById('simCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        const g = 9.8;
+        let objectDensity = 500;
+        let objectVolume = 0.5;
+        let fluidDensity = 1000;
+        
+        let objectY = 100;
+        let objectVelocity = 0;
+        
+        function resizeCanvas() {
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = canvas.parentElement.clientHeight;
+        }
+        
+        function getEquilibriumY() {
+            const waterSurface = canvas.height * 0.35;
+            const objectSize = Math.cbrt(objectVolume) * 100;
+            
+            if (objectDensity >= fluidDensity) {
+                // Sinks to bottom
+                return canvas.height - 50 - objectSize;
+            } else {
+                // Floats
+                const submergedFraction = objectDensity / fluidDensity;
+                return waterSurface - objectSize * (1 - submergedFraction);
+            }
+        }
+        
+        function calculate() {
+            const mass = objectDensity * objectVolume;
+            const weight = mass * g;
+            
+            const waterSurface = canvas.height * 0.35;
+            const objectSize = Math.cbrt(objectVolume) * 100;
+            const objectBottom = objectY + objectSize;
+            const objectTop = objectY;
+            
+            let submergedVolume = 0;
+            let submergedPercent = 0;
+            
+            if (objectBottom > waterSurface) {
+                if (objectTop >= waterSurface) {
+                    // Fully submerged
+                    submergedVolume = objectVolume;
+                    submergedPercent = 100;
+                } else {
+                    // Partially submerged
+                    const submergedHeight = objectBottom - waterSurface;
+                    submergedPercent = Math.min(100, (submergedHeight / objectSize) * 100);
+                    submergedVolume = objectVolume * (submergedPercent / 100);
+                }
+            }
+            
+            const buoyantForce = fluidDensity * g * submergedVolume;
+            
+            document.getElementById('weightForce').textContent = weight.toFixed(0) + ' N';
+            document.getElementById('buoyantForce').textContent = buoyantForce.toFixed(0) + ' N';
+            document.getElementById('submergedPercent').textContent = submergedPercent.toFixed(0) + '%';
+            document.getElementById('displacedVolume').textContent = submergedVolume.toFixed(2) + ' m³';
+            
+            let status = '';
+            if (objectDensity < fluidDensity * 0.99) {
+                status = '🚢 TERAPUNG';
+            } else if (objectDensity > fluidDensity * 1.01) {
+                status = '⚓ TENGGELAM';
+            } else {
+                status = '🔄 MELAYANG';
+            }
+            document.getElementById('floatStatus').textContent = status;
+            
+            return { weight, buoyantForce };
+        }
+        
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Sky
+            const skyGradient = ctx.createLinearGradient(0, 0, 0, canvas.height * 0.35);
+            skyGradient.addColorStop(0, '#87CEEB');
+            skyGradient.addColorStop(1, '#E0F4FF');
+            ctx.fillStyle = skyGradient;
+            ctx.fillRect(0, 0, canvas.width, canvas.height * 0.35);
+            
+            // Water
+            const waterSurface = canvas.height * 0.35;
+            const waterGradient = ctx.createLinearGradient(0, waterSurface, 0, canvas.height);
+            waterGradient.addColorStop(0, 'rgba(59, 130, 246, 0.6)');
+            waterGradient.addColorStop(1, 'rgba(30, 64, 175, 0.8)');
+            ctx.fillStyle = waterGradient;
+            ctx.fillRect(0, waterSurface, canvas.width, canvas.height - waterSurface);
+            
+            // Water surface waves
+            ctx.beginPath();
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';
+            ctx.lineWidth = 2;
+            for (let x = 0; x < canvas.width; x += 5) {
+                const y = waterSurface + Math.sin(x * 0.02 + Date.now() * 0.002) * 3;
+                if (x === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+            
+            // Bubbles
+            for (let i = 0; i < 10; i++) {
+                const bx = (Date.now() * 0.01 + i * 100) % canvas.width;
+                const by = waterSurface + 50 + (Math.sin(i) * 0.5 + 0.5) * (canvas.height - waterSurface - 100);
+                ctx.beginPath();
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
+                ctx.arc(bx, by - (Date.now() * 0.02 + i * 50) % 200, 5 + i % 5, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            
+            // Object
+            const objectSize = Math.cbrt(objectVolume) * 100;
+            const objectX = canvas.width / 2 - objectSize / 2;
+            
+            // Object shadow in water
+            if (objectY + objectSize > waterSurface) {
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.1)';
+                ctx.fillRect(objectX + 10, objectY + objectSize + 10, objectSize, 20);
+            }
+            
+            // Object body
+            const objectGradient = ctx.createLinearGradient(objectX, objectY, objectX + objectSize, objectY + objectSize);
+            
+            // Color based on density
+            if (objectDensity < 800) {
+                objectGradient.addColorStop(0, '#D2691E');
+                objectGradient.addColorStop(1, '#8B4513');
+            } else if (objectDensity < 1200) {
+                objectGradient.addColorStop(0, '#808080');
+                objectGradient.addColorStop(1, '#606060');
+            } else {
+                objectGradient.addColorStop(0, '#708090');
+                objectGradient.addColorStop(1, '#4A5568');
+            }
+            
+            ctx.fillStyle = objectGradient;
+            ctx.fillRect(objectX, objectY, objectSize, objectSize);
+            
+            // Object highlight
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
+            ctx.fillRect(objectX, objectY, objectSize, objectSize * 0.2);
+            
+            // Waterline on object
+            if (objectY < waterSurface && objectY + objectSize > waterSurface) {
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.8)';
+                ctx.lineWidth = 2;
+                ctx.setLineDash([5, 5]);
+                ctx.beginPath();
+                ctx.moveTo(objectX - 10, waterSurface);
+                ctx.lineTo(objectX + objectSize + 10, waterSurface);
+                ctx.stroke();
+                ctx.setLineDash([]);
+            }
+            
+            // Force arrows
+            const centerX = objectX + objectSize / 2;
+            const centerY = objectY + objectSize / 2;
+            const { weight, buoyantForce } = calculate();
+            
+            const scale = 0.05;
+            
+            // Weight arrow (down, red)
+            if (weight > 0) {
+                drawArrow(centerX, centerY, centerX, centerY + Math.min(weight * scale, 100), '#EF4444');
+                ctx.fillStyle = '#EF4444';
+                ctx.font = 'bold 14px Inter';
+                ctx.textAlign = 'left';
+                ctx.fillText('W', centerX + 10, centerY + 40);
+            }
+            
+            // Buoyant force arrow (up, blue)
+            if (buoyantForce > 0) {
+                drawArrow(centerX, centerY, centerX, centerY - Math.min(buoyantForce * scale, 100), '#3B82F6');
+                ctx.fillStyle = '#3B82F6';
+                ctx.font = 'bold 14px Inter';
+                ctx.textAlign = 'left';
+                ctx.fillText('Fa', centerX + 10, centerY - 40);
+            }
+            
+            // Density labels
+            ctx.fillStyle = '#1E3A8A';
+            ctx.font = '14px Inter';
+            ctx.textAlign = 'center';
+            ctx.fillText('ρ_benda = ' + objectDensity + ' kg/m³', objectX + objectSize/2, objectY - 10);
+            ctx.fillText('ρ_cairan = ' + fluidDensity + ' kg/m³', canvas.width / 2, waterSurface + 30);
+        }
+        
+        function drawArrow(x1, y1, x2, y2, color) {
+            const headLength = 10;
+            const angle = Math.atan2(y2 - y1, x2 - x1);
+            
+            ctx.beginPath();
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 4;
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x2, y2);
+            ctx.stroke();
+            
+            ctx.beginPath();
+            ctx.fillStyle = color;
+            ctx.moveTo(x2, y2);
+            ctx.lineTo(x2 - headLength * Math.cos(angle - Math.PI/6), y2 - headLength * Math.sin(angle - Math.PI/6));
+            ctx.lineTo(x2 - headLength * Math.cos(angle + Math.PI/6), y2 - headLength * Math.sin(angle + Math.PI/6));
+            ctx.closePath();
+            ctx.fill();
+        }
+        
+        function simulate() {
+            const targetY = getEquilibriumY();
+            const diff = targetY - objectY;
+            
+            // Spring-damper system
+            objectVelocity += diff * 0.01;
+            objectVelocity *= 0.95; // Damping
+            objectY += objectVelocity;
+        }
+        
+        function animate() {
+            simulate();
+            draw();
+            requestAnimationFrame(animate);
+        }
+        
+        // Event listeners
+        document.getElementById('densitySlider').addEventListener('input', (e) => {
+            objectDensity = parseFloat(e.target.value);
+            document.getElementById('densityValue').textContent = objectDensity + ' kg/m³';
+        });
+        
+        document.getElementById('volumeSlider').addEventListener('input', (e) => {
+            objectVolume = parseFloat(e.target.value);
+            document.getElementById('volumeValue').textContent = objectVolume.toFixed(1) + ' m³';
+        });
+        
+        document.getElementById('fluidDensitySlider').addEventListener('input', (e) => {
+            fluidDensity = parseFloat(e.target.value);
+            document.getElementById('fluidDensityValue').textContent = fluidDensity + ' kg/m³';
+        });
+        
+        document.querySelectorAll('.material-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                objectDensity = parseInt(btn.dataset.density);
+                document.getElementById('densitySlider').value = objectDensity;
+                document.getElementById('densityValue').textContent = objectDensity + ' kg/m³';
+            });
+        });
+        
+        document.querySelectorAll('.fluid-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                fluidDensity = parseInt(btn.dataset.density);
+                document.getElementById('fluidDensitySlider').value = fluidDensity;
+                document.getElementById('fluidDensityValue').textContent = fluidDensity + ' kg/m³';
+            });
+        });
+        
+        window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('load', () => {
+            resizeCanvas();
+            animate();
+        });
+        
+        function toggleIntro(){document.getElementById('eduIntro').classList.toggle('collapsed');}
+    </script>
+</body>
+</html>

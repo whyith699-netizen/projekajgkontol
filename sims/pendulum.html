@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bandul Sederhana - SimuLab</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/sim-page.css">
+</head>
+<body class="sim-page">
+    <header class="sim-header">
+        <div class="sim-header-content">
+            <a href="../simulations.html" class="back-btn">← Kembali</a>
+            <h1 class="sim-title-header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24" style="vertical-align:middle;margin-right:8px;"><circle cx="12" cy="4" r="2"/><line x1="12" y1="6" x2="17" y2="18"/><circle cx="17" cy="18" r="4"/></svg>Bandul Sederhana</h1>
+        </div>
+    </header>
+    <main class="sim-container">
+        <!-- Educational Intro Section -->
+        <div class="edu-intro" id="eduIntro">
+            <div class="edu-intro-header" onclick="toggleIntro()">
+                <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" style="vertical-align:middle;margin-right:8px;"><path d="M12 2a8 8 0 0 1 8 8c0 3-2 5.5-4 7l-1 3H9l-1-3c-2-1.5-4-4-4-7a8 8 0 0 1 8-8z"/><path d="M9 22h6"/></svg>Pelajari Dulu!</h2>
+                <span class="edu-toggle" id="eduToggle">▼</span>
+            </div>
+            <div class="edu-intro-content" id="eduContent">
+                <div class="edu-grid">
+                    <div class="edu-card">
+                        <h3>📖 Apa itu Bandul Sederhana?</h3>
+                        <p>Bandul sederhana adalah benda bermassa yang digantung pada tali tak bermassa dan tak elastis. Ketika diayunkan, bandul melakukan <strong>gerak harmonik sederhana</strong>.</p>
+                        <p style="text-align:center;font-weight:bold;color:#3B82F6;">T = 2π√(L/g)</p>
+                    </div>
+                    <div class="edu-card">
+                        <h3>🌍 Contoh di Kehidupan Nyata</h3>
+                        <ul>
+                            <li>🕰️ Jam bandul (grandfather clock)</li>
+                            <li>🎯 Ayunan anak-anak</li>
+                            <li>⛏️ Bandul bola penghancur gedung</li>
+                            <li>🔔 Lonceng gereja</li>
+                        </ul>
+                    </div>
+                    <div class="edu-card">
+                        <h3>🎯 Tujuan Pembelajaran</h3>
+                        <ul>
+                            <li>Memahami gerak harmonik sederhana</li>
+                            <li>Menghitung periode dan frekuensi</li>
+                            <li>Mengamati konservasi energi</li>
+                            <li>Pengaruh panjang tali terhadap periode</li>
+                        </ul>
+                    </div>
+                    <div class="edu-card highlight">
+                        <h3>💡 Tips Eksperimen</h3>
+                        <p>Periode bandul <strong>tidak bergantung</strong> pada massa! Coba ubah massa dan lihat periode tetap sama. Panjang tali adalah faktor utama.</p>
+                    </div>
+                </div>
+                <button class="btn btn-primary edu-start-btn" onclick="toggleIntro()">⏱️ Mulai Simulasi!</button>
+            </div>
+        </div>
+        <div class="sim-canvas-wrapper"><canvas id="simCanvas"></canvas></div>
+        <aside class="control-panel">
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>Parameter</h3>
+                <div class="control-group">
+                    <div class="control-label"><span>Panjang Tali</span><span class="control-value" id="lengthValue">200 cm</span></div>
+                    <input type="range" id="lengthSlider" min="50" max="400" value="200">
+                </div>
+                <div class="control-group">
+                    <div class="control-label"><span>Massa</span><span class="control-value" id="massValue">1.0 kg</span></div>
+                    <input type="range" id="massSlider" min="0.5" max="5" value="1" step="0.1">
+                </div>
+                <div class="control-group">
+                    <div class="control-label"><span>Sudut Awal</span><span class="control-value" id="angleValue">30°</span></div>
+                    <input type="range" id="angleSlider" min="5" max="60" value="30">
+                </div>
+                <div class="control-group">
+                    <div class="control-label"><span>Gravitasi</span><span class="control-value" id="gravityValue">9.8 m/s²</span></div>
+                    <input type="range" id="gravitySlider" min="1" max="20" value="9.8" step="0.1">
+                </div>
+                <div class="control-group">
+                    <div class="control-label"><span>Redaman</span><span class="control-value" id="dampingValue">0%</span></div>
+                    <input type="range" id="dampingSlider" min="0" max="0.05" value="0" step="0.001">
+                </div>
+                <div class="btn-group mt-lg">
+                    <button class="btn btn-primary" id="playBtn"><svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14" style="vertical-align:middle;margin-right:4px;"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>Pause</button>
+                    <button class="btn btn-secondary" id="resetBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" style="vertical-align:middle;margin-right:4px;"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>Reset</button>
+                </div>
+            </div>
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><path d="M3 3v18h18"/><path d="M18 9l-5 5-4-4-6 6"/></svg>Data</h3>
+                <div class="data-grid">
+                    <div class="data-item"><div class="data-value" id="periodValue">1.42 s</div><div class="data-label">Periode T</div></div>
+                    <div class="data-item"><div class="data-value" id="freqValue">0.70 Hz</div><div class="data-label">Frekuensi f</div></div>
+                    <div class="data-item"><div class="data-value" id="currentAngle">30°</div><div class="data-label">Sudut</div></div>
+                    <div class="data-item"><div class="data-value" id="currentVel">0 m/s</div><div class="data-label">Kecepatan</div></div>
+                </div>
+            </div>
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Energi</h3>
+                <div style="margin-bottom:12px">
+                    <div style="display:flex;justify-content:space-between"><span><svg viewBox="0 0 24 24" fill="#3B82F6" width="12" height="12" style="vertical-align:middle;margin-right:4px;"><circle cx="12" cy="12" r="10"/></svg>Kinetik</span><span id="keValue">0 J</span></div>
+                    <div style="height:16px;background:#E2E8F0;border-radius:8px;overflow:hidden"><div id="keBar" style="height:100%;background:#3B82F6;width:0%"></div></div>
+                </div>
+                <div style="margin-bottom:12px">
+                    <div style="display:flex;justify-content:space-between"><span><svg viewBox="0 0 24 24" fill="#22C55E" width="12" height="12" style="vertical-align:middle;margin-right:4px;"><circle cx="12" cy="12" r="10"/></svg>Potensial</span><span id="peValue">0 J</span></div>
+                    <div style="height:16px;background:#E2E8F0;border-radius:8px;overflow:hidden"><div id="peBar" style="height:100%;background:#22C55E;width:100%"></div></div>
+                </div>
+                <div style="padding:8px;background:#FEF3C7;border-radius:8px;text-align:center"><strong>Total: <span id="totalEValue">0 J</span></strong></div>
+            </div>
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><path d="M4 4h16"/><path d="M4 12h8"/><path d="M4 20h16"/><path d="M16 12l4 4-4 4"/></svg>Rumus</h3>
+                <p style="font-size:0.85rem;color:#666">T = 2π√(L/g) | f = 1/T | ω = √(g/L)</p>
+            </div>
+        </aside>
+    </main>
+    <script src="../js/simulations/pendulum.js"></script>
+    <script>
+        function toggleIntro() {
+            const intro = document.getElementById('eduIntro');
+            intro.classList.toggle('collapsed');
+        }
+    </script>
+</body>
+</html>

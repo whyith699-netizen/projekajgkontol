@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerak Parabola - SimuLab</title>
+    <meta name="description" content="Simulasi interaktif gerak parabola. Pelajari kinematika dengan mengubah sudut dan kecepatan peluncuran.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/sim-page.css">
+</head>
+<body class="sim-page">
+    <header class="sim-header">
+        <div class="sim-header-content">
+            <a href="../simulations.html" class="back-btn">← Kembali</a>
+            <h1 class="sim-title-header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24" style="vertical-align:middle;margin-right:8px;"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>Gerak Parabola (Projectile Motion)</h1>
+        </div>
+    </header>
+
+    <main class="sim-container">
+        <!-- Educational Intro Section -->
+        <div class="edu-intro" id="eduIntro">
+            <div class="edu-intro-header" onclick="toggleIntro()">
+                <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" style="vertical-align:middle;margin-right:8px;"><path d="M12 2a8 8 0 0 1 8 8c0 3-2 5.5-4 7l-1 3H9l-1-3c-2-1.5-4-4-4-7a8 8 0 0 1 8-8z"/><path d="M9 22h6"/></svg>Pelajari Dulu!</h2>
+                <span class="edu-toggle" id="eduToggle">▼</span>
+            </div>
+            <div class="edu-intro-content" id="eduContent">
+                <div class="edu-grid">
+                    <div class="edu-card">
+                        <h3>📖 Apa itu Gerak Parabola?</h3>
+                        <p>Gerak parabola adalah gerak benda yang dilemparkan dengan sudut tertentu terhadap bidang horizontal. Lintasannya berbentuk <strong>parabola</strong> karena dipengaruhi oleh gravitasi.</p>
+                        <p>Benda bergerak ke depan (horizontal) dengan kecepatan tetap, sementara bergerak ke atas/bawah (vertikal) dengan percepatan gravitasi.</p>
+                    </div>
+                    <div class="edu-card">
+                        <h3>🌍 Contoh di Kehidupan Nyata</h3>
+                        <ul>
+                            <li>🏀 Lemparan bola basket ke ring</li>
+                            <li>⚽ Tendangan bola sepak melambung</li>
+                            <li>💧 Air mancur</li>
+                            <li>🎯 Panah yang ditembakkan</li>
+                            <li>🚀 Roket pada tahap awal</li>
+                        </ul>
+                    </div>
+                    <div class="edu-card">
+                        <h3>🎯 Tujuan Pembelajaran</h3>
+                        <ul>
+                            <li>Memahami komponen gerak horizontal dan vertikal</li>
+                            <li>Menghitung jangkauan maksimum</li>
+                            <li>Menentukan tinggi maksimum</li>
+                            <li>Menganalisis pengaruh sudut peluncuran</li>
+                        </ul>
+                    </div>
+                    <div class="edu-card highlight">
+                        <h3>💡 Tips Eksperimen</h3>
+                        <p><strong>Sudut 45°</strong> menghasilkan jangkauan maksimum! Coba ubah sudut dan perhatikan perubahan lintasan.</p>
+                        <p>Semakin besar kecepatan awal → semakin jauh jangkauan dan semakin tinggi puncak.</p>
+                    </div>
+                </div>
+                <button class="btn btn-primary edu-start-btn" onclick="toggleIntro()">🚀 Mulai Simulasi!</button>
+            </div>
+        </div>
+        
+        <div class="sim-canvas-wrapper">
+            <canvas id="simCanvas"></canvas>
+        </div>
+
+        <aside class="control-panel">
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>Kontrol</h3>
+                
+                <div class="control-group">
+                    <div class="control-label">
+                        <span>Sudut Peluncuran</span>
+                        <span class="control-value" id="angleValue">45°</span>
+                    </div>
+                    <input type="range" id="angleSlider" min="0" max="90" value="45" step="1">
+                </div>
+                
+                <div class="control-group">
+                    <div class="control-label">
+                        <span>Kecepatan Awal</span>
+                        <span class="control-value" id="velocityValue">30 m/s</span>
+                    </div>
+                    <input type="range" id="velocitySlider" min="10" max="100" value="30" step="1">
+                </div>
+                
+                <div class="control-group">
+                    <div class="control-label">
+                        <span>Gravitasi</span>
+                        <span class="control-value" id="gravityValue">9.8 m/s²</span>
+                    </div>
+                    <input type="range" id="gravitySlider" min="1" max="20" value="9.8" step="0.1">
+                </div>
+                
+                <div class="btn-group mt-lg">
+                    <button class="btn btn-primary" id="fireBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>Tembak!</button>
+                    <button class="btn btn-secondary" id="resetBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>Reset</button>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><path d="M3 3v18h18"/><path d="M18 9l-5 5-4-4-6 6"/></svg>Data Real-time</h3>
+                <div class="data-grid">
+                    <div class="data-item">
+                        <div class="data-value" id="dataTime">0.00 s</div>
+                        <div class="data-label">Waktu</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-value" id="dataHeight">0.00 m</div>
+                        <div class="data-label">Ketinggian</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-value" id="dataDistance">0.00 m</div>
+                        <div class="data-label">Jarak Horizontal</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-value" id="dataVelocity">0.00 m/s</div>
+                        <div class="data-label">Kecepatan</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><path d="M6 9H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h2"/><path d="M18 9h2a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2h-2"/><path d="M4 22h16"/><path d="M10 22V9a2 2 0 0 0-2-2H6V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3h-2a2 2 0 0 0-2 2v13"/></svg>Hasil</h3>
+                <div class="data-grid">
+                    <div class="data-item">
+                        <div class="data-value" id="maxHeight">-- m</div>
+                        <div class="data-label">Tinggi Maksimum</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-value" id="maxRange">-- m</div>
+                        <div class="data-label">Jangkauan</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-value" id="flightTime">-- s</div>
+                        <div class="data-label">Waktu Terbang</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-value" id="maxVelocity">-- m/s</div>
+                        <div class="data-label">Kec. Maks</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><path d="M4 4h16"/><path d="M4 12h8"/><path d="M4 20h16"/><path d="M16 12l4 4-4 4"/></svg>Rumus</h3>
+                <div style="font-size: var(--font-size-sm); color: var(--gray-600); line-height: 1.8;">
+                    <p><strong>Posisi X:</strong> x = v₀ · cos(θ) · t</p>
+                    <p><strong>Posisi Y:</strong> y = v₀ · sin(θ) · t - ½gt²</p>
+                    <p><strong>Tinggi Maks:</strong> H = v₀² · sin²(θ) / 2g</p>
+                    <p><strong>Jangkauan:</strong> R = v₀² · sin(2θ) / g</p>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <script src="../js/simulations/projectile.js"></script>
+    <script>
+        function toggleIntro() {
+            const intro = document.getElementById('eduIntro');
+            intro.classList.toggle('collapsed');
+        }
+    </script>
+</body>
+</html>

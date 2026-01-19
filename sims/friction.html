@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gaya Gesek - SimuLab</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/sim-page.css">
+</head>
+<body class="sim-page">
+    <header class="sim-header">
+        <div class="sim-header-content">
+            <a href="../simulations.html" class="back-btn">← Kembali</a>
+            <h1 class="sim-title-header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24" style="vertical-align:middle;margin-right:8px;"><rect x="4" y="8" width="10" height="8" rx="1"/><path d="M2 16h20"/><path d="M16 12h4"/><path d="M18 10l2 2-2 2"/></svg>Gaya Gesek</h1>
+        </div>
+    </header>
+    <main class="sim-container">
+        <!-- Educational Intro Section -->
+        <div class="edu-intro" id="eduIntro">
+            <div class="edu-intro-header" onclick="toggleIntro()">
+                <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" style="vertical-align:middle;margin-right:8px;"><path d="M12 2a8 8 0 0 1 8 8c0 3-2 5.5-4 7l-1 3H9l-1-3c-2-1.5-4-4-4-7a8 8 0 0 1 8-8z"/><path d="M9 22h6"/></svg>Pelajari Dulu!</h2>
+                <span class="edu-toggle" id="eduToggle">▼</span>
+            </div>
+            <div class="edu-intro-content" id="eduContent">
+                <div class="edu-grid">
+                    <div class="edu-card">
+                        <h3>📖 Apa itu Gaya Gesek?</h3>
+                        <p>Gaya gesek adalah gaya yang <strong>menentang arah gerak</strong> benda pada permukaan. Ada dua jenis: <strong>gesek statis</strong> (benda diam) dan <strong>gesek kinetik</strong> (benda bergerak).</p>
+                        <p style="text-align:center;font-weight:bold;color:#3B82F6;">f = μN</p>
+                    </div>
+                    <div class="edu-card">
+                        <h3>🌍 Contoh di Kehidupan Nyata</h3>
+                        <ul>
+                            <li>🚗 Ban mobil mencengkeram jalan</li>
+                            <li>🛝 Meluncur di perosotan</li>
+                            <li>✏️ Menulis dengan pensil</li>
+                            <li>🏒 Keeping hoki di atas es</li>
+                            <li>🧊 Es licin vs aspal kasar</li>
+                        </ul>
+                    </div>
+                    <div class="edu-card">
+                        <h3>🎯 Tujuan Pembelajaran</h3>
+                        <ul>
+                            <li>Membedakan gesek statis dan kinetik</li>
+                            <li>Menghitung koefisien gesek (μ)</li>
+                            <li>Memahami hubungan f = μN</li>
+                            <li>Menganalisis kesetimbangan gaya</li>
+                        </ul>
+                    </div>
+                    <div class="edu-card highlight">
+                        <h3>💡 Tips Eksperimen</h3>
+                        <p>Gesek statis selalu <strong>lebih besar</strong> dari kinetik! Dorong benda sampai bergerak dan lihat perbedaannya. Coba ganti jenis permukaan!</p>
+                    </div>
+                </div>
+                <button class="btn btn-primary edu-start-btn" onclick="toggleIntro()">🧊 Mulai Simulasi!</button>
+            </div>
+        </div>
+        <div class="sim-canvas-wrapper"><canvas id="simCanvas"></canvas></div>
+        <aside class="control-panel">
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>Objek</h3>
+                <div class="control-group">
+                    <div class="control-label"><span>Massa</span><span class="control-value" id="massValue">10 kg</span></div>
+                    <input type="range" id="massSlider" min="1" max="50" value="10">
+                </div>
+                <div class="control-group">
+                    <div class="control-label"><span>Gaya Dorong</span><span class="control-value" id="forceValue">0 N</span></div>
+                    <input type="range" id="forceSlider" min="0" max="200" value="0">
+                </div>
+            </div>
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><path d="M2 20h20"/><path d="M2 16h20"/></svg>Permukaan</h3>
+                <div style="display:flex;flex-wrap:wrap;gap:8px">
+                    <button class="btn btn-secondary surface-btn active" data-surface="ice" data-us="0.1" data-uk="0.03"><svg viewBox="0 0 24 24" fill="#60A5FA" width="12" height="12" style="vertical-align:middle;margin-right:4px;"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>Es</button>
+                    <button class="btn btn-secondary surface-btn" data-surface="wood" data-us="0.4" data-uk="0.2"><svg viewBox="0 0 24 24" fill="#8B4513" width="12" height="12" style="vertical-align:middle;margin-right:4px;"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>Kayu</button>
+                    <button class="btn btn-secondary surface-btn" data-surface="concrete" data-us="0.6" data-uk="0.4"><svg viewBox="0 0 24 24" fill="#9CA3AF" width="12" height="12" style="vertical-align:middle;margin-right:4px;"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>Beton</button>
+                    <button class="btn btn-secondary surface-btn" data-surface="rubber" data-us="1.0" data-uk="0.8"><svg viewBox="0 0 24 24" fill="#1F2937" width="12" height="12" style="vertical-align:middle;margin-right:4px;"><circle cx="12" cy="12" r="8"/></svg>Karet</button>
+                </div>
+                <button class="btn btn-secondary mt-lg" id="resetBtn" style="width:100%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" style="vertical-align:middle;margin-right:4px;"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>Reset Posisi</button>
+            </div>
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><path d="M12 3v18M3 12h18"/></svg>Gaya-Gaya</h3>
+                <div class="data-grid">
+                    <div class="data-item"><div class="data-value" id="normalForce" style="color:#22C55E">98 N</div><div class="data-label">Normal (N)</div></div>
+                    <div class="data-item"><div class="data-value" id="staticFriction" style="color:#F59E0B">9.8 N</div><div class="data-label">fs maks</div></div>
+                    <div class="data-item"><div class="data-value" id="kineticFriction" style="color:#EF4444">2.9 N</div><div class="data-label">fk</div></div>
+                    <div class="data-item"><div class="data-value" id="netForce" style="color:#3B82F6">0 N</div><div class="data-label">ΣF</div></div>
+                </div>
+            </div>
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><path d="M3 3v18h18"/><path d="M18 9l-5 5-4-4-6 6"/></svg>Status</h3>
+                <div class="data-grid">
+                    <div class="data-item" style="grid-column:span 2"><div class="data-value" id="motionStatus" style="font-size:1.2rem;color:var(--success)">DIAM</div></div>
+                    <div class="data-item"><div class="data-value" id="velocityValue">0 m/s</div><div class="data-label">Kecepatan</div></div>
+                    <div class="data-item"><div class="data-value" id="accelValue">0 m/s²</div><div class="data-label">Percepatan</div></div>
+                </div>
+            </div>
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><path d="M4 4h16"/><path d="M4 12h8"/><path d="M4 20h16"/><path d="M16 12l4 4-4 4"/></svg>Rumus</h3>
+                <p style="font-size:0.85rem;color:#666">fs ≤ μs·N | fk = μk·N | ΣF = ma</p>
+            </div>
+        </aside>
+    </main>
+    <script src="../js/simulations/friction.js"></script>
+    <script>function toggleIntro(){document.getElementById('eduIntro').classList.toggle('collapsed');}</script>
+</body>
+</html>

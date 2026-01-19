@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabel Periodik - SimuLab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/sim-page.css">
+    <style>
+        .canvas-container {
+            flex: 1;
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            position: relative;
+            min-height: 500px;
+        }
+
+        .canvas-container canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .info-panel {
+            background: var(--gray-50);
+            border-radius: var(--radius-md);
+            padding: var(--space-md);
+            margin-top: var(--space-md);
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: var(--space-sm) 0;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-weight: 500;
+            color: var(--gray-600);
+        }
+
+        .info-value {
+            font-weight: 600;
+            color: var(--gray-900);
+        }
+
+        .search-box {
+            width: 100%;
+            padding: var(--space-sm);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--space-md);
+        }
+
+        .element-display {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            padding: var(--space-md);
+            background: linear-gradient(135deg, #1E3A8A, #3B82F6);
+            border-radius: var(--radius-lg);
+            color: var(--white);
+            margin-bottom: var(--space-md);
+        }
+
+        .element-symbol {
+            width: 70px;
+            height: 70px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .element-details h3 {
+            font-size: 1.2rem;
+            margin-bottom: var(--space-xs);
+        }
+
+        .element-details p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body class="sim-page">
+    <header class="sim-header">
+        <div class="sim-header-content">
+            <a href="../simulations.html" class="back-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M19 12H5"/><polyline points="12 19 5 12 12 5"/></svg>
+                Kembali
+            </a>
+            <h1 class="sim-title-header">Tabel Periodik Interaktif</h1>
+        </div>
+    </header>
+
+    <main class="sim-container">
+        <div class="canvas-container">
+            <canvas id="simCanvas"></canvas>
+        </div>
+
+        <aside class="control-panel">
+            <div class="panel-section">
+                <h3 class="panel-title">Unsur Terpilih</h3>
+                <div class="element-display">
+                    <div class="element-symbol" id="infoSymbol">H</div>
+                    <div class="element-details">
+                        <h3 id="infoName">Hidrogen</h3>
+                        <p id="infoCategory">Non-logam</p>
+                    </div>
+                </div>
+
+                <div class="info-panel">
+                    <div class="info-row">
+                        <span class="info-label">Nomor Atom</span>
+                        <span class="info-value" id="infoNumber">1</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Massa Atom</span>
+                        <span class="info-value" id="infoMass">1.008 u</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Elektron per Kulit</span>
+                        <span class="info-value" id="infoElectron">1</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Fase (STP)</span>
+                        <span class="info-value" id="infoState">Gas</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Ditemukan</span>
+                        <span class="info-value" id="infoYear">1766</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h3 class="panel-title">Pencarian</h3>
+                <input type="text" id="elementSearch" class="search-box" placeholder="Cari nama, simbol, atau nomor...">
+            </div>
+
+            <div class="panel-section">
+                <h3 class="panel-title">Mode Warna</h3>
+                <div class="btn-group">
+                    <button class="btn btn-primary color-mode-btn" id="categoryColor">Kategori</button>
+                    <button class="btn btn-secondary color-mode-btn" id="massColor">Massa</button>
+                    <button class="btn btn-secondary color-mode-btn" id="numberColor">Nomor</button>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h3 class="panel-title">Tampilan</h3>
+                <button class="btn btn-secondary" id="toggleElectron" style="width: 100%;">
+                    Tampilkan Jumlah Kulit
+                </button>
+            </div>
+
+            <div class="panel-section">
+                <h3 class="panel-title">Konsep</h3>
+                <div style="font-size: var(--font-size-sm); color: var(--gray-600); line-height: 1.6;">
+                    <strong>Tabel Periodik:</strong> Pengelompokan unsur berdasarkan nomor atom dan sifat kimia.<br><br>
+                    <strong>Periode (baris):</strong> Jumlah kulit elektron sama<br>
+                    <strong>Golongan (kolom):</strong> Elektron valensi sama
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <script src="../js/simulations/periodic.js"></script>
+</body>
+</html>

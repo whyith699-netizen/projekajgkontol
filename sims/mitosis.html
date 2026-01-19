@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembelahan Sel (Mitosis) - SimuLab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/sim-page.css">
+</head>
+<body class="sim-page">
+    <header class="sim-header">
+        <div class="sim-header-content">
+            <a href="../simulations.html" class="back-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M19 12H5"/><polyline points="12 19 5 12 12 5"/></svg>
+                Kembali
+            </a>
+            <h1 class="sim-title-header">Pembelahan Sel (Mitosis)</h1>
+        </div>
+    </header>
+
+    <main class="sim-container">
+        <div class="sim-canvas-wrapper">
+            <canvas id="simCanvas"></canvas>
+        </div>
+
+        <aside class="control-panel">
+            <div class="panel-section">
+                <h3 class="panel-title">Tahap Mitosis</h3>
+
+                <div class="data-item" style="margin-bottom: var(--space-md);">
+                    <div class="data-value" id="stageName" style="font-size: 1.1rem;">Interphase</div>
+                    <div class="data-label">Tahap Saat Ini</div>
+                </div>
+
+                <div class="stage-indicator">
+                    <p id="stageDescription" style="font-size: var(--font-size-sm); color: var(--gray-600); margin: 0;">
+                        Sel tumbuh dan DNA direplikasi
+                    </p>
+                </div>
+
+                <label class="control-label">Progres Tahap</label>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="stageProgress"></div>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h3 class="panel-title">Navigasi Tahap</h3>
+
+                <label class="control-label">Pilih Tahap</label>
+                <select id="stageSelect" style="width: 100%; padding: var(--space-sm); border: 1px solid var(--gray-200); border-radius: var(--radius-md); margin-bottom: var(--space-md);">
+                </select>
+
+                <div class="btn-group">
+                    <button class="btn btn-secondary" id="prevStage">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><polyline points="15 18 9 12 15 6"/></svg>
+                    </button>
+                    <button class="btn btn-primary" id="playPause">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                        Jeda
+                    </button>
+                    <button class="btn btn-secondary" id="nextStage">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><polyline points="9 18 15 12 9 6"/></svg>
+                    </button>
+                </div>
+
+                <button class="btn btn-secondary" id="resetMitosis" style="width: 100%; margin-top: var(--space-sm);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                    Reset
+                </button>
+
+                <label class="control-label" style="margin-top: var(--space-md);">Kecepatan</label>
+                <input type="range" id="speedSlider" min="0.1" max="2" step="0.1" value="1" style="width: 100%;">
+            </div>
+
+            <div class="panel-section">
+                <h3 class="panel-title">Tahapan Mitosis</h3>
+                <div style="font-size: var(--font-size-sm); color: var(--gray-600); line-height: 1.8;">
+                    <strong>1. Interphase:</strong> Sel tumbuh & menyiapkan pembelahan<br>
+                    <strong>2. Profase:</strong> Kromatin menjadi kromosom<br>
+                    <strong>3. Metafase:</strong> Kromosom berbaris di tengah<br>
+                    <strong>4. Anafase:</strong> Kromatid saudara terpisah<br>
+                    <strong>5. Telofase:</strong> Dua nukleus baru terbentuk<br>
+                    <strong>6. Sitokinesis:</strong> Sel terbagi menjadi dua
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h3 class="panel-title">Konsep</h3>
+                <div style="font-size: var(--font-size-sm); color: var(--gray-600); line-height: 1.6;">
+                    <strong>Mitosis:</strong> Pembelahan sel untuk pertumbuhan dan perbaikan<br><br>
+                    <strong>Hasil:</strong> 2 sel anak identik dengan sel induk<br><br>
+                    <strong>Durasi:</strong> Biasanya 1-2 jam pada sel manusia
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <script src="../js/simulations/mitosis.js"></script>
+</body>
+</html>

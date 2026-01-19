@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perpindahan Kalor - SimuLab</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="sim-page">
+    <header class="sim-header">
+        <div class="sim-header-content">
+            <a href="../simulations.html" class="back-btn">← Kembali</a>
+            <h1 class="sim-title-header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24" style="vertical-align:middle;margin-right:8px;"><path d="M12 22c-4 0-8-3-8-8 0-4 4-8 4-12 0 4 4 2 4 6 0-4 4-2 4-6 0 4 4 8 4 12 0 5-4 8-8 8z"/></svg>Perpindahan Kalor</h1>
+        </div>
+    </header>
+    <main class="sim-container">
+        <!-- Educational Intro Section -->
+        <div class="edu-intro" id="eduIntro">
+            <div class="edu-intro-header" onclick="toggleIntro()">
+                <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" style="vertical-align:middle;margin-right:8px;"><path d="M12 2a8 8 0 0 1 8 8c0 3-2 5.5-4 7l-1 3H9l-1-3c-2-1.5-4-4-4-7a8 8 0 0 1 8-8z"/><path d="M9 22h6"/></svg>Pelajari Dulu!</h2>
+                <span class="edu-toggle" id="eduToggle">▼</span>
+            </div>
+            <div class="edu-intro-content" id="eduContent">
+                <div class="edu-grid">
+                    <div class="edu-card">
+                        <h3>📖 Perpindahan Kalor</h3>
+                        <p>Kalor selalu berpindah dari benda <strong>panas ke dingin</strong>. Ada 3 cara: <strong>konduksi</strong> (kontak), <strong>konveksi</strong> (aliran fluida), <strong>radiasi</strong> (gelombang EM).</p>
+                    </div>
+                    <div class="edu-card">
+                        <h3>🌍 Contoh di Kehidupan Nyata</h3>
+                        <ul>
+                            <li>🍳 Memasak dengan wajan (konduksi)</li>
+                            <li>🌬️ AC dan pemanas ruangan (konveksi)</li>
+                            <li>☀️ Sinar matahari (radiasi)</li>
+                            <li>🧊 Termos menjaga suhu</li>
+                        </ul>
+                    </div>
+                    <div class="edu-card">
+                        <h3>🎯 Tujuan Pembelajaran</h3>
+                        <ul>
+                            <li>Membedakan konduksi, konveksi, radiasi</li>
+                            <li>Memahami konduktivitas termal</li>
+                            <li>Mengamati aliran kalor</li>
+                            <li>Aplikasi dalam isolasi panas</li>
+                        </ul>
+                    </div>
+                    <div class="edu-card highlight">
+                        <h3>💡 Tips Eksperimen</h3>
+                        <p>Coba ganti mode <strong>Konduksi → Konveksi → Radiasi</strong> dan amati pola perpindahan kalor yang berbeda!</p>
+                    </div>
+                </div>
+                <button class="btn btn-primary edu-start-btn" onclick="toggleIntro()">🔥 Mulai Simulasi!</button>
+            </div>
+        </div>
+        <div class="sim-canvas-wrapper"><canvas id="simCanvas"></canvas></div>
+        <aside class="control-panel">
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>Jenis Perpindahan</h3>
+                <div style="display:flex;flex-direction:column;gap:8px">
+                    <button class="btn btn-secondary mode-btn active" data-mode="conduction">Konduksi</button>
+                    <button class="btn btn-secondary mode-btn" data-mode="convection">Konveksi</button>
+                    <button class="btn btn-secondary mode-btn" data-mode="radiation">Radiasi</button>
+                </div>
+            </div>
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4"/></svg>Parameter</h3>
+                <div class="control-group">
+                    <div class="control-label"><span>Suhu Sumber</span><span class="control-value" id="tempV">100°C</span></div>
+                    <input type="range" id="tempSlider" min="50" max="200" value="100">
+                </div>
+                <div class="control-group" id="condGroup">
+                    <div class="control-label"><span>Konduktivitas</span><span class="control-value" id="condV">Tinggi</span></div>
+                    <input type="range" id="condSlider" min="1" max="3" value="2">
+                </div>
+                <button class="btn btn-primary mt-lg" id="resetBtn" style="width:100%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" style="vertical-align:middle;margin-right:4px;"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>Reset</button>
+            </div>
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><path d="M3 3v18h18"/><path d="M18 9l-5 5-4-4-6 6"/></svg>Data</h3>
+                <div class="data-grid">
+                    <div class="data-item">
+                        <div class="data-value" id="heatFlow">0 W</div>
+                        <div class="data-label">Laju Kalor</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-value" id="tempDiff">100°C</div>
+                        <div class="data-label">ΔT</div>
+                    </div>
+                </div>
+            </div>
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><path d="M4 4h16"/><path d="M4 12h8"/><path d="M4 20h16"/><path d="M16 12l4 4-4 4"/></svg>Teori</h3>
+                <div id="theoryText" style="font-size:0.85rem;color:#666">
+                    <p><strong>Konduksi:</strong> Perpindahan kalor melalui zat padat tanpa perpindahan partikel.</p>
+                    <p>Q/t = kA(ΔT/L)</p>
+                </div>
+            </div>
+        </aside>
+    </main>
+    <script>
+        const canvas = document.getElementById('simCanvas'), ctx = canvas.getContext('2d');
+        let mode = 'conduction', sourceTemp = 100, conductivity = 2;
+        let particles = [], time = 0, barTemps = [];
+        
+        function resize() { canvas.width = canvas.parentElement.clientWidth; canvas.height = canvas.parentElement.clientHeight; reset(); }
+        
+        function reset() {
+            particles = [];
+            barTemps = new Array(20).fill(20);
+            time = 0;
+            
+            if (mode === 'convection' || mode === 'radiation') {
+                for (let i = 0; i < 100; i++) {
+                    particles.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        vx: 0, vy: 0,
+                        temp: 20
+                    });
+                }
+            }
+        }
+        
+        function updateTheory() {
+            const texts = {
+                conduction: '<p><strong>Konduksi:</strong> Perpindahan kalor melalui zat padat tanpa perpindahan partikel.</p><p>Q/t = kA(ΔT/L)</p>',
+                convection: '<p><strong>Konveksi:</strong> Perpindahan kalor melalui aliran fluida.</p><p>Q = hA(ΔT)</p>',
+                radiation: '<p><strong>Radiasi:</strong> Perpindahan kalor melalui gelombang elektromagnetik.</p><p>P = εσAT⁴</p>'
+            };
+            document.getElementById('theoryText').innerHTML = texts[mode];
+            document.getElementById('condGroup').style.display = mode === 'conduction' ? 'block' : 'none';
+        }
+        
+        function getColor(temp) {
+            const t = (temp - 20) / 180;
+            const r = Math.min(255, 100 + t * 155);
+            const g = Math.max(0, 100 - t * 100);
+            const b = Math.max(0, 200 - t * 200);
+            return `rgb(${r},${g},${b})`;
+        }
+        
+        function draw() {
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+            const cy = canvas.height / 2;
+            
+            // Background
+            ctx.fillStyle = '#FFEDD5'; ctx.fillRect(0,0,canvas.width,canvas.height);
+            
+            if (mode === 'conduction') {
+                // Heat source
+                ctx.fillStyle = getColor(sourceTemp);
+                ctx.fillRect(20, cy-40, 60, 80);
+                ctx.fillStyle = '#FFF'; ctx.font = '12px Inter'; ctx.textAlign = 'center';
+                ctx.fillText(sourceTemp+'°C', 50, cy+5);
+                
+                // Metal bar segments
+                const segW = (canvas.width - 160) / 20;
+                for (let i = 0; i < 20; i++) {
+                    ctx.fillStyle = getColor(barTemps[i]);
+                    ctx.fillRect(90 + i*segW, cy-30, segW-2, 60);
+                }
+                
+                // Cold sink
+                ctx.fillStyle = '#93C5FD';
+                ctx.fillRect(canvas.width-80, cy-40, 60, 80);
+                ctx.fillText('20°C', canvas.width-50, cy+5);
+                
+                // Simulate heat transfer
+                const k = conductivity * 0.1;
+                barTemps[0] += (sourceTemp - barTemps[0]) * k * 0.1;
+                for (let i = 1; i < 20; i++) {
+                    barTemps[i] += (barTemps[i-1] - barTemps[i]) * k * 0.05;
+                }
+                
+                document.getElementById('heatFlow').textContent = (k * (sourceTemp-20) * 10).toFixed(0) + ' W';
+                
+            } else if (mode === 'convection') {
+                // Heat source at bottom
+                ctx.fillStyle = getColor(sourceTemp);
+                ctx.fillRect(canvas.width/2-100, canvas.height-60, 200, 50);
+                ctx.fillStyle = '#FFF'; ctx.font = '12px Inter'; ctx.textAlign = 'center';
+                ctx.fillText('Sumber Panas '+sourceTemp+'°C', canvas.width/2, canvas.height-30);
+                
+                // Tank outline
+                ctx.strokeStyle = '#78350F'; ctx.lineWidth = 4;
+                ctx.strokeRect(100, 100, canvas.width-200, canvas.height-160);
+                
+                // Particles
+                particles.forEach(p => {
+                    // Heat from bottom
+                    if (p.y > canvas.height - 120) p.temp = Math.min(p.temp + 1, sourceTemp);
+                    // Cool at top
+                    if (p.y < 150) p.temp = Math.max(p.temp - 0.5, 20);
+                    
+                    // Buoyancy
+                    p.vy -= (p.temp - 60) * 0.001;
+                    p.vy *= 0.99;
+                    p.y += p.vy;
+                    p.x += Math.sin(time*0.01 + p.y*0.01) * 0.5;
+                    
+                    // Bounds
+                    if (p.y < 110) { p.y = 110; p.vy *= -0.5; }
+                    if (p.y > canvas.height - 70) { p.y = canvas.height - 70; p.vy *= -0.5; }
+                    if (p.x < 110) p.x = canvas.width - 110;
+                    if (p.x > canvas.width - 110) p.x = 110;
+                    
+                    ctx.beginPath();
+                    ctx.fillStyle = getColor(p.temp);
+                    ctx.arc(p.x, p.y, 6, 0, Math.PI*2);
+                    ctx.fill();
+                });
+                
+                // Arrows
+                ctx.strokeStyle = '#F97316'; ctx.lineWidth = 2;
+                ctx.beginPath(); ctx.moveTo(canvas.width/2, canvas.height-100); ctx.lineTo(canvas.width/2, 150); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(canvas.width/2-10, 160); ctx.lineTo(canvas.width/2, 150); ctx.lineTo(canvas.width/2+10, 160); ctx.stroke();
+                
+            } else if (mode === 'radiation') {
+                // Sun/heat source
+                const sunX = 100, sunY = cy;
+                const glow = ctx.createRadialGradient(sunX, sunY, 20, sunX, sunY, 100);
+                glow.addColorStop(0, getColor(sourceTemp));
+                glow.addColorStop(0.5, 'rgba(251,191,36,0.3)');
+                glow.addColorStop(1, 'rgba(251,191,36,0)');
+                ctx.fillStyle = glow;
+                ctx.beginPath(); ctx.arc(sunX, sunY, 100, 0, Math.PI*2); ctx.fill();
+                
+                ctx.fillStyle = getColor(sourceTemp);
+                ctx.beginPath(); ctx.arc(sunX, sunY, 40, 0, Math.PI*2); ctx.fill();
+                ctx.fillStyle = '#FFF'; ctx.font = '12px Inter'; ctx.textAlign = 'center';
+                ctx.fillText(sourceTemp+'°C', sunX, sunY+5);
+                
+                // Radiation waves
+                for (let i = 0; i < 8; i++) {
+                    const angle = i * Math.PI / 4;
+                    const waveOffset = (time * 2) % 100;
+                    for (let j = 0; j < 3; j++) {
+                        const dist = 60 + waveOffset + j * 40;
+                        const alpha = 1 - dist / 300;
+                        if (alpha > 0) {
+                            ctx.beginPath();
+                            ctx.strokeStyle = `rgba(251,191,36,${alpha})`;
+                            ctx.lineWidth = 3;
+                            ctx.arc(sunX, sunY, dist, angle-0.2, angle+0.2);
+                            ctx.stroke();
+                        }
+                    }
+                }
+                
+                // Receiving object
+                const objX = canvas.width - 150;
+                const objTemp = 20 + (sourceTemp - 20) * 0.3;
+                ctx.fillStyle = getColor(objTemp);
+                ctx.fillRect(objX, cy-50, 80, 100);
+                ctx.fillStyle = '#FFF';
+                ctx.fillText(objTemp.toFixed(0)+'°C', objX+40, cy+5);
+            }
+            
+            document.getElementById('tempDiff').textContent = (sourceTemp - 20) + '°C';
+            time++;
+        }
+        
+        function animate() { draw(); requestAnimationFrame(animate); }
+        
+        document.querySelectorAll('.mode-btn').forEach(b => b.addEventListener('click', () => {
+            document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+            b.classList.add('active'); mode = b.dataset.mode; updateTheory(); reset();
+        }));
+        document.getElementById('tempSlider').addEventListener('input', e => { sourceTemp = parseInt(e.target.value); document.getElementById('tempV').textContent = sourceTemp+'°C'; });
+        document.getElementById('condSlider').addEventListener('input', e => { conductivity = parseInt(e.target.value); document.getElementById('condV').textContent = ['Rendah','Sedang','Tinggi'][e.target.value-1]; });
+        document.getElementById('resetBtn').addEventListener('click', reset);
+        
+        window.addEventListener('resize', resize);
+        window.addEventListener('load', () => { resize(); updateTheory(); animate(); });
+        function toggleIntro(){document.getElementById('eduIntro').classList.toggle('collapsed');}
+    </script>
+</body>
+</html>

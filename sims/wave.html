@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gelombang - SimuLab</title>
+    <meta name="description" content="Simulasi interaktif gelombang. Pelajari amplitudo, frekuensi, dan interferensi gelombang.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/sim-page.css">
+</head>
+<body class="sim-page">
+    <header class="sim-header">
+        <div class="sim-header-content">
+            <a href="../simulations.html" class="back-btn">← Kembali</a>
+            <h1 class="sim-title-header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24" style="vertical-align:middle;margin-right:8px;"><path d="M2 12c2-3 4-6 6-3s4 6 6 3 4-6 6-3 2 3 2 3"/></svg>Simulasi Gelombang</h1>
+        </div>
+    </header>
+
+    <main class="sim-container">
+        <!-- Educational Intro Section -->
+        <div class="edu-intro" id="eduIntro">
+            <div class="edu-intro-header" onclick="toggleIntro()">
+                <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" style="vertical-align:middle;margin-right:8px;"><path d="M12 2a8 8 0 0 1 8 8c0 3-2 5.5-4 7l-1 3H9l-1-3c-2-1.5-4-4-4-7a8 8 0 0 1 8-8z"/><path d="M9 22h6"/></svg>Pelajari Dulu!</h2>
+                <span class="edu-toggle" id="eduToggle">▼</span>
+            </div>
+            <div class="edu-intro-content" id="eduContent">
+                <div class="edu-grid">
+                    <div class="edu-card">
+                        <h3>📖 Apa itu Gelombang?</h3>
+                        <p>Gelombang adalah <strong>getaran yang merambat</strong> membawa energi dari satu tempat ke tempat lain tanpa memindahkan materi.</p>
+                        <p>Sifat-sifat gelombang: amplitudo (tinggi), frekuensi (kecepatan getaran), dan panjang gelombang (jarak antar puncak).</p>
+                    </div>
+                    <div class="edu-card">
+                        <h3>🌍 Contoh di Kehidupan Nyata</h3>
+                        <ul>
+                            <li>🌊 Gelombang air di kolam</li>
+                            <li>🔊 Gelombang bunyi di udara</li>
+                            <li>📻 Gelombang radio</li>
+                            <li>💡 Gelombang cahaya</li>
+                            <li>🎸 Getaran senar gitar</li>
+                        </ul>
+                    </div>
+                    <div class="edu-card">
+                        <h3>🎯 Tujuan Pembelajaran</h3>
+                        <ul>
+                            <li>Memahami konsep amplitudo & frekuensi</li>
+                            <li>Mengenal superposisi gelombang</li>
+                            <li>Mengamati interferensi konstruktif & destruktif</li>
+                            <li>Menghitung kecepatan gelombang (v = fλ)</li>
+                        </ul>
+                    </div>
+                    <div class="edu-card highlight">
+                        <h3>💡 Tips Eksperimen</h3>
+                        <p>Aktifkan <strong>Gelombang 2</strong> untuk melihat superposisi! Perhatikan bagaimana dua gelombang bisa saling memperkuat atau melemahkan.</p>
+                    </div>
+                </div>
+                <button class="btn btn-primary edu-start-btn" onclick="toggleIntro()">🌊 Mulai Simulasi!</button>
+            </div>
+        </div>
+        
+        <div class="sim-canvas-wrapper">
+            <canvas id="simCanvas"></canvas>
+        </div>
+
+        <aside class="control-panel">
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="#3B82F6" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><circle cx="12" cy="12" r="10"/></svg>Gelombang 1</h3>
+                <div class="control-group">
+                    <div class="control-label"><span>Amplitudo</span><span class="control-value" id="amp1Value">50 px</span></div>
+                    <input type="range" id="amp1Slider" min="10" max="100" value="50" step="1">
+                </div>
+                <div class="control-group">
+                    <div class="control-label"><span>Frekuensi</span><span class="control-value" id="freq1Value">1.0 Hz</span></div>
+                    <input type="range" id="freq1Slider" min="0.1" max="3" value="1" step="0.1">
+                </div>
+                <div class="control-group">
+                    <div class="control-label"><span>Panjang Gelombang</span><span class="control-value" id="wave1Value">100 px</span></div>
+                    <input type="range" id="wave1Slider" min="50" max="300" value="100" step="10">
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="#F97316" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><circle cx="12" cy="12" r="10"/></svg>Gelombang 2</h3>
+                <div class="control-group">
+                    <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                        <input type="checkbox" id="wave2Enable" style="width:18px;height:18px;accent-color:var(--primary);">
+                        <span style="font-weight:500;">Aktifkan Gelombang 2</span>
+                    </label>
+                </div>
+                <div id="wave2Controls" style="opacity:0.5;pointer-events:none;">
+                    <div class="control-group">
+                        <div class="control-label"><span>Amplitudo</span><span class="control-value" id="amp2Value">50 px</span></div>
+                        <input type="range" id="amp2Slider" min="10" max="100" value="50" step="1">
+                    </div>
+                    <div class="control-group">
+                        <div class="control-label"><span>Frekuensi</span><span class="control-value" id="freq2Value">1.5 Hz</span></div>
+                        <input type="range" id="freq2Slider" min="0.1" max="3" value="1.5" step="0.1">
+                    </div>
+                    <div class="control-group">
+                        <div class="control-label"><span>Panjang Gelombang</span><span class="control-value" id="wave2Value">80 px</span></div>
+                        <input type="range" id="wave2Slider" min="50" max="300" value="80" step="10">
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>Tampilan</h3>
+                <div class="control-group">
+                    <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-bottom:8px;">
+                        <input type="checkbox" id="showSum" checked style="width:18px;height:18px;accent-color:var(--primary);">
+                        <span>Tampilkan Superposisi</span>
+                    </label>
+                    <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-bottom:8px;">
+                        <input type="checkbox" id="showParticles" checked style="width:18px;height:18px;accent-color:var(--primary);">
+                        <span>Tampilkan Partikel</span>
+                    </label>
+                    <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                        <input type="checkbox" id="showEnvelope" style="width:18px;height:18px;accent-color:var(--primary);">
+                        <span>Tampilkan Envelope</span>
+                    </label>
+                </div>
+                <div class="btn-group mt-lg">
+                    <button class="btn btn-primary" id="playBtn"><svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14" style="vertical-align:middle;margin-right:4px;"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>Pause</button>
+                    <button class="btn btn-secondary" id="resetBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" style="vertical-align:middle;margin-right:4px;"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>Reset</button>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><path d="M3 3v18h18"/><path d="M18 9l-5 5-4-4-6 6"/></svg>Informasi</h3>
+                <div class="data-grid">
+                    <div class="data-item">
+                        <div class="data-value" id="periodValue">1.00 s</div>
+                        <div class="data-label">Periode T</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-value" id="speedValue">100 px/s</div>
+                        <div class="data-label">Kec. Gelombang</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><path d="M4 4h16"/><path d="M4 12h8"/><path d="M4 20h16"/><path d="M16 12l4 4-4 4"/></svg>Rumus</h3>
+                <div style="font-size:var(--font-size-sm);color:var(--gray-600);line-height:1.8;">
+                    <p><strong>Gelombang:</strong> y = A · sin(kx - ωt)</p>
+                    <p><strong>k:</strong> k = 2π/λ</p>
+                    <p><strong>ω:</strong> ω = 2πf</p>
+                    <p><strong>Kecepatan:</strong> v = fλ</p>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <script src="../js/simulations/wave.js"></script>
+    <script>
+        function toggleIntro() {
+            const intro = document.getElementById('eduIntro');
+            intro.classList.toggle('collapsed');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lensa & Cermin - SimuLab</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="sim-page">
+    <header class="sim-header">
+        <div class="sim-header-content">
+            <a href="../simulations.html" class="back-btn">← Kembali</a>
+            <h1 class="sim-title-header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24" style="vertical-align:middle;margin-right:8px;"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>Lensa & Cermin</h1>
+        </div>
+    </header>
+    <main class="sim-container">
+        <!-- Educational Intro Section -->
+        <div class="edu-intro" id="eduIntro">
+            <div class="edu-intro-header" onclick="toggleIntro()">
+                <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" style="vertical-align:middle;margin-right:8px;"><path d="M12 2a8 8 0 0 1 8 8c0 3-2 5.5-4 7l-1 3H9l-1-3c-2-1.5-4-4-4-7a8 8 0 0 1 8-8z"/><path d="M9 22h6"/></svg>Pelajari Dulu!</h2>
+                <span class="edu-toggle" id="eduToggle">▼</span>
+            </div>
+            <div class="edu-intro-content" id="eduContent">
+                <div class="edu-grid">
+                    <div class="edu-card">
+                        <h3>📖 Optika Geometri</h3>
+                        <p>Lensa membiaskan cahaya untuk membentuk <strong>bayangan</strong>. Lensa cembung (+) mengumpulkan sinar, lensa cekung (-) menyebarkan sinar.</p>
+                        <p style="text-align:center;font-weight:bold;color:#3B82F6;">1/f = 1/s + 1/s'</p>
+                    </div>
+                    <div class="edu-card">
+                        <h3>🌍 Contoh di Kehidupan Nyata</h3>
+                        <ul>
+                            <li>👓 Kacamata dan lensa kontak</li>
+                            <li>📷 Kamera dan proyektor</li>
+                            <li>🔭 Teleskop dan mikroskop</li>
+                            <li>👁️ Mata manusia</li>
+                        </ul>
+                    </div>
+                    <div class="edu-card">
+                        <h3>🎯 Tujuan Pembelajaran</h3>
+                        <ul>
+                            <li>Memahami pembiasan lensa cembung/cekung</li>
+                            <li>Menghitung jarak bayangan (s')</li>
+                            <li>Menentukan sifat bayangan (nyata/maya)</li>
+                            <li>Menghitung perbesaran (M)</li>
+                        </ul>
+                    </div>
+                    <div class="edu-card highlight">
+                        <h3>💡 Tips Eksperimen</h3>
+                        <p><strong>s &lt; f</strong> = bayangan maya (garis putus). <strong>s &gt; f</strong> = bayangan nyata (garis solid). Coba geser benda lebih dekat/jauh!</p>
+                    </div>
+                </div>
+                <button class="btn btn-primary edu-start-btn" onclick="toggleIntro()">🔍 Mulai Simulasi!</button>
+            </div>
+        </div>
+        <div class="sim-canvas-wrapper"><canvas id="simCanvas"></canvas></div>
+        <aside class="control-panel">
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><circle cx="12" cy="12" r="8"/><path d="M2 12h4"/><path d="M18 12h4"/></svg>Jenis Optik</h3>
+                <div style="display:flex;flex-direction:column;gap:8px">
+                    <button class="btn btn-secondary lens-btn active" data-type="convex">Lensa Cembung (+)</button>
+                    <button class="btn btn-secondary lens-btn" data-type="concave">Lensa Cekung (-)</button>
+                </div>
+            </div>
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4"/></svg>Parameter</h3>
+                <div class="control-group">
+                    <div class="control-label"><span>Jarak Fokus</span><span class="control-value" id="fV">100 px</span></div>
+                    <input type="range" id="fSlider" min="50" max="200" value="100">
+                </div>
+                <div class="control-group">
+                    <div class="control-label"><span>Jarak Benda</span><span class="control-value" id="sV">200 px</span></div>
+                    <input type="range" id="sSlider" min="50" max="400" value="200">
+                </div>
+                <div class="control-group">
+                    <div class="control-label"><span>Tinggi Benda</span><span class="control-value" id="hV">60 px</span></div>
+                    <input type="range" id="hSlider" min="20" max="100" value="60">
+                </div>
+            </div>
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><path d="M3 3v18h18"/><path d="M18 9l-5 5-4-4-6 6"/></svg>Hasil</h3>
+                <div class="data-grid">
+                    <div class="data-item">
+                        <div class="data-value" id="imgDist">200 px</div>
+                        <div class="data-label">Jarak Bayangan</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-value" id="imgHeight">-60 px</div>
+                        <div class="data-label">Tinggi Bayangan</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-value" id="imgType">Nyata</div>
+                        <div class="data-label">Sifat</div>
+                    </div>
+                    <div class="data-item">
+                        <div class="data-value" id="magValue">1.0×</div>
+                        <div class="data-label">Perbesaran</div>
+                    </div>
+                </div>
+            </div>
+            <div class="panel-section">
+                <h3 class="panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:4px;"><path d="M4 4h16"/><path d="M4 12h8"/><path d="M4 20h16"/><path d="M16 12l4 4-4 4"/></svg>Rumus</h3>
+                <p style="font-size:0.85rem;color:#666">1/f = 1/s + 1/s' | M = -s'/s = h'/h</p>
+            </div>
+        </aside>
+    </main>
+    <script>
+        const canvas = document.getElementById('simCanvas'), ctx = canvas.getContext('2d');
+        let lensType = 'convex', f = 100, s = 200, h = 60;
+        
+        function resize() { canvas.width = canvas.parentElement.clientWidth; canvas.height = canvas.parentElement.clientHeight; draw(); }
+        
+        function calculate() {
+            const fSign = lensType === 'convex' ? f : -f;
+            const sPrime = (s * fSign) / (s - fSign);
+            const M = -sPrime / s;
+            const hPrime = h * M;
+            return { sPrime, M, hPrime };
+        }
+        
+        function draw() {
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+            const cx = canvas.width/2, cy = canvas.height/2;
+            
+            // Background
+            ctx.fillStyle = '#F3E8FF'; ctx.fillRect(0,0,canvas.width,canvas.height);
+            
+            // Grid
+            ctx.strokeStyle = '#E9D5FF'; ctx.lineWidth = 1;
+            for (let x = 0; x < canvas.width; x += 40) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,canvas.height); ctx.stroke(); }
+            for (let y = 0; y < canvas.height; y += 40) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(canvas.width,y); ctx.stroke(); }
+            
+            // Principal axis
+            ctx.strokeStyle = '#7C3AED'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(0,cy); ctx.lineTo(canvas.width,cy); ctx.stroke();
+            
+            // Lens
+            ctx.strokeStyle = '#3B82F6'; ctx.lineWidth = 4;
+            ctx.beginPath();
+            if (lensType === 'convex') {
+                ctx.moveTo(cx,cy-120); ctx.quadraticCurveTo(cx+30,cy,cx,cy+120);
+                ctx.moveTo(cx,cy-120); ctx.quadraticCurveTo(cx-30,cy,cx,cy+120);
+            } else {
+                ctx.moveTo(cx,cy-120); ctx.quadraticCurveTo(cx-20,cy,cx,cy+120);
+                ctx.moveTo(cx,cy-120); ctx.quadraticCurveTo(cx+20,cy,cx,cy+120);
+            }
+            ctx.stroke();
+            
+            // Focal points
+            ctx.fillStyle = '#22C55E';
+            ctx.beginPath(); ctx.arc(cx-f,cy,6,0,Math.PI*2); ctx.fill();
+            ctx.beginPath(); ctx.arc(cx+f,cy,6,0,Math.PI*2); ctx.fill();
+            ctx.font = '12px Inter'; ctx.fillText('F',cx-f-5,cy+20); ctx.fillText("F'",cx+f-5,cy+20);
+            
+            // Object (arrow)
+            const objX = cx - s;
+            ctx.strokeStyle = '#EF4444'; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.moveTo(objX,cy); ctx.lineTo(objX,cy-h); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(objX-8,cy-h+10); ctx.lineTo(objX,cy-h); ctx.lineTo(objX+8,cy-h+10); ctx.stroke();
+            
+            // Calculate image
+            const { sPrime, M, hPrime } = calculate();
+            const imgX = cx + sPrime;
+            
+            // Rays
+            ctx.strokeStyle = 'rgba(249,115,22,0.5)'; ctx.lineWidth = 1; ctx.setLineDash([5,5]);
+            // Ray 1: parallel then through F'
+            ctx.beginPath(); ctx.moveTo(objX,cy-h); ctx.lineTo(cx,cy-h); 
+            if (lensType === 'convex') ctx.lineTo(cx+f*3,cy); else ctx.lineTo(cx-f*3,cy);
+            ctx.stroke();
+            // Ray 2: through center
+            ctx.beginPath(); ctx.moveTo(objX,cy-h); ctx.lineTo(imgX,cy-hPrime); ctx.stroke();
+            ctx.setLineDash([]);
+            
+            // Image (arrow)
+            if (Math.abs(sPrime) < 1000) {
+                const isReal = sPrime > 0;
+                ctx.strokeStyle = isReal ? '#2563EB' : 'rgba(37,99,235,0.5)'; ctx.lineWidth = 3;
+                if (!isReal) ctx.setLineDash([5,5]);
+                ctx.beginPath(); ctx.moveTo(imgX,cy); ctx.lineTo(imgX,cy-hPrime); ctx.stroke();
+                ctx.beginPath(); 
+                const arrowDir = hPrime > 0 ? 1 : -1;
+                ctx.moveTo(imgX-8,cy-hPrime+10*arrowDir); ctx.lineTo(imgX,cy-hPrime); ctx.lineTo(imgX+8,cy-hPrime+10*arrowDir); 
+                ctx.stroke();
+                ctx.setLineDash([]);
+            }
+            
+            // Update info
+            document.getElementById('imgDist').textContent = Math.abs(sPrime).toFixed(0) + ' px';
+            document.getElementById('imgHeight').textContent = hPrime.toFixed(0) + ' px';
+            document.getElementById('magValue').textContent = Math.abs(M).toFixed(1) + '×';
+            
+            let type = '';
+            if (sPrime > 0) type = hPrime < 0 ? 'Nyata, Terbalik' : 'Nyata, Tegak';
+            else type = hPrime > 0 ? 'Maya, Tegak' : 'Maya, Terbalik';
+            document.getElementById('imgType').textContent = type;
+        }
+        
+        document.querySelectorAll('.lens-btn').forEach(b => b.addEventListener('click', () => {
+            document.querySelectorAll('.lens-btn').forEach(b => b.classList.remove('active'));
+            b.classList.add('active'); lensType = b.dataset.type; draw();
+        }));
+        document.getElementById('fSlider').addEventListener('input', e => { f = parseInt(e.target.value); document.getElementById('fV').textContent = f+' px'; draw(); });
+        document.getElementById('sSlider').addEventListener('input', e => { s = parseInt(e.target.value); document.getElementById('sV').textContent = s+' px'; draw(); });
+        document.getElementById('hSlider').addEventListener('input', e => { h = parseInt(e.target.value); document.getElementById('hV').textContent = h+' px'; draw(); });
+        
+        window.addEventListener('resize', resize);
+        window.addEventListener('load', resize);
+        function toggleIntro(){document.getElementById('eduIntro').classList.toggle('collapsed');}
+    </script>
+</body>
+</html>
